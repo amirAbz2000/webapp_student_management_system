@@ -1,0 +1,501 @@
+// frontend/js/head-advisor-bridge.js
+// Bridges pages/04-head-advisor.html to the live Django REST API via js/api.js
+
+(function () {
+  const SPECIALTY_TO_FA = {
+    tajrobi: "تجربی",
+    ensani: "انسانی",
+    riazi: "ریاضی",
+    farhangian: "متقاضی کنکور فرهنگیان",
+    motavaseteh_1: "دوره متوسطه اول",
+  };
+
+  const PRIORITY_TO_FA = {
+    normal: "عادی",
+    important: "مهم",
+    urgent: "فوری",
+  };
+
+  const TICKET_STATUS_TO_FA = {
+    open: "در انتظار بررسی",
+    answered: "بررسی شده ✓",
+    closed: "بسته شده",
+  };
+
+  const MONTH_NAMES = [
+    "", "فروردین", "اردیبهشت", "خرداد", "تیر", "مرداد", "شهریور",
+    "مهر", "آبان", "آذر", "دی", "بهمن", "اسفند",
+  ];
+
+  const WEEKDAY_FA = {
+    Saturday: "شنبه",
+    Sunday: "یکشنبه",
+    Monday: "دوشنبه",
+    Tuesday: "سه‌شنبه",
+    Wednesday: "چهارشنبه",
+    Thursday: "پنجشنبه",
+    Friday: "جمعه",
+  };
+
+  let currentHeadUser = null;
+
+  function toFaDigits(str) {
+    return String(str).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  }
+
+  function toLatinDigits(str) {
+    return String(str || "")
+      .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+      .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  }
+
+  function splitFullName(fullName) {
+    const parts = String(fullName || "").trim().split(/\s+/);
+    return {
+      firstName: parts[0] || "",
+      lastName: parts.slice(1).join(" ") || "",
+    };
+  }
+
+  function formatIsoToFaDateTime(isoStr) {
+    if (!isoStr) return "";
+    try {
+      return new Intl.DateTimeFormat("fa-IR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        timeZone: "Asia/Tehran",
+      }).format(new Date(isoStr));
+    } catch {
+      return isoStr;
+    }
+  }
+
+  window.getIranDateInfo = function (offsetDays = 0) {
+    const target = new Date(Date.now() + offsetDays * 86400000);
+    const parts = new Intl.DateTimeFormat("en-US-u-ca-persian", {
+      timeZone: "Asia/Tehran",
+      year: "numeric",
+      month: "numeric",
+      day: "numeric",
+      weekday: "long",
+    }).formatToParts(target);
+
+    const map = Object.fromEntries(parts.map((p) => [p.type, p.value]));
+    const y = parseInt(map.year, 10);
+    const m = parseInt(map.month, 10);
+    const d = parseInt(map.day, 10);
+    const dPad = String(d).padStart(2, "0");
+    const mPad = String(m).padStart(2, "0");
+    const weekday = WEEKDAY_FA[map.weekday] || "";
+    const mName = MONTH_NAMES[m] || "";
+
+    return {
+      year: y,
+      month: m,
+      day: d,
+      fullTitle: `${weekday} ${toFaDigits(dPad)} ${mName} ${toFaDigits(y)}`,
+      numericDate: `${toFaDigits(y)}/${toFaDigits(mPad)}/${toFaDigits(dPad)}`,
+      monthKey: `${y}-${mPad}`,
+      shortLabel: `${weekday} ${toFaDigits(dPad)} ${mName}`,
+    };
+  };
+
+  function safeRun(fnName) {
+    if (typeof window[fnName] === "function") {
+      try {
+        window[fnName]();
+      } catch (err) {
+        console.warn(`[head-advisor-bridge] ${fnName} warning:`, err);
+      }
+    }
+  }
+
+  function renderLiveNotifications(notifs) {
+    const unread = (notifs || []).filter((n) => !n.is_read);
+    const badge = document.getElementById("notif-badge");
+    if (badge) {
+      if (unread.length > 0) {
+        badge.classList.remove("hidden");
+        badge.innerText = unread.length.toLocaleString("fa-IR");
+      } else {
+        badge.classList.add("hidden");
+      }
+    }
+    const listContainer = document.querySelector("#notif-dropdown .space-y-2");
+    if (listContainer && Array.isArray(notifs)) {
+      listContainer.innerHTML =
+        notifs.length === 0
+          ? `<div class="p-2.5 bg-meta-sky/5 rounded-2xl text-meta-deep text-center">اعلان جدیدی ندارید.</div>`
+          : notifs
+              .slice(0, 8)
+              .map(
+                (n) => `
+                  <div class="p-2.5 ${n.is_read ? "bg-meta-navy/5" : "bg-meta-sky/10"} rounded-2xl text-meta-navy">
+                    <strong>${n.title}</strong>
+                    <div class="text-[10px] text-meta-deep mt-0.5">${n.message}</div>
+                  </div>
+                `
+              )
+              .join("");
+    }
+  }
+
+  function mapStaffToUi(apiList, fallbackSpecFa) {
+    return (apiList || []).map((u) => {
+      const { firstName, lastName } = splitFullName(u.full_name || u.phone);
+      return {
+        id: String(u.id),
+        backendId: u.id,
+        firstName,
+        lastName,
+        major: "کادر آموزشی متادرس",
+        university: "متادرس",
+        phone: u.phone,
+        nid: "—",
+        specialty: SPECIALTY_TO_FA[u.specialty] || fallbackSpecFa,
+      };
+    });
+  }
+
+  function mapStudentsToUi(apiStudents, fallbackSpecFa) {
+    return (apiStudents || []).map((s) => {
+      const status = s.lifecycle_status || "new";
+      const groupStatus =
+        status === "new" ? "new" : status === "active" ? "active" : "inactive";
+      const purchaseLabel =
+        groupStatus === "new"
+          ? "دانش‌آموز جدید"
+          : groupStatus === "active"
+            ? "فعال"
+            : "غیرفعال";
+
+      return {
+        id: String(s.id),
+        backendId: s.id,
+        name: s.full_name || s.phone,
+        phone: s.phone,
+        grade: s.grade || "نامشخص",
+        specialty: SPECIALTY_TO_FA[s.specialty] || fallbackSpecFa,
+        planId: s.supporter_name ? "meta_plus" : "meta_plan",
+        planName: s.supporter_name ? "طرح دارای پشتیبان" : "طرح مشاوره",
+        durationMonths: 1,
+        remainingDays: 30,
+        groupStatus,
+        purchaseStatus: purchaseLabel,
+        weeklyQuota: s.supporter_name ? 2 : 0,
+        advisorName: s.advisor_name || "بدون مشاور",
+        advisorPhone: "",
+        supporterName: s.supporter_name || "بدون پشتیبان",
+        supporterSpecialty: "—",
+        nextSessionDateStr: s.next_session_date ? toFaDigits(s.next_session_date) : "تعیین نشده",
+        nextSessionTime: "18:00",
+        sessionLogs: [],
+        weeklyCalls: [],
+      };
+    });
+  }
+
+  function hydrateTickets(apiTickets, currentUserId) {
+    const advTks = [];
+    const stuTks = [];
+
+    (apiTickets || []).forEach((tk) => {
+      const msgs = tk.messages || [];
+      const firstMsg = msgs[0];
+      const replyMsg = [...msgs].reverse().find((m) => m.sender === currentUserId);
+      const mapped = {
+        id: tk.id,
+        senderRole: tk.channel_type === "advisor_to_head" ? "مشاور" : "دانش‌آموز",
+        senderName: tk.sender_name || "",
+        recipient: "مشاور ارشد",
+        priority: PRIORITY_TO_FA[tk.priority] || "عادی",
+        ticketDate: formatIsoToFaDateTime(tk.created_at),
+        text: firstMsg ? firstMsg.body : tk.subject,
+        status: TICKET_STATUS_TO_FA[tk.status] || tk.status,
+        isAnswered: tk.status === "answered" || tk.status === "closed",
+        replyAuthor: replyMsg ? replyMsg.sender_name : "",
+        replyDate: replyMsg ? formatIsoToFaDateTime(replyMsg.created_at) : "",
+        replyText: replyMsg ? replyMsg.body : "",
+      };
+
+      if (tk.channel_type === "advisor_to_head") {
+        advTks.push(mapped);
+      } else {
+        stuTks.push(mapped);
+      }
+    });
+
+    headAdvisorTickets = advTks;
+    studentTickets = stuTks;
+  }
+
+  async function refreshAllHeadAdvisorData() {
+    const specFa = SPECIALTY_TO_FA[currentHeadUser.specialty] || "تجربی";
+
+    const [advisorsRes, supportersRes, studentsRes, ticketsRes, notifsRes] =
+      await Promise.allSettled([
+        MetadarsAPI.listStaff("advisor"),
+        MetadarsAPI.listStaff("supporter"),
+        MetadarsAPI.listStudents(),
+        MetadarsAPI.listTickets(),
+        MetadarsAPI.listNotifications(),
+      ]);
+
+    registeredAdvisorsList =
+      advisorsRes.status === "fulfilled" ? mapStaffToUi(advisorsRes.value, specFa) : [];
+
+    registeredSupportersList =
+      supportersRes.status === "fulfilled" ? mapStaffToUi(supportersRes.value, specFa) : [];
+
+    advisorStudents =
+      studentsRes.status === "fulfilled" ? mapStudentsToUi(studentsRes.value, specFa) : [];
+
+    if (ticketsRes.status === "fulfilled") {
+      hydrateTickets(ticketsRes.value, currentHeadUser.id);
+    }
+
+    if (notifsRes.status === "fulfilled") {
+      renderLiveNotifications(notifsRes.value);
+    }
+
+    if (registeredAdvisorsList.length > 0) {
+      headAdvisorSelectedReportAdvisorId = registeredAdvisorsList[0].id;
+    }
+
+    safeRun("renderHeadAdvisorViews");
+
+    // تضمین مقداردهی صحیح دراپ‌داون مشاور در تب گزارش حتی اگر رندر اولیه مقدار پیش‌فرض بگذارد
+    const repSel = document.getElementById("ha-report-advisor-select");
+    if (repSel && registeredAdvisorsList.length > 0) {
+      const validIds = new Set(registeredAdvisorsList.map((a) => String(a.id)));
+      if (!validIds.has(String(repSel.value))) {
+        repSel.value = String(registeredAdvisorsList[0].id);
+      }
+      headAdvisorSelectedReportAdvisorId = repSel.value;
+    }
+  }
+
+  async function hydrateHeadAdvisorDashboard() {
+    const user = await requireRole("head_advisor");
+    if (!user) return;
+    currentHeadUser = user;
+
+    const specFa = SPECIALTY_TO_FA[user.specialty] || "تجربی";
+    const headName = user.full_name || user.phone;
+
+    currentActiveRole = "admin";
+    isAdminAuthenticated = true;
+    adminLoginTargetRole = "head_advisor";
+    activeHeadAdvisorSpecialty = specFa;
+    if (typeof headMentorsBySpecialty !== "undefined") {
+      headMentorsBySpecialty[specFa] = headName;
+    }
+
+    document.querySelectorAll(".head-active-specialty-label").forEach((el) => {
+      el.innerText = specFa;
+    });
+
+    const setVal = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.value = val;
+    };
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.innerText = val;
+    };
+
+    setText("ha-prof-display-name", headName);
+    setVal("ha-prof-specialty-readonly", specFa);
+    setVal("ha-prof-name-input", headName);
+    setVal("ha-prof-phone-input", user.phone);
+    setVal("ha-new-adv-specialty", specFa);
+
+    await refreshAllHeadAdvisorData();
+
+    safeRun("updateIranLiveClock");
+    safeRun("updateAuthView");
+
+    if (typeof window.switchRole === "function") window.switchRole("admin");
+    if (typeof window.switchActiveAdminSubRole === "function") {
+      window.switchActiveAdminSubRole("head_advisor");
+    }
+    document.getElementById("app-authenticated-wrapper")?.classList.remove("hidden");
+    document.getElementById("view-admin")?.classList.remove("hidden");
+    document.getElementById("admin-subview-head_advisor")?.classList.remove("hidden");
+    document.getElementById("head-advisor-bottom-nav")?.classList.remove("hidden");
+
+    if (typeof window.switchHeadAdvisorTab === "function") {
+      window.switchHeadAdvisorTab("students");
+    }
+  }
+
+  // ۱. ساخت اکانت مشاور جدید -> POST /api/v1/auth/staff/
+  window.createAdvisorByHeadAdvisor = async function () {
+    const firstName = document.getElementById("ha-new-adv-fname")?.value.trim() || "";
+    const lastName = document.getElementById("ha-new-adv-lname")?.value.trim() || "";
+    const phone = toLatinDigits(document.getElementById("ha-new-adv-phone")?.value.trim() || "");
+    const msgBox = document.getElementById("ha-create-adv-msg");
+
+    if (!firstName || !lastName || !phone) {
+      if (msgBox) {
+        msgBox.classList.remove("hidden");
+        msgBox.innerText = "لطفاً نام، نام خانوادگی و شماره موبایل مشاور را وارد کنید.";
+      }
+      return;
+    }
+
+    try {
+      await MetadarsAPI.createStaff({
+        phone,
+        full_name: `${firstName} ${lastName}`,
+        role: "advisor",
+        specialty: currentHeadUser.specialty || "tajrobi",
+        password: "Metadars123!",
+      });
+
+      [
+        "ha-new-adv-fname",
+        "ha-new-adv-lname",
+        "ha-new-adv-major",
+        "ha-new-adv-uni",
+        "ha-new-adv-phone",
+        "ha-new-adv-nid",
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+
+      if (msgBox) {
+        msgBox.classList.remove("hidden");
+        msgBox.innerText = `اکانت مشاور «${firstName} ${lastName}» در سرور ایجاد شد ✓ (رمز اولیه: Metadars123!)`;
+      }
+      await refreshAllHeadAdvisorData();
+    } catch (err) {
+      if (msgBox) {
+        msgBox.classList.remove("hidden");
+        msgBox.innerText = err.message;
+      } else {
+        alert(err.message);
+      }
+    }
+  };
+
+  // ۲. تخصیص مشاور و پشتیبان به دانش‌آموز -> POST /api/v1/students/<id>/assign/
+  window.assignAdvisorAndSupporterToStudent = async function (studentId) {
+    const advSelect = document.getElementById(`assign-adv-select-${studentId}`);
+    const supSelect = document.getElementById(`assign-sup-select-${studentId}`);
+    if (!advSelect || !supSelect) return;
+
+    const advVal = String(advSelect.value || "").trim();
+    if (!advVal || advVal === "none") {
+      return alert("لطفاً ابتدا یک مشاور انتخاب کنید.");
+    }
+
+    const advId = parseInt(toLatinDigits(advVal), 10);
+    if (!Number.isInteger(advId) || advId <= 0) {
+      return alert("مشاور انتخاب‌شده معتبر نیست.");
+    }
+
+    const payload = { advisor_id: advId };
+    const supVal = String(supSelect.value || "").trim();
+    if (supVal && supVal !== "none") {
+      const supId = parseInt(toLatinDigits(supVal), 10);
+      if (Number.isInteger(supId) && supId > 0) {
+        payload.supporter_id = supId;
+      }
+    }
+
+    try {
+      await MetadarsAPI.assignStaff(Number(studentId), payload);
+      await refreshAllHeadAdvisorData();
+      alert("تخصیص مشاور و پشتیبان با موفقیت در سرور ثبت شد ✓");
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  // ۳. ثبت ارزیابی/بازخورد ماهانه برای مشاور -> POST /api/v1/support/evaluations/
+  window.submitHeadAdvisorMonthlyEvaluation = async function () {
+    const input = document.getElementById("ha-monthly-feedback-input");
+    const txt = input?.value.trim() || "";
+    if (!txt) return alert("لطفاً متن بازخورد را وارد کنید.");
+
+    const sel = document.getElementById("ha-report-advisor-select");
+    let chosenVal = sel ? String(sel.value || "").trim() : "";
+    if ((!chosenVal || chosenVal === "none") && sel && sel.options.length > 0) {
+      chosenVal = String(sel.options[0].value || "").trim();
+    }
+    if ((!chosenVal || chosenVal === "none") && registeredAdvisorsList.length > 0) {
+      chosenVal = String(registeredAdvisorsList[0].id);
+    }
+
+    const advisorId = parseInt(toLatinDigits(chosenVal), 10);
+    if (!Number.isInteger(advisorId) || advisorId <= 0) {
+      return alert("لطفاً یک مشاور انتخاب کنید.");
+    }
+
+    const today = window.getIranDateInfo(0);
+    try {
+      await MetadarsAPI.saveEvaluation({
+        advisor_id: advisorId,
+        month_key: today.monthKey,
+        score: 90,
+        evaluation_note: txt,
+      });
+
+      input.value = "";
+      const sentMsg = document.getElementById("ha-feedback-sent-msg");
+      if (sentMsg) {
+        sentMsg.classList.remove("hidden");
+        sentMsg.innerText = "ارزیابی ماهانه در سرور ثبت شد و در پنل مشاور نمایش داده می‌شود ✓";
+        setTimeout(() => sentMsg.classList.add("hidden"), 3500);
+      }
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  // ۴. پاسخ به تیکت مشاوران و دانش‌آموزان -> POST /api/v1/tickets/<id>/reply/
+  window.replyToAdvisorTicketFromHead = async function (sourceType, ticketId) {
+    const inp = document.getElementById(`ha-ticket-reply-input-${sourceType}-${ticketId}`);
+    const body = inp?.value.trim() || "";
+    if (!body) return alert("لطفاً متن پاسخ را وارد کنید.");
+
+    try {
+      await MetadarsAPI.replyTicket(ticketId, body);
+      await refreshAllHeadAdvisorData();
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  // ۵. اعلانات و خروج
+  window.markNotificationsAsRead = async function () {
+    try {
+      await MetadarsAPI.markAllNotificationsRead();
+      document.getElementById("notif-badge")?.classList.add("hidden");
+      document.getElementById("notif-dropdown")?.classList.add("hidden");
+    } catch (err) {
+      console.warn("[head-advisor-bridge] markNotificationsAsRead error:", err);
+    }
+  };
+
+  window.logoutUser = function () {
+    window.logout();
+  };
+
+  const boot = () =>
+    hydrateHeadAdvisorDashboard().catch((err) => {
+      console.error("[head-advisor-bridge] Failed to load head advisor dashboard:", err);
+      alert("خطا در بارگذاری پنل مشاور ارشد: " + err.message);
+    });
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

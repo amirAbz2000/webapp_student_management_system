@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
+  <title>متادرس | ورود به سامانه</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css"/>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            meta: {
+              sky: '#1CAFFC',
+              royal: '#096BD9',
+              deep: '#0855B8',
+              navy: '#071D57',
+              gold: '#F6C43A',
+              darkgold: '#DA8B18',
+              white: '#FFFFFF'
+            }
+          }
+        }
+      }
+    };
+
+    function handleLogoError(imgEl) {
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = "true";
+        imgEl.src = "IMG_1003.JPG";
+      } else {
+        imgEl.style.display = "none";
+        if (imgEl.nextElementSibling) {
+          imgEl.nextElementSibling.classList.remove("hidden");
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background-color: #FFFFFF;
+      color: #071D57;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-soft {
+      background-color: #FFFFFF;
+      border: 1px solid rgba(9, 107, 217, 0.14);
+      box-shadow: 0 8px 24px rgba(7, 29, 87, 0.04);
+    }
+  </style>
+</head>
+<body class="bg-white min-h-screen">
+
+  <svg class="hidden">
+    <symbol id="metadars-logo-svg" viewBox="0 0 140 140">
+      <defs>
+        <linearGradient id="metaLoopLeft" x1="0%" x2="100%" y1="0%" y2="100%">
+          <stop offset="0%" stop-color="#1CAFFC"></stop>
+          <stop offset="55%" stop-color="#096BD9"></stop>
+          <stop offset="100%" stop-color="#0855B8"></stop>
+        </linearGradient>
+        <linearGradient id="metaLoopRight" x1="0%" x2="100%" y1="0%" y2="100%">
+          <stop offset="0%" stop-color="#096BD9"></stop>
+          <stop offset="60%" stop-color="#0855B8"></stop>
+          <stop offset="100%" stop-color="#071D57"></stop>
+        </linearGradient>
+        <linearGradient id="capGoldBand" x1="0%" x2="100%" y1="0%" y2="0%">
+          <stop offset="0%" stop-color="#DA8B18"></stop>
+          <stop offset="50%" stop-color="#F6C43A"></stop>
+          <stop offset="100%" stop-color="#DA8B18"></stop>
+        </linearGradient>
+      </defs>
+      <path d="M44 64 C20 64, 18 104, 44 104 C64 104, 78 64, 98 64 C122 64, 120 104, 98 104 C78 104, 64 64, 44 64 Z" fill="none" stroke="url(#metaLoopRight)" stroke-linecap="round" stroke-linejoin="round" stroke-width="18"></path>
+      <path d="M44 64 C20 64, 18 104, 44 104 C60 104, 70 78, 78 72" fill="none" stroke="url(#metaLoopLeft)" stroke-linecap="round" stroke-width="17"></path>
+      <path d="M89 80 Q93 74 97 80" fill="none" stroke="#071D57" stroke-linecap="round" stroke-width="3.6"></path>
+      <path d="M103 80 Q107 74 111 80" fill="none" stroke="#071D57" stroke-linecap="round" stroke-width="3.6"></path>
+      <path d="M94 88 Q100 95 106 88" fill="none" stroke="#071D57" stroke-linecap="round" stroke-width="3.8"></path>
+      <g transform="translate(18, 12) rotate(-13)">
+        <path d="M14 32 L14 48 C14 54, 46 54, 46 48 L46 32 Z" fill="#071D57"></path>
+        <path d="M14 41 C14 46, 46 46, 46 41 L46 48 C46 53, 14 53, 14 48 Z" fill="url(#capGoldBand)"></path>
+        <polygon fill="#096BD9" points="30,14 2,29 30,42 58,29" stroke="#071D57" stroke-width="1.5"></polygon>
+        <path d="M9 31 Q5 42 6 52" fill="none" stroke="#DA8B18" stroke-linecap="round" stroke-width="2.5"></path>
+        <circle cx="6" cy="51" fill="#F6C43A" r="2.8"></circle>
+        <polygon fill="#DA8B18" points="6,52 2,63 10,63"></polygon>
+      </g>
+    </symbol>
+  </svg>
+
+  <div class="min-h-screen flex flex-col items-center justify-center px-5 py-8 bg-white" id="student-login-screen">
+
+    <!-- نوار وضعیت نشست فعال (بدون ریدایرکت خودکار) -->
+    <div class="hidden w-full max-w-sm mb-4 rounded-2xl bg-meta-navy text-white p-4 text-xs space-y-3 shadow-lg" id="active-session-banner">
+      <div class="flex items-center justify-between gap-2">
+        <span>حساب فعال: <strong class="text-meta-gold" id="active-session-name"></strong></span>
+        <span class="bg-white/15 px-2.5 py-0.5 rounded-full text-[10px]" id="active-session-role"></span>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <a class="bg-meta-gold text-meta-navy font-black py-2 rounded-xl text-center transition hover:bg-meta-darkgold" href="#" id="btn-go-my-panel">
+          ورود به پنل من
+        </a>
+        <button class="bg-white/15 hover:bg-white/25 text-white font-bold py-2 rounded-xl transition" onclick="clearCurrentSession()" type="button">
+          خروج از حساب
+        </button>
+      </div>
+    </div>
+
+    <div class="w-full max-w-sm rounded-3xl card-soft p-6">
+      <div class="text-center mb-6">
+        <div class="w-24 h-24 rounded-3xl bg-white border border-meta-sky/30 flex items-center justify-center shadow-lg shadow-meta-sky/10 mx-auto mb-3 overflow-hidden p-1">
+          <img alt="متادرس" class="w-full h-full object-contain" onerror="handleLogoError(this)" src="IMG_1003_2.JPG"/>
+          <svg class="w-20 h-20 hidden"><use href="#metadars-logo-svg"></use></svg>
+        </div>
+        <h2 class="text-xl font-black text-meta-navy">ورود به سامانه متادرس</h2>
+        <p class="text-xs text-meta-deep mt-1">شماره موبایل خود را وارد کنید (دانش‌آموزان با هر شماره جدید ثبت‌نام می‌شوند)</p>
+      </div>
+
+      <div class="grid grid-cols-2 bg-meta-sky/10 p-1 rounded-2xl text-xs mb-6">
+        <button class="bg-meta-royal text-white font-bold py-2.5 rounded-xl shadow-sm transition" id="tab-student-login-otp" onclick="switchLoginMethod('otp')" type="button">
+          ورود با کد پیامکی
+        </button>
+        <button class="py-2.5 rounded-xl text-meta-navy font-medium transition" id="tab-student-login-password" onclick="switchLoginMethod('password')" type="button">
+          ورود با رمز عبور
+        </button>
+      </div>
+
+      <div class="space-y-4" id="student-login-otp-box">
+        <form id="student-otp-step-phone" onsubmit="sendOtpCode(event)">
+          <label class="block text-xs font-bold text-meta-navy mb-1.5" for="student-login-phone-input">شماره موبایل:</label>
+          <input class="w-full border border-meta-sky/40 focus:border-meta-royal rounded-2xl p-3 text-center text-sm font-bold tracking-wider outline-none" dir="ltr" id="student-login-phone-input" maxlength="11" placeholder="09120000101" required type="tel"/>
+          <button class="w-full mt-4 bg-meta-royal hover:bg-meta-deep disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-xs shadow-lg shadow-meta-royal/25 transition" id="btn-otp-send" type="submit">
+            دریافت کد تایید
+          </button>
+        </form>
+
+        <form class="hidden space-y-4" id="student-otp-step-verify" onsubmit="completeLogin(event)">
+          <div class="bg-meta-sky/10 border border-meta-sky/30 text-meta-navy p-3 rounded-2xl text-xs text-center">
+            کد ۶ رقمی به <strong dir="ltr" id="student-display-sent-phone"></strong> ارسال شد.
+            <div class="text-[11px] text-meta-deep mt-1" id="otp-ttl-hint"></div>
+          </div>
+          <input class="w-full border border-meta-royal rounded-2xl p-3 text-center text-lg font-black tracking-[0.4em] outline-none" dir="ltr" id="student-login-otp-code" maxlength="6" placeholder="••••••" required type="text"/>
+          <button class="w-full bg-meta-navy hover:bg-meta-deep disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-xs shadow-lg transition" id="btn-otp-verify" type="submit">
+            تایید و ورود به پنل
+          </button>
+          <button class="w-full text-meta-deep text-xs py-1 font-bold" onclick="resetOtpStep()" type="button">
+            ویرایش شماره موبایل
+          </button>
+        </form>
+
+        <div class="hidden text-xs bg-meta-gold/20 text-meta-navy border border-meta-darkgold p-2.5 rounded-xl text-center font-bold" id="student-otp-error-msg"></div>
+      </div>
+
+      <form class="hidden space-y-4" id="student-login-password-box" onsubmit="loginWithPassword(event)">
+        <div>
+          <label class="block text-xs font-bold text-meta-navy mb-1.5" for="student-login-pass-phone">شماره موبایل:</label>
+          <input class="w-full border border-meta-sky/40 focus:border-meta-royal rounded-2xl p-3 text-center text-sm font-bold outline-none" dir="ltr" id="student-login-pass-phone" maxlength="11" placeholder="09120000101" required type="tel"/>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-meta-navy mb-1.5" for="student-login-pass-input">رمز عبور:</label>
+          <input class="w-full border border-meta-sky/40 focus:border-meta-royal rounded-2xl p-3 text-center text-sm outline-none" dir="ltr" id="student-login-pass-input" placeholder="••••••••" required type="password"/>
+        </div>
+        <div class="hidden text-xs bg-meta-gold/20 text-meta-navy border border-meta-darkgold p-2.5 rounded-xl text-center font-bold" id="student-login-error-msg"></div>
+        <button class="w-full bg-meta-royal hover:bg-meta-deep disabled:opacity-60 text-white font-bold py-3.5 rounded-2xl text-xs shadow-lg shadow-meta-royal/25 transition" id="btn-pass-submit" type="submit">
+          ورود به پنل کاربری
+        </button>
+      </form>
+    </div>
+
+    <div class="w-full max-w-sm mt-5 rounded-3xl border border-dashed border-meta-sky/50 bg-meta-sky/5 p-4">
+      <div class="text-[11px] font-black text-meta-royal mb-2.5 text-center">
+        حساب‌های آزمایشی (رمز همه: <span dir="ltr">Metadars123!</span>)
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-[11px]">
+        <button class="demo-btn bg-white hover:bg-meta-sky/10 border border-meta-sky/25 rounded-xl p-2 text-right transition" data-phone="09120000101" type="button">
+          <strong class="block text-meta-navy">دانش‌آموز</strong>
+          <span class="text-meta-deep text-[10px]" dir="ltr">09120000101</span>
+        </button>
+        <button class="demo-btn bg-white hover:bg-meta-sky/10 border border-meta-sky/25 rounded-xl p-2 text-right transition" data-phone="09120000021" type="button">
+          <strong class="block text-meta-navy">مشاور تجربی</strong>
+          <span class="text-meta-deep text-[10px]" dir="ltr">09120000021</span>
+        </button>
+        <button class="demo-btn bg-white hover:bg-meta-sky/10 border border-meta-sky/25 rounded-xl p-2 text-right transition" data-phone="09120000031" type="button">
+          <strong class="block text-meta-navy">پشتیبان</strong>
+          <span class="text-meta-deep text-[10px]" dir="ltr">09120000031</span>
+        </button>
+        <button class="demo-btn bg-white hover:bg-meta-sky/10 border border-meta-sky/25 rounded-xl p-2 text-right transition" data-phone="09120000011" type="button">
+          <strong class="block text-meta-navy">سرمشاور تجربی</strong>
+          <span class="text-meta-deep text-[10px]" dir="ltr">09120000011</span>
+        </button>
+        <button class="demo-btn bg-white hover:bg-meta-sky/10 border border-meta-sky/25 rounded-xl p-2 text-right transition" data-phone="09120000002" type="button">
+          <strong class="block text-meta-navy">مدیر پشتیبانی</strong>
+          <span class="text-meta-deep text-[10px]" dir="ltr">09120000002</span>
+        </button>
+        <button class="demo-btn bg-white hover:bg-meta-sky/10 border border-meta-sky/25 rounded-xl p-2 text-right transition" data-phone="09120000001" type="button">
+          <strong class="block text-meta-navy">مدیر کل</strong>
+          <span class="text-meta-deep text-[10px]" dir="ltr">09120000001</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/api.js"></script>
+  <script>
+    const ROLE_FA = {
+      student: "دانش‌آموز",
+      advisor: "مشاور",
+      supporter: "پشتیبان",
+      head_advisor: "سرمشاور",
+      support_manager: "مدیر پشتیبانی",
+      general_manager: "مدیر کل",
+    };
+
+    function toLatinDigits(str) {
+      return String(str || "")
+        .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+    }
+
+    function showBoxError(elId, message) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove("hidden");
+    }
+
+    function hideBoxError(elId) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = "";
+      el.classList.add("hidden");
+    }
+
+    function clearCurrentSession() {
+      AuthStorage.clear();
+      document.getElementById("active-session-banner").classList.add("hidden");
+    }
+
+    // نمایش نوار نشست فعال به جای ریدایرکت خودکار
+    (async () => {
+      if (!AuthStorage.getAccess()) return;
+      try {
+        const user = await MetadarsAPI.me();
+        AuthStorage.saveSession({ user });
+        document.getElementById("active-session-name").textContent = user.full_name || user.phone;
+        document.getElementById("active-session-role").textContent = ROLE_FA[user.role] || user.role;
+        document.getElementById("btn-go-my-panel").href = ROLE_PAGES[user.role] || "/index.html";
+        document.getElementById("active-session-banner").classList.remove("hidden");
+      } catch {
+        AuthStorage.clear();
+      }
+    })();
+
+    function switchLoginMethod(method) {
+      const tabOtp = document.getElementById("tab-student-login-otp");
+      const tabPass = document.getElementById("tab-student-login-password");
+      const boxOtp = document.getElementById("student-login-otp-box");
+      const boxPass = document.getElementById("student-login-password-box");
+
+      hideBoxError("student-otp-error-msg");
+      hideBoxError("student-login-error-msg");
+
+      if (method === "otp") {
+        tabOtp.className = "bg-meta-royal text-white font-bold py-2.5 rounded-xl shadow-sm transition";
+        tabPass.className = "py-2.5 rounded-xl text-meta-navy font-medium transition";
+        boxOtp.classList.remove("hidden");
+        boxPass.classList.add("hidden");
+      } else {
+        tabPass.className = "bg-meta-royal text-white font-bold py-2.5 rounded-xl shadow-sm transition";
+        tabOtp.className = "py-2.5 rounded-xl text-meta-navy font-medium transition";
+        boxPass.classList.remove("hidden");
+        boxOtp.classList.add("hidden");
+      }
+    }
+
+    async function sendOtpCode(e) {
+      if (e) e.preventDefault();
+      hideBoxError("student-otp-error-msg");
+
+      const phone = toLatinDigits(document.getElementById("student-login-phone-input").value.trim());
+      const btn = document.getElementById("btn-otp-send");
+      btn.disabled = true;
+
+      try {
+        const { expires_in } = await MetadarsAPI.requestOtp(phone);
+        document.getElementById("student-display-sent-phone").textContent = phone;
+        document.getElementById("otp-ttl-hint").textContent = `مدت اعتبار کد: ${expires_in.toLocaleString("fa-IR")} ثانیه`;
+        document.getElementById("student-otp-step-phone").classList.add("hidden");
+        document.getElementById("student-otp-step-verify").classList.remove("hidden");
+        document.getElementById("student-login-otp-code").focus();
+      } catch (err) {
+        showBoxError("student-otp-error-msg", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function completeLogin(e) {
+      if (e) e.preventDefault();
+      hideBoxError("student-otp-error-msg");
+
+      const phone = toLatinDigits(document.getElementById("student-login-phone-input").value.trim());
+      const code = toLatinDigits(document.getElementById("student-login-otp-code").value.trim());
+      const btn = document.getElementById("btn-otp-verify");
+      btn.disabled = true;
+
+      try {
+        const data = await MetadarsAPI.verifyOtp(phone, code);
+        AuthStorage.saveSession(data);
+        window.location.href = ROLE_PAGES[data.user.role] || "/index.html";
+      } catch (err) {
+        showBoxError("student-otp-error-msg", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function resetOtpStep() {
+      hideBoxError("student-otp-error-msg");
+      document.getElementById("student-login-otp-code").value = "";
+      document.getElementById("student-otp-step-verify").classList.add("hidden");
+      document.getElementById("student-otp-step-phone").classList.remove("hidden");
+    }
+
+    async function loginWithPassword(e) {
+      if (e) e.preventDefault();
+      hideBoxError("student-login-error-msg");
+
+      const phone = toLatinDigits(document.getElementById("student-login-pass-phone").value.trim());
+      const password = document.getElementById("student-login-pass-input").value;
+      const btn = document.getElementById("btn-pass-submit");
+      btn.disabled = true;
+
+      try {
+        const data = await MetadarsAPI.loginPassword(phone, password);
+        AuthStorage.saveSession(data);
+        window.location.href = ROLE_PAGES[data.user.role] || "/index.html";
+      } catch (err) {
+        showBoxError("student-login-error-msg", err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    document.querySelectorAll(".demo-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchLoginMethod("password");
+        document.getElementById("student-login-pass-phone").value = btn.dataset.phone;
+        document.getElementById("student-login-pass-input").value = "Metadars123!";
+      });
+    });
+  </script>
+</body>
+</html>

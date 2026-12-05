@@ -1,0 +1,61 @@
+[project]
+name = "metadars-backend"
+version = "0.1.0"
+description = "Metadars Educational Consulting Platform Backend"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1,<5.2",
+    "djangorestframework>=3.15.2",
+    "djangorestframework-simplejwt>=5.3.1",
+    "django-environ>=0.11.2",
+    "django-filter>=24.3",
+    "django-cors-headers>=4.4.0",
+    "drf-spectacular>=0.27.2",
+    "psycopg[binary]>=3.2.1",
+    "redis>=5.0.8",
+    "django-redis>=5.4.0",
+    "celery>=5.4.0",
+    "django-celery-beat>=2.7.0",
+    "jdatetime>=5.0.0",
+    "openpyxl>=3.1.5",
+    "django-storages[s3]>=1.14.4",
+    "requests>=2.32.3",
+    "sentry-sdk[django]>=2.13.0",
+    "gunicorn>=23.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.3.2",
+    "pytest-django>=4.9.0",
+    "factory-boy>=3.3.1",
+    "ruff>=0.6.2",
+    "pre-commit>=3.8.0",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["test_*.py", "*_test.py"]
+addopts = "--ds=config.settings.test --reuse-db --nomigrations -v"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+extend-exclude = [
+    ".venv",
+    "venv",
+    "**/migrations/*",
+    ".git",
+    "__pycache__",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "DJ"]
+ignore = []
+
+[tool.ruff.lint.per-file-ignores]
+"**/migrations/*" = ["E501", "I001"]
+
+

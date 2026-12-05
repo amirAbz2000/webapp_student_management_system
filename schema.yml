@@ -1,0 +1,2435 @@
+openapi: 3.0.3
+info:
+  title: Metadars (متادرس) API
+  version: 1.0.0
+  description: Educational Consulting Platform Backend (Konkur & School Exams)
+paths:
+  /api/v1/announcements/monthly-report/:
+    get:
+      operationId: v1_announcements_monthly_report_retrieve
+      parameters:
+      - in: query
+        name: jalali_month
+        schema:
+          type: integer
+        description: 1..12
+      - in: query
+        name: jalali_year
+        schema:
+          type: integer
+        description: e.g. 1405
+      tags:
+      - Announcements
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupporterMonthlyCallReportResponse'
+          description: ''
+  /api/v1/announcements/tasks/:
+    get:
+      operationId: v1_announcements_tasks_list
+      parameters:
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: open | mine | done
+      tags:
+      - Announcements
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CallTask'
+          description: ''
+    post:
+      operationId: v1_announcements_tasks_create
+      tags:
+      - Announcements
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SingleCallTaskCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SingleCallTaskCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SingleCallTaskCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallTask'
+          description: ''
+  /api/v1/announcements/tasks/{task_id}/claim/:
+    post:
+      operationId: v1_announcements_tasks_claim_create
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Announcements
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallTask'
+          description: ''
+  /api/v1/announcements/tasks/{task_id}/complete/:
+    post:
+      operationId: v1_announcements_tasks_complete_create
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Announcements
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteCallTaskRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompleteCallTaskRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompleteCallTaskRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CallTask'
+          description: ''
+  /api/v1/announcements/upload-excel/:
+    post:
+      operationId: v1_announcements_upload_excel_create
+      tags:
+      - Announcements
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/ExcelBatchUploadRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExcelBatchUploadResponse'
+          description: ''
+  /api/v1/auth/login/password/:
+    post:
+      operationId: v1_auth_login_password_create
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PasswordLoginRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PasswordLoginResponse'
+          description: ''
+  /api/v1/auth/me/:
+    get:
+      operationId: v1_auth_me_retrieve
+      tags:
+      - Auth
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+          description: ''
+  /api/v1/auth/otp/request/:
+    post:
+      operationId: v1_auth_otp_request_create
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OTPRequestRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OTPRequestRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OTPRequestRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OTPRequestResponse'
+          description: ''
+  /api/v1/auth/otp/verify/:
+    post:
+      operationId: v1_auth_otp_verify_create
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OTPVerifyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/OTPVerifyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/OTPVerifyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OTPVerifyResponse'
+          description: ''
+  /api/v1/auth/staff/:
+    post:
+      operationId: v1_auth_staff_create
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffCreateRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StaffCreateRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StaffCreateRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserSummary'
+          description: ''
+  /api/v1/auth/token/refresh/:
+    post:
+      operationId: v1_auth_token_refresh_create
+      description: |-
+        Takes a refresh type JSON web token and returns an access type JSON web
+        token if the refresh token is valid.
+      tags:
+      - v1
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TokenRefreshRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenRefresh'
+          description: ''
+  /api/v1/billing/callback/:
+    get:
+      operationId: v1_billing_callback_retrieve
+      description: |-
+        Zibal redirects the user's browser here via GET:
+        /api/v1/billing/callback/?success=1&status=2&trackId=12345&orderId=...
+      parameters:
+      - in: query
+        name: success
+        schema:
+          type: string
+        description: 1 for success, 0 for failed
+        required: true
+      - in: query
+        name: trackId
+        schema:
+          type: string
+        description: Zibal trackId
+        required: true
+      tags:
+      - Billing
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ZibalCallbackResponse'
+          description: ''
+  /api/v1/billing/checkout/:
+    post:
+      operationId: v1_billing_checkout_create
+      tags:
+      - Billing
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CheckoutRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CheckoutResponse'
+          description: ''
+  /api/v1/billing/me/:
+    get:
+      operationId: v1_billing_me_retrieve
+      tags:
+      - Billing
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MySubscriptionResponse'
+          description: ''
+  /api/v1/notifications/:
+    get:
+      operationId: v1_notifications_list
+      parameters:
+      - in: query
+        name: unread
+        schema:
+          type: boolean
+        description: Set true to return only unread notifications
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Notification'
+          description: ''
+  /api/v1/notifications/{notification_id}/read/:
+    post:
+      operationId: v1_notifications_read_create
+      parameters:
+      - in: path
+        name: notification_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationMarkReadResponse'
+          description: ''
+  /api/v1/notifications/mark-all-read/:
+    post:
+      operationId: v1_notifications_mark_all_read_create
+      tags:
+      - Notifications
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/NotificationMarkAllReadResponse'
+          description: ''
+  /api/v1/planning/students/{student_id}/feedback/:
+    post:
+      operationId: v1_planning_students_feedback_create
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Planning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DailyFeedbackRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DailyFeedbackRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/DailyFeedbackRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DailyFeedback'
+          description: ''
+  /api/v1/planning/students/{student_id}/sessions/:
+    post:
+      operationId: v1_planning_students_sessions_create
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Planning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdvisorSessionRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdvisorSessionRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdvisorSessionRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvisorSession'
+          description: ''
+  /api/v1/planning/students/{student_id}/taraaz/:
+    post:
+      operationId: v1_planning_students_taraaz_create
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Planning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TaraazScoreRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TaraazScoreRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TaraazScoreRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaraazScore'
+          description: ''
+  /api/v1/planning/students/{student_id}/tasks/:
+    get:
+      operationId: v1_planning_students_tasks_list
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Planning
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudyTask'
+          description: ''
+    post:
+      operationId: v1_planning_students_tasks_create
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Planning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudyTaskRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudyTaskRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudyTaskRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudyTask'
+          description: ''
+  /api/v1/planning/tasks/{task_id}/report/:
+    post:
+      operationId: v1_planning_tasks_report_create
+      parameters:
+      - in: path
+        name: task_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Planning
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StudyReportRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/StudyReportRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/StudyReportRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudyReport'
+          description: ''
+  /api/v1/plans/:
+    get:
+      operationId: v1_plans_list
+      tags:
+      - Plans
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      - {}
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Plan'
+          description: ''
+  /api/v1/reports/advisors/workload/:
+    get:
+      operationId: v1_reports_advisors_workload_list
+      tags:
+      - Reports
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdvisorWorkloadItem'
+          description: ''
+  /api/v1/reports/monthly-rollup/:
+    get:
+      operationId: v1_reports_monthly_rollup_retrieve
+      parameters:
+      - in: query
+        name: jalali_month
+        schema:
+          type: integer
+        description: 1..12
+      - in: query
+        name: jalali_year
+        schema:
+          type: integer
+        description: e.g. 1405
+      tags:
+      - Reports
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MonthlyRollup'
+          description: ''
+  /api/v1/reports/students/{student_id}/progress/:
+    get:
+      operationId: v1_reports_students_progress_retrieve
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+        description: Jalali end date (e.g. 1405/09/01)
+      - in: query
+        name: start_date
+        schema:
+          type: string
+        description: Jalali start date (e.g. 1405/08/01)
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Reports
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProgressReport'
+          description: ''
+  /api/v1/reports/supporters/calls/:
+    get:
+      operationId: v1_reports_supporters_calls_list
+      parameters:
+      - in: query
+        name: end_date
+        schema:
+          type: string
+        description: Jalali end date
+      - in: query
+        name: start_date
+        schema:
+          type: string
+        description: Jalali start date
+      tags:
+      - Reports
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/SupporterCallsReportItem'
+          description: ''
+  /api/v1/students/:
+    get:
+      operationId: v1_students_list
+      parameters:
+      - in: query
+        name: lifecycle_status
+        schema:
+          type: string
+        description: Filter by new | active | inactive
+      tags:
+      - Students
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StudentProfile'
+          description: ''
+  /api/v1/students/{student_id}/assign/:
+    post:
+      operationId: v1_students_assign_create
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssignStaffRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AssignStaffRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AssignStaffRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+          description: ''
+  /api/v1/students/complete-profile/:
+    post:
+      operationId: v1_students_complete_profile_create
+      tags:
+      - Students
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CompleteProfileRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CompleteProfileRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CompleteProfileRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentProfile'
+          description: ''
+  /api/v1/support/evaluations/:
+    get:
+      operationId: v1_support_evaluations_list
+      tags:
+      - Support
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdvisorEvaluation'
+          description: ''
+    post:
+      operationId: v1_support_evaluations_create
+      tags:
+      - Support
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdvisorEvaluationRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AdvisorEvaluationRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/AdvisorEvaluationRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdvisorEvaluation'
+          description: ''
+  /api/v1/support/mood-donut/:
+    get:
+      operationId: v1_support_mood_donut_retrieve
+      tags:
+      - Support
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MoodDonutResponse'
+          description: ''
+  /api/v1/support/students/{student_id}/calls/:
+    get:
+      operationId: v1_support_students_calls_retrieve
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Support
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StudentCallLogListResponse'
+          description: ''
+    post:
+      operationId: v1_support_students_calls_create
+      parameters:
+      - in: path
+        name: student_id
+        schema:
+          type: integer
+        required: true
+      tags:
+      - Support
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSupporterCallLogRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateSupporterCallLogRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateSupporterCallLogRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StaffSupporterCallLog'
+          description: ''
+  /api/v1/tickets/:
+    get:
+      operationId: v1_tickets_list
+      parameters:
+      - in: query
+        name: priority
+        schema:
+          type: string
+        description: normal | important | urgent
+      - in: query
+        name: status
+        schema:
+          type: string
+        description: open | answered | closed
+      tags:
+      - Tickets
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Ticket'
+          description: ''
+    post:
+      operationId: v1_tickets_create
+      tags:
+      - Tickets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateTicketRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/CreateTicketRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/CreateTicketRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Ticket'
+          description: ''
+  /api/v1/tickets/{ticket_id}/close/:
+    post:
+      operationId: v1_tickets_close_create
+      parameters:
+      - in: path
+        name: ticket_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Tickets
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketCloseResponse'
+          description: ''
+  /api/v1/tickets/{ticket_id}/reply/:
+    post:
+      operationId: v1_tickets_reply_create
+      parameters:
+      - in: path
+        name: ticket_id
+        schema:
+          type: string
+          format: uuid
+        required: true
+      tags:
+      - Tickets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TicketReplyRequest'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TicketReplyRequest'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TicketReplyRequest'
+        required: true
+      security:
+      - jwtAuth: []
+      - jwtAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TicketMessage'
+          description: ''
+components:
+  schemas:
+    AdvisorEvaluation:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        advisor:
+          type: string
+          format: uuid
+          readOnly: true
+        advisor_name:
+          type: string
+          readOnly: true
+        month_key:
+          type: string
+          maxLength: 7
+        score:
+          type: integer
+          maximum: 100
+          minimum: 1
+        evaluation_note:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - advisor
+      - advisor_name
+      - evaluation_note
+      - id
+      - month_key
+      - score
+      - updated_at
+    AdvisorEvaluationRequest:
+      type: object
+      properties:
+        advisor_id:
+          type: string
+          format: uuid
+          writeOnly: true
+        month_key:
+          type: string
+          minLength: 1
+          maxLength: 7
+        score:
+          type: integer
+          maximum: 100
+          minimum: 1
+        evaluation_note:
+          type: string
+          minLength: 1
+      required:
+      - advisor_id
+      - evaluation_note
+      - month_key
+      - score
+    AdvisorSession:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        session_date:
+          type: string
+          format: date
+        note:
+          type: string
+      required:
+      - id
+      - note
+      - session_date
+    AdvisorSessionRequest:
+      type: object
+      properties:
+        session_date:
+          type: string
+          format: date
+        note:
+          type: string
+          minLength: 1
+        next_session_date:
+          type: string
+          format: date
+          writeOnly: true
+          nullable: true
+      required:
+      - note
+      - session_date
+    AdvisorWorkloadItem:
+      type: object
+      properties:
+        advisor_id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        specialty:
+          type: string
+          nullable: true
+        active_students:
+          type: integer
+        max_capacity:
+          type: integer
+        utilization_percent:
+          type: number
+          format: double
+        tasks_last_7_days:
+          type: integer
+        latest_evaluation_score:
+          type: integer
+          nullable: true
+      required:
+      - active_students
+      - advisor_id
+      - full_name
+      - latest_evaluation_score
+      - max_capacity
+      - specialty
+      - tasks_last_7_days
+      - utilization_percent
+    AssignStaffRequest:
+      type: object
+      properties:
+        advisor_id:
+          type: string
+          format: uuid
+        supporter_id:
+          type: string
+          format: uuid
+          nullable: true
+        note:
+          type: string
+          default: ''
+          maxLength: 255
+      required:
+      - advisor_id
+    BlankEnum:
+      enum:
+      - ''
+    CallTask:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        batch_title:
+          type: string
+          readOnly: true
+        target_phone:
+          type: string
+          maxLength: 11
+        student_name:
+          type: string
+          maxLength: 150
+        status:
+          $ref: '#/components/schemas/CallTaskStatusEnum'
+        assigned_supporter:
+          type: string
+          format: uuid
+          nullable: true
+        supporter_name:
+          type: string
+          readOnly: true
+        suggested_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        suggested_price_toman:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        actual_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+          nullable: true
+        outcome_note:
+          type: string
+        claimed_at:
+          type: string
+          format: date-time
+          nullable: true
+        completed_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - batch_title
+      - id
+      - supporter_name
+      - target_phone
+    CallTaskStatusEnum:
+      enum:
+      - open
+      - mine
+      - done
+      type: string
+      description: |-
+        * `open` - باز (آزاد)
+        * `mine` - در دست پیگیری
+        * `done` - تکمیل شده
+    ChannelTypeEnum:
+      enum:
+      - student_to_advisor
+      - student_to_supporter
+      - advisor_to_head
+      - supporter_to_manager
+      type: string
+      description: |-
+        * `student_to_advisor` - دانش‌آموز به مشاور
+        * `student_to_supporter` - دانش‌آموز به پشتیبان
+        * `advisor_to_head` - مشاور به سرمشاور
+        * `supporter_to_manager` - پشتیبان به مدیر پشتیبانی
+    CheckoutRequest:
+      type: object
+      properties:
+        plan_pricing_id:
+          type: integer
+          minimum: 1
+      required:
+      - plan_pricing_id
+    CheckoutResponse:
+      type: object
+      properties:
+        payment_id:
+          type: string
+          format: uuid
+        track_id:
+          type: string
+        payment_url:
+          type: string
+          format: uri
+      required:
+      - payment_id
+      - payment_url
+      - track_id
+    CompleteCallTaskRequest:
+      type: object
+      properties:
+        actual_minutes:
+          type: integer
+          maximum: 240
+          minimum: 1
+        outcome_note:
+          type: string
+          default: ''
+      required:
+      - actual_minutes
+    CompleteProfileRequest:
+      type: object
+      properties:
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        national_id:
+          type: string
+          minLength: 10
+          maxLength: 10
+        parent_phone:
+          type: string
+          minLength: 11
+          maxLength: 11
+        grade:
+          type: string
+          minLength: 1
+          maxLength: 30
+        specialty:
+          $ref: '#/components/schemas/SpecialtyEnum'
+        exam_type:
+          $ref: '#/components/schemas/ExamTypeEnum'
+      required:
+      - exam_type
+      - full_name
+      - grade
+      - national_id
+      - parent_phone
+      - specialty
+    CreateSupporterCallLogRequest:
+      type: object
+      properties:
+        call_date:
+          type: string
+          format: date
+        duration_minutes:
+          type: integer
+          maximum: 240
+          minimum: 1
+        mood:
+          $ref: '#/components/schemas/MoodEnum'
+        private_note:
+          type: string
+          default: ''
+      required:
+      - call_date
+      - duration_minutes
+      - mood
+    CreateTicketRequest:
+      type: object
+      properties:
+        channel_type:
+          $ref: '#/components/schemas/ChannelTypeEnum'
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 200
+        body:
+          type: string
+          minLength: 1
+        priority:
+          allOf:
+          - $ref: '#/components/schemas/PriorityEnum'
+          default: normal
+      required:
+      - body
+      - channel_type
+      - subject
+    DailyFeedback:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        target_date:
+          type: string
+          format: date
+        feedback_note:
+          type: string
+      required:
+      - feedback_note
+      - id
+      - target_date
+    DailyFeedbackRequest:
+      type: object
+      properties:
+        target_date:
+          type: string
+          format: date
+        feedback_note:
+          type: string
+          minLength: 1
+      required:
+      - feedback_note
+      - target_date
+    DurationMonthsEnum:
+      enum:
+      - 1
+      - 3
+      - 6
+      - 9
+      type: integer
+      description: |-
+        * `1` - ۱ ماهه
+        * `3` - ۳ ماهه
+        * `6` - ۶ ماهه
+        * `9` - ۹ ماهه
+    ExamTypeEnum:
+      enum:
+      - qalamchi
+      - gaj
+      - maz
+      - sanjesh
+      - school
+      - other
+      type: string
+      description: |-
+        * `qalamchi` - قلم‌چی
+        * `gaj` - گاج
+        * `maz` - ماز
+        * `sanjesh` - سنجش
+        * `school` - امتحانات مدرسه
+        * `other` - سایر
+    ExcelBatchUploadRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        description:
+          type: string
+          default: ''
+        file:
+          type: string
+          format: binary
+        suggested_minutes:
+          type: integer
+          minimum: 1
+          default: 5
+        suggested_price_toman:
+          type: integer
+          minimum: 0
+          default: 0
+      required:
+      - file
+      - title
+    ExcelBatchUploadResponse:
+      type: object
+      properties:
+        batch_id:
+          type: integer
+        created_count:
+          type: integer
+        skipped_count:
+          type: integer
+      required:
+      - batch_id
+      - created_count
+      - skipped_count
+    LifecycleStatusEnum:
+      enum:
+      - new
+      - active
+      - inactive
+      type: string
+      description: |-
+        * `new` - جدید (در انتظار تخصیص)
+        * `active` - فعال
+        * `inactive` - غیرفعال
+    MonthlyRollup:
+      type: object
+      properties:
+        jalali_year:
+          type: integer
+        jalali_month:
+          type: integer
+        total_revenue_toman:
+          type: integer
+        verified_payments:
+          type: integer
+        new_subscriptions_by_plan:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+        students_by_lifecycle:
+          type: object
+          additionalProperties:
+            type: integer
+        total_study_hours:
+          type: number
+          format: double
+        total_support_calls:
+          type: integer
+      required:
+      - jalali_month
+      - jalali_year
+      - new_subscriptions_by_plan
+      - students_by_lifecycle
+      - total_revenue_toman
+      - total_study_hours
+      - total_support_calls
+      - verified_payments
+    MoodDonutResponse:
+      type: object
+      properties:
+        counts:
+          type: object
+          additionalProperties:
+            type: integer
+        total_calls:
+          type: integer
+      required:
+      - counts
+      - total_calls
+    MoodEnum:
+      enum:
+      - green
+      - yellow
+      - red
+      type: string
+      description: |-
+        * `green` - سبز (مطلوب)
+        * `yellow` - زرد (نیاز به پیگیری)
+        * `red` - قرمز (هشدار)
+    MySubscriptionResponse:
+      type: object
+      properties:
+        active:
+          type: boolean
+        subscription:
+          allOf:
+          - $ref: '#/components/schemas/Subscription'
+          nullable: true
+      required:
+      - active
+      - subscription
+    Notification:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        title:
+          type: string
+          maxLength: 150
+        message:
+          type: string
+        is_read:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - created_at
+      - id
+      - message
+      - title
+    NotificationMarkAllReadResponse:
+      type: object
+      properties:
+        marked_count:
+          type: integer
+      required:
+      - marked_count
+    NotificationMarkReadResponse:
+      type: object
+      properties:
+        is_read:
+          type: boolean
+      required:
+      - is_read
+    NullEnum:
+      enum:
+      - null
+    OTPRequestRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 11
+      required:
+      - phone
+    OTPRequestResponse:
+      type: object
+      properties:
+        expires_in:
+          type: integer
+      required:
+      - expires_in
+    OTPVerifyRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 11
+        code:
+          type: string
+          minLength: 6
+          maxLength: 6
+      required:
+      - code
+      - phone
+    OTPVerifyResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+        is_new_user:
+          type: boolean
+        user:
+          $ref: '#/components/schemas/UserSummary'
+      required:
+      - access
+      - is_new_user
+      - refresh
+      - user
+    PasswordLoginRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 11
+        password:
+          type: string
+          writeOnly: true
+          minLength: 1
+      required:
+      - password
+      - phone
+    PasswordLoginResponse:
+      type: object
+      properties:
+        access:
+          type: string
+        refresh:
+          type: string
+        user:
+          $ref: '#/components/schemas/UserSummary'
+      required:
+      - access
+      - refresh
+      - user
+    Plan:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        code:
+          type: string
+          maxLength: 50
+          pattern: ^[-a-zA-Z0-9_]+$
+        title:
+          type: string
+          maxLength: 100
+        description:
+          type: string
+        has_supporter:
+          type: boolean
+        weekly_call_quota:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        weekly_advisor_sessions:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        pricings:
+          type: array
+          items:
+            $ref: '#/components/schemas/PlanPricing'
+          readOnly: true
+      required:
+      - code
+      - id
+      - pricings
+      - title
+    PlanPricing:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        duration_months:
+          allOf:
+          - $ref: '#/components/schemas/DurationMonthsEnum'
+          minimum: 0
+          maximum: 32767
+        price_toman:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+        old_price_toman:
+          type: integer
+          maximum: 9223372036854775807
+          minimum: -9223372036854775808
+          format: int64
+          nullable: true
+        discount_percent:
+          type: integer
+          readOnly: true
+      required:
+      - discount_percent
+      - duration_months
+      - id
+      - price_toman
+    PlanTypeEnum:
+      enum:
+      - study
+      - test
+      - review
+      - compensatory
+      type: string
+      description: |-
+        * `study` - مطالعه
+        * `test` - تست‌زنی
+        * `review` - مرور
+        * `compensatory` - جبرانی
+    PriorityEnum:
+      enum:
+      - normal
+      - important
+      - urgent
+      type: string
+      description: |-
+        * `normal` - عادی
+        * `important` - مهم
+        * `urgent` - فوری
+    RoleEnum:
+      enum:
+      - student
+      - advisor
+      - supporter
+      - head_advisor
+      - support_manager
+      - general_manager
+      type: string
+      description: |-
+        * `student` - دانش‌آموز
+        * `advisor` - مشاور
+        * `supporter` - پشتیبان
+        * `head_advisor` - سرمشاور
+        * `support_manager` - مدیر پشتیبانی
+        * `general_manager` - مدیر کل
+    SingleCallTaskCreateRequest:
+      type: object
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 200
+        target_phone:
+          type: string
+          minLength: 1
+          maxLength: 11
+        student_name:
+          type: string
+          default: ''
+          maxLength: 150
+        suggested_minutes:
+          type: integer
+          minimum: 1
+          default: 5
+        suggested_price_toman:
+          type: integer
+          minimum: 0
+          default: 0
+      required:
+      - target_phone
+      - title
+    SpecialtyEnum:
+      enum:
+      - tajrobi
+      - ensani
+      - riazi
+      - farhangian
+      - motavaseteh_1
+      type: string
+      description: |-
+        * `tajrobi` - علوم تجربی
+        * `ensani` - علوم انسانی
+        * `riazi` - ریاضی و فیزیک
+        * `farhangian` - فرهنگیان
+        * `motavaseteh_1` - متوسطه اول
+    StaffCreateRequest:
+      type: object
+      properties:
+        phone:
+          type: string
+          minLength: 1
+          maxLength: 11
+        full_name:
+          type: string
+          minLength: 1
+          maxLength: 150
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        specialty:
+          nullable: true
+          oneOf:
+          - $ref: '#/components/schemas/SpecialtyEnum'
+          - $ref: '#/components/schemas/NullEnum'
+        password:
+          type: string
+          writeOnly: true
+          minLength: 8
+        max_capacity:
+          type: integer
+          minimum: 1
+          default: 50
+      required:
+      - full_name
+      - phone
+      - role
+    StaffSupporterCallLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        student:
+          type: integer
+        supporter_name:
+          type: string
+          readOnly: true
+        call_date:
+          type: string
+          format: date
+          readOnly: true
+        duration_minutes:
+          type: integer
+          maximum: 32767
+          minimum: 0
+        mood:
+          $ref: '#/components/schemas/MoodEnum'
+        private_note:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - call_date
+      - created_at
+      - duration_minutes
+      - id
+      - mood
+      - student
+      - supporter_name
+    StudentCallLogListResponse:
+      type: object
+      properties:
+        quota:
+          $ref: '#/components/schemas/WeeklyCallQuota'
+        calls:
+          type: array
+          items:
+            $ref: '#/components/schemas/StaffSupporterCallLog'
+      required:
+      - calls
+      - quota
+    StudentProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        full_name:
+          type: string
+          readOnly: true
+        phone:
+          type: string
+          readOnly: true
+        grade:
+          type: string
+          maxLength: 30
+        specialty:
+          oneOf:
+          - $ref: '#/components/schemas/SpecialtyEnum'
+          - $ref: '#/components/schemas/BlankEnum'
+        exam_type:
+          $ref: '#/components/schemas/ExamTypeEnum'
+        lifecycle_status:
+          $ref: '#/components/schemas/LifecycleStatusEnum'
+        is_profile_complete:
+          type: boolean
+        advisor:
+          type: string
+          format: uuid
+          nullable: true
+        advisor_name:
+          type: string
+          readOnly: true
+        supporter:
+          type: string
+          format: uuid
+          nullable: true
+        supporter_name:
+          type: string
+          readOnly: true
+        next_session_date:
+          type: string
+          format: date
+          readOnly: true
+      required:
+      - advisor_name
+      - full_name
+      - id
+      - next_session_date
+      - phone
+      - supporter_name
+    StudentProgressReport:
+      type: object
+      properties:
+        student_id:
+          type: integer
+        student_name:
+          type: string
+        total_tasks:
+          type: integer
+        reported_tasks:
+          type: integer
+        completion_rate_percent:
+          type: number
+          format: double
+        planned_minutes:
+          type: integer
+        actual_minutes:
+          type: integer
+        planned_tests:
+          type: integer
+        actual_tests:
+          type: integer
+        avg_score_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          nullable: true
+        taraaz_history:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaraazPoint'
+      required:
+      - actual_minutes
+      - actual_tests
+      - avg_score_percent
+      - completion_rate_percent
+      - planned_minutes
+      - planned_tests
+      - reported_tasks
+      - student_id
+      - student_name
+      - taraaz_history
+      - total_tasks
+    StudyReport:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        actual_type:
+          $ref: '#/components/schemas/PlanTypeEnum'
+        actual_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        total_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        correct_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        wrong_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        score_percent:
+          type: string
+          format: decimal
+          pattern: ^-?\d{0,4}(?:\.\d{0,2})?$
+          readOnly: true
+          nullable: true
+        description:
+          type: string
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - actual_type
+      - id
+      - score_percent
+      - updated_at
+    StudyReportRequest:
+      type: object
+      properties:
+        actual_type:
+          $ref: '#/components/schemas/PlanTypeEnum'
+        actual_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        total_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        correct_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        wrong_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        description:
+          type: string
+      required:
+      - actual_type
+    StudyTask:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        target_date:
+          type: string
+          format: date
+        subject:
+          type: string
+          maxLength: 100
+        topic:
+          type: string
+          maxLength: 200
+        plan_type:
+          $ref: '#/components/schemas/PlanTypeEnum'
+        planned_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        planned_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        report:
+          allOf:
+          - $ref: '#/components/schemas/StudyReport'
+          readOnly: true
+      required:
+      - id
+      - report
+      - subject
+      - target_date
+      - topic
+    StudyTaskRequest:
+      type: object
+      properties:
+        target_date:
+          type: string
+          format: date
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 100
+        topic:
+          type: string
+          minLength: 1
+          maxLength: 200
+        plan_type:
+          $ref: '#/components/schemas/PlanTypeEnum'
+        planned_minutes:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+        planned_tests:
+          type: integer
+          maximum: 2147483647
+          minimum: 0
+      required:
+      - subject
+      - target_date
+      - topic
+    Subscription:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        plan_code:
+          type: string
+          readOnly: true
+        plan_title:
+          type: string
+          readOnly: true
+        duration_months:
+          type: integer
+          readOnly: true
+        status:
+          $ref: '#/components/schemas/SubscriptionStatusEnum'
+        starts_at:
+          type: string
+          format: date-time
+          nullable: true
+        expires_at:
+          type: string
+          format: date-time
+          nullable: true
+      required:
+      - duration_months
+      - id
+      - plan_code
+      - plan_title
+    SubscriptionStatusEnum:
+      enum:
+      - pending
+      - active
+      - expired
+      - cancelled
+      type: string
+      description: |-
+        * `pending` - در انتظار پرداخت
+        * `active` - فعال
+        * `expired` - منقضی شده
+        * `cancelled` - لغو شده
+    SupporterCallsReportItem:
+      type: object
+      properties:
+        supporter_id:
+          type: string
+          format: uuid
+        full_name:
+          type: string
+        regular_calls:
+          type: integer
+        regular_minutes:
+          type: integer
+        mood_breakdown:
+          type: object
+          additionalProperties:
+            type: integer
+        announcement_calls:
+          type: integer
+        announcement_minutes:
+          type: integer
+        announcement_commission_toman:
+          type: integer
+      required:
+      - announcement_calls
+      - announcement_commission_toman
+      - announcement_minutes
+      - full_name
+      - mood_breakdown
+      - regular_calls
+      - regular_minutes
+      - supporter_id
+    SupporterMonthlyCallReportResponse:
+      type: object
+      properties:
+        jalali_year:
+          type: integer
+        jalali_month:
+          type: integer
+        supporters:
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
+      required:
+      - jalali_month
+      - jalali_year
+      - supporters
+    TaraazPoint:
+      type: object
+      properties:
+        exam_title:
+          type: string
+        exam_date:
+          type: string
+          format: date
+        score:
+          type: integer
+      required:
+      - exam_date
+      - exam_title
+      - score
+    TaraazScore:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        exam_title:
+          type: string
+          maxLength: 100
+        exam_date:
+          type: string
+          format: date
+        score:
+          type: integer
+          maximum: 10000
+          minimum: 1000
+      required:
+      - exam_date
+      - exam_title
+      - id
+      - score
+    TaraazScoreRequest:
+      type: object
+      properties:
+        exam_title:
+          type: string
+          minLength: 1
+          maxLength: 100
+        exam_date:
+          type: string
+          format: date
+        score:
+          type: integer
+          maximum: 10000
+          minimum: 1000
+      required:
+      - exam_date
+      - exam_title
+      - score
+    Ticket:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        sender:
+          type: string
+          format: uuid
+        sender_name:
+          type: string
+          readOnly: true
+        recipient:
+          type: string
+          format: uuid
+        recipient_name:
+          type: string
+          readOnly: true
+        channel_type:
+          $ref: '#/components/schemas/ChannelTypeEnum'
+        subject:
+          type: string
+          maxLength: 200
+        priority:
+          $ref: '#/components/schemas/PriorityEnum'
+        status:
+          $ref: '#/components/schemas/TicketStatusEnum'
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+        updated_at:
+          type: string
+          format: date-time
+          readOnly: true
+        messages:
+          type: array
+          items:
+            $ref: '#/components/schemas/TicketMessage'
+          readOnly: true
+      required:
+      - channel_type
+      - created_at
+      - id
+      - messages
+      - recipient
+      - recipient_name
+      - sender
+      - sender_name
+      - subject
+      - updated_at
+    TicketCloseResponse:
+      type: object
+      properties:
+        status:
+          type: string
+      required:
+      - status
+    TicketMessage:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        sender:
+          type: string
+          format: uuid
+        sender_name:
+          type: string
+          readOnly: true
+        sender_role:
+          type: string
+          readOnly: true
+        body:
+          type: string
+        created_at:
+          type: string
+          format: date-time
+          readOnly: true
+      required:
+      - body
+      - created_at
+      - id
+      - sender
+      - sender_name
+      - sender_role
+    TicketReplyRequest:
+      type: object
+      properties:
+        body:
+          type: string
+          minLength: 1
+      required:
+      - body
+    TicketStatusEnum:
+      enum:
+      - open
+      - answered
+      - closed
+      type: string
+      description: |-
+        * `open` - باز
+        * `answered` - پاسخ داده شده
+        * `closed` - بسته شده
+    TokenRefresh:
+      type: object
+      properties:
+        access:
+          type: string
+          readOnly: true
+        refresh:
+          type: string
+      required:
+      - access
+      - refresh
+    TokenRefreshRequest:
+      type: object
+      properties:
+        refresh:
+          type: string
+          minLength: 1
+      required:
+      - refresh
+    UserSummary:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        phone:
+          type: string
+          maxLength: 11
+        full_name:
+          type: string
+          maxLength: 150
+        role:
+          $ref: '#/components/schemas/RoleEnum'
+        specialty:
+          type: string
+          readOnly: true
+      required:
+      - id
+      - phone
+      - specialty
+    WeeklyCallQuota:
+      type: object
+      properties:
+        week_start:
+          type: string
+          format: date
+        week_end:
+          type: string
+          format: date
+        weekly_quota:
+          type: integer
+        completed_calls:
+          type: integer
+        remaining_calls:
+          type: integer
+      required:
+      - completed_calls
+      - remaining_calls
+      - week_end
+      - week_start
+      - weekly_quota
+    ZibalCallbackResponse:
+      type: object
+      properties:
+        verified:
+          type: boolean
+        already_verified:
+          type: boolean
+        subscription_id:
+          type: string
+          format: uuid
+        ref_number:
+          type: string
+        expires_at:
+          type: string
+          format: date-time
+        detail:
+          type: string
+      required:
+      - already_verified
+      - verified
+  securitySchemes:
+    jwtAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
