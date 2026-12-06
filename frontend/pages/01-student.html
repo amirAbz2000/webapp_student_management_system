@@ -3140,7 +3140,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const activeOffset = getActiveReportDayOffset();
             const todayInfo = getIranDateInfo(activeOffset);
             let timeStr = isTimeLocked ? '۰۷:۱۵' : '۲۱:۴۵';
-            document.getElementById('tehran-clock').innerText = `${todayInfo.numericDate} - ${timeStr}`;
+            const __tc = document.getElementById('tehran-clock'); if (__tc) __tc.innerText = `${todayInfo.numericDate} - ${timeStr}`;
         }
 
         function markNotificationsAsRead() {
@@ -7274,6 +7274,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 })();
 </script>
 <script src="../js/api.js?v=20261202v2"></script>
-<script src="../js/student-bridge.js?v=20261202v2"></script>
+<script src="../js/student-bridge.js?v=20261206v1"></script>
 </body>
 </html>

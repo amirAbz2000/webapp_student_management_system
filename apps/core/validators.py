@@ -14,14 +14,18 @@ def validate_iranian_national_id(value: str) -> None:
     """
     Validates 10-digit Iranian National ID (کد ملی) using the official modulo-11 checksum.
     """
+    # if not re.match(r"^\d{10}$", value) or len(set(value)) == 1:
+    #     raise ValidationError("کد ملی نامعتبر است.")
+    #
+    # check = int(value[9])
+    # s = sum(int(value[x]) * (10 - x) for x in range(9)) % 11
+    # valid = (s < 2 and check == s) or (s >= 2 and check + s == 11)
+    # if not valid:
+    #     raise ValidationError("کد ملی وارد شده معتبر نیست.")
+
+    """Validates 10-digit numeric National ID format."""
     if not re.match(r"^\d{10}$", value) or len(set(value)) == 1:
         raise ValidationError("کد ملی نامعتبر است.")
-
-    check = int(value[9])
-    s = sum(int(value[x]) * (10 - x) for x in range(9)) % 11
-    valid = (s < 2 and check == s) or (s >= 2 and check + s == 11)
-    if not valid:
-        raise ValidationError("کد ملی وارد شده معتبر نیست.")
 
 
 

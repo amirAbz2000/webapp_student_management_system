@@ -21,8 +21,17 @@ def complete_student_profile(
     if student_user.role != UserRole.STUDENT:
         raise PermissionDenied("فقط دانش‌آموزان می‌توانند پروفایل دانش‌آموزی تکمیل کنند.")
 
-    validate_iranian_national_id(national_id)
-    validate_iranian_phone(parent_phone)
+    from django.core.exceptions import ValidationError as DjangoValidationError
+
+    try:
+        validate_iranian_national_id(national_id)
+    except DjangoValidationError as exc:
+        raise ValidationError({"national_id": exc.messages or ["کد ملی معتبر نیست."]}) from exc
+
+    try:
+        validate_iranian_phone(parent_phone)
+    except DjangoValidationError as exc:
+        raise ValidationError({"parent_phone": exc.messages or ["شماره تماس معتبر نیست."]}) from exc
 
     if StudentProfile.objects.filter(national_id=national_id).exclude(user=student_user).exists():
         raise ValidationError({"national_id": "این کد ملی قبلاً ثبت شده است."})

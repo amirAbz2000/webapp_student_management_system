@@ -297,6 +297,21 @@
     }
   }
 
+  const GRADE_TO_VAL = {
+    "دوازدهم": "12",
+    "یازدهم": "11",
+    "دهم": "10",
+    "نهم": "9",
+    "هشتم": "8",
+    "هفتم": "7",
+    "12": "12",
+    "11": "11",
+    "10": "10",
+    "9": "9",
+    "8": "8",
+    "7": "7",
+  };
+
   function fillProfileInputs(user, profile) {
     const { firstName, lastName } = splitFullName(profile?.full_name || user.full_name);
     const setVal = (id, val) => {
@@ -306,6 +321,12 @@
     setVal("prof-student-firstname", firstName);
     setVal("prof-student-lastname", lastName);
     setVal("prof-student-phone", user.phone);
+    if (profile?.national_id) setVal("prof-student-nid", toFaDigits(profile.national_id));
+    if (profile?.parent_phone) setVal("prof-parent-phone", toFaDigits(profile.parent_phone));
+    if (profile?.grade) {
+      const gVal = GRADE_TO_VAL[String(profile.grade).trim()] || profile.grade;
+      setVal("prof-grade", gVal);
+    }
     if (profile?.exam_type) setVal("prof-exam-select", EXAM_TO_FA[profile.exam_type] || profile.exam_type);
     if (profile?.specialty) setVal("prof-major", SPECIALTY_TO_FA[profile.specialty] || profile.specialty);
   }

@@ -42,6 +42,8 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             "id",
             "full_name",
             "phone",
+            "national_id",
+            "parent_phone",
             "grade",
             "specialty",
             "exam_type",
