@@ -1476,7 +1476,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">شماره تماس پشتیبان:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="sup-prof-phone" type="tel" value="09129998877"/>
+<input class="w-full border border-meta-sky/20 rounded-xl p-2.5 bg-meta-sky/5 text-center font-bold text-meta-deep cursor-not-allowed" dir="ltr" disabled="" id="sup-prof-phone" readonly="" type="tel" value="09129998877"/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">کد ملی پشتیبان:</label>
@@ -3979,9 +3979,53 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             }
         }
 
-        function saveSupporterProfileInfo() {
+        const FA_TO_SPECIALTY_SUP = {
+            "تجربی": "tajrobi",
+            "انسانی": "ensani",
+            "ریاضی": "riazi",
+            "دوره متوسطه اول": "motevasete_1",
+        };
+
+        async function saveSupporterProfileInfo() {
             syncSupporterProfile();
+            const fn = document.getElementById('sup-prof-firstname')?.value.trim() || '';
+            const ln = document.getElementById('sup-prof-lastname')?.value.trim() || '';
+            const fullName = `${fn} ${ln}`.trim();
+            const major = document.getElementById('sup-prof-major')?.value.trim() || '';
+            const uni = document.getElementById('sup-prof-uni')?.value.trim() || '';
+            const nid = document.getElementById('sup-prof-nid')?.value.trim() || '';
+            const specFa = document.getElementById('sup-prof-specialty')?.value || '';
             const msg = document.getElementById('supporter-prof-save-msg');
+
+            if (typeof MetadarsAPI !== 'undefined' && typeof MetadarsAPI.updateMyProfile === 'function') {
+                try {
+                    const payload = {
+                        university_major: major,
+                        university_name: uni,
+                        national_id: nid,
+                    };
+                    if (fullName) payload.full_name = fullName;
+                    if (FA_TO_SPECIALTY_SUP[specFa]) payload.specialty = FA_TO_SPECIALTY_SUP[specFa];
+                    const updated = await MetadarsAPI.updateMyProfile(payload);
+                    if (updated && typeof AuthStorage !== 'undefined') {
+                        AuthStorage.saveSession({ user: updated });
+                    }
+                    if (msg) {
+                        msg.classList.remove('hidden');
+                        msg.innerText = "اطلاعات پروفایل پشتیبان در سرور ذخیره شد ✓";
+                        setTimeout(() => msg.classList.add('hidden'), 3000);
+                    }
+                    return;
+                } catch (err) {
+                    if (msg) {
+                        msg.classList.remove('hidden');
+                        msg.innerText = err?.message || "خطا در ذخیره اطلاعات در سرور";
+                        setTimeout(() => msg.classList.add('hidden'), 4000);
+                    }
+                    return;
+                }
+            }
+
             if (msg) {
                 msg.classList.remove('hidden');
                 msg.innerText = "اطلاعات پروفایل پشتیبان با موفقیت ذخیره شد ✓";
@@ -7152,18 +7196,29 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             feedback.innerText = "رمز عبور مشاور با موفقیت تغییر کرد ✓";
         }
 
-        function updateSupporterPassword() {
+        async function updateSupporterPassword() {
             const newPass = document.getElementById('sup-new-pass').value;
             const confirmPass = document.getElementById('sup-confirm-pass').value;
             const feedback = document.getElementById('sup-pass-change-feedback');
             feedback.classList.remove('hidden');
 
-            if (!newPass || newPass.length < 4 || newPass !== confirmPass) {
+            if (!newPass || newPass.length < 6 || newPass !== confirmPass) {
                 feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-meta-gold/25 text-meta-navy";
-                feedback.innerText = "رمز عبور باید حداقل ۴ کاراکتر و با تکرار آن یکسان باشد.";
+                feedback.innerText = "رمز عبور باید حداقل ۶ کاراکتر و با تکرار آن یکسان باشد.";
                 return;
             }
-            supporterSavedPassword = newPass;
+
+            if (typeof MetadarsAPI !== 'undefined' && typeof MetadarsAPI.changePassword === 'function') {
+                try {
+                    await MetadarsAPI.changePassword(newPass, confirmPass);
+                } catch (err) {
+                    feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-rose-100 text-rose-800";
+                    feedback.innerText = err?.message || "خطا در تغییر رمز عبور در سرور.";
+                    return;
+                }
+            }
+
+            if (typeof supporterSavedPassword !== 'undefined') supporterSavedPassword = newPass;
             localStorage.setItem('metadars_supporter_pass', newPass);
             document.getElementById('sup-new-pass').value = '';
             document.getElementById('sup-confirm-pass').value = '';
@@ -7300,6 +7355,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 })();
 </script>
 <script src="../js/api.js"></script>
-<script src="../js/supporter-bridge.js"></script>
+<script src="../js/supporter-bridge.js?v=20261208v1"></script>
 </body>
 </html>
