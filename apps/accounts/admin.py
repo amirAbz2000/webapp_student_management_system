@@ -2,6 +2,8 @@ from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.db.models import QuerySet
 
+from apps.billing.models import Subscription
+from apps.students.models import StudentProfile
 from .models import StaffProfile, User
 
 
@@ -19,6 +21,38 @@ class StaffProfileInline(admin.StackedInline):
     )
 
 
+
+
+class StudentProfileInline(admin.StackedInline):
+    model = StudentProfile
+    fk_name = "user"
+    can_delete = False
+    extra = 0
+    autocomplete_fields = ("advisor", "supporter")
+    fields = (
+        "grade",
+        "specialty",
+        "exam_type",
+        "national_id",
+        "parent_phone",
+        "lifecycle_status",
+        "is_profile_complete",
+        "advisor",
+        "supporter",
+        "next_session_date",
+        "next_session_time",
+    )
+
+
+
+
+class SubscriptionInline(admin.TabularInline):
+    model = Subscription
+    fk_name = "student"
+    extra = 0
+    fields = ("plan_pricing", "status", "starts_at", "expires_at")
+
+
 @admin.register(User)
 class CustomUserAdmin(BaseUserAdmin):
     list_per_page = 25
@@ -33,7 +67,7 @@ class CustomUserAdmin(BaseUserAdmin):
     )
     list_filter = ("role", "is_active", "is_staff")
     search_fields = ("phone", "full_name")
-    inlines = (StaffProfileInline,)
+    inlines = (StaffProfileInline, StudentProfileInline, SubscriptionInline)
 
     fieldsets = (
         (None, {"fields": ("phone", "password")}),
@@ -68,8 +102,8 @@ class CustomUserAdmin(BaseUserAdmin):
     def get_queryset(self, request):
         all_objs = getattr(User, "all_objects", None)
         if all_objs is not None:
-            return all_objs.select_related("staff_profile")
-        return super().get_queryset(request).select_related("staff_profile")
+            return all_objs.select_related("staff_profile", "student_profile")
+        return super().get_queryset(request).select_related("staff_profile", "student_profile")
 
     @admin.display(boolean=True, description="حذف‌شده")
     def is_deleted_display(self, obj: User) -> bool:

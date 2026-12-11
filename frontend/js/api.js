@@ -184,6 +184,8 @@ const MetadarsAPI = {
 
   updateNextSession: (studentId, payload) =>
     apiRequest(`/students/${studentId}/next-session/`, { method: "PATCH", body: payload }),
+  updateStudentStatus: (studentId, lifecycle_status) =>
+    apiRequest(`/students/${studentId}/status/`, { method: "PATCH", body: { lifecycle_status } }),
 
   // Planning
   getTasks: (studentId) => apiRequest(`/planning/students/${studentId}/tasks/`),

@@ -1712,18 +1712,19 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <!-- لیست دانش‌آموزان بر اساس گروه انتخاب‌شده -->
 <div class="space-y-3" id="head-advisor-students-list"></div>
 </div>
-<!-- 🟠 تب ۳ مشاور ارشد (مرکز): پروفایل مشاور ارشد (مشخصات قفل‌شده توسط مدیریت + تغییر رمز عبور کشویی) -->
+<!-- 🟠 تب ۳ مشاور ارشد (مرکز): پروفایل کامل مشاور ارشد (مشخصات، تکمیل اطلاعات و تغییر رمز عبور کشویی) -->
 <div class="head-advisor-tab-pane space-y-4" id="head-advisor-tab-profile">
 <div class="bg-gradient-to-br from-meta-navy to-meta-deep text-white p-5 rounded-3xl shadow-xl text-center">
-<div class="w-16 h-16 rounded-2xl bg-white text-meta-navy font-black text-xl flex items-center justify-center mx-auto mb-2.5 border-2 border-meta-gold shadow-md">
+<div class="w-16 h-16 rounded-2xl bg-white text-meta-navy font-black text-xl flex items-center justify-center mx-auto mb-2.5 border-2 border-meta-gold shadow-md" id="ha-prof-avatar">
                             م.ا
                         </div>
 <h2 class="text-lg font-black" id="ha-prof-display-name">دکتر رادمنش</h2>
 <span class="inline-block mt-1 bg-meta-gold text-meta-navy text-[11px] font-black px-3.5 py-0.5 rounded-full">
                             مشاور ارشد دپارتمان <span class="head-active-specialty-label">تجربی</span>
 </span>
+<p class="text-[11px] text-meta-sky/90 mt-2" id="ha-prof-bio-preview">راهبری تیم مشاوران تخصصی و نظارت بر روند تحصیلی دانش‌آموزان</p>
 </div>
-<!-- کادر بازشونده مشخصات پروفایل مشاور ارشد (فقط خواندنی - ثبت‌شده توسط مدیریت) -->
+<!-- کادر بازشونده مشخصات و تکمیل پروفایل مشاور ارشد -->
 <div class="card-soft rounded-3xl overflow-hidden text-xs">
 <button class="w-full p-4 flex items-center justify-between text-right hover:bg-meta-sky/5 transition" onclick="toggleProfileAccordion('head_advisor', 'info')" type="button">
 <div class="flex items-center gap-2.5">
@@ -1733,27 +1734,39 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </svg>
 </div>
 <div>
-<h3 class="font-black text-sm text-meta-navy">مشخصات پروفایل مشاور ارشد</h3>
-<p class="text-[10px] text-meta-deep mt-0.5">اطلاعات ثبت‌شده توسط مدیریت متادرس (غیرقابل ویرایش)</p>
+<h3 class="font-black text-sm text-meta-navy">مشخصات و اطلاعات پروفایل مشاور ارشد</h3>
+<p class="text-[10px] text-meta-deep mt-0.5">مشاهده مشخصات دپارتمان و تکمیل عنوان تخصصی و معرفی کوتاه</p>
 </div>
 </div>
 <span class="text-meta-deep font-black text-sm transition-transform" id="head_advisor-info-box-chevron">▼</span>
 </button>
 <div class="hidden p-4 pt-2 border-t border-meta-sky/15 space-y-3" id="head_advisor-profile-info-box">
-<div>
-<label class="block text-meta-deep mb-1 font-bold">دپارتمان تخصصی مشاور ارشد (تعیین‌شده توسط مدیریت):</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/10 font-black text-meta-royal text-center cursor-not-allowed" disabled="" id="ha-prof-specialty-readonly" type="text" value="تجربی"/>
-</div>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
-<label class="block text-meta-deep mb-1 font-bold">نام و نام خانوادگی:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-meta-navy text-center cursor-not-allowed" disabled="" id="ha-prof-name-input" type="text" value="دکتر رادمنش"/>
+<label class="block text-meta-deep mb-1 font-bold">دپارتمان تخصصی :</label>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/10 font-black text-meta-royal text-center cursor-not-allowed" disabled="" id="ha-prof-specialty-readonly" type="text" value="تجربی"/>
 </div>
 <div>
-<label class="block text-meta-deep mb-1 font-bold">شماره تماس:</label>
+<label class="block text-meta-deep mb-1 font-bold">شماره تماس :</label>
 <input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-center text-meta-navy cursor-not-allowed" dir="ltr" disabled="" id="ha-prof-phone-input" type="tel" value="09120001111"/>
 </div>
 </div>
+<div>
+<label class="block text-meta-deep mb-1 font-bold">نام و نام خانوادگی:</label>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="ha-prof-name-input" type="text" value="دکتر رادمنش"/>
+</div>
+<div>
+<label class="block text-meta-deep mb-1 font-bold">عنوان / سوابق یا رشته تخصصی:</label>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="ha-prof-title-input" placeholder="مثال: متخصص برنامه‌ریزی کنکور و راهبر تیم مشاوره" type="text" value="سرپرست تیم مشاوره تحصیلی"/>
+</div>
+<div>
+<label class="block text-meta-deep mb-1 font-bold">معرفی کوتاه / یادداشت پروفایل:</label>
+<textarea class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="ha-prof-bio-input" placeholder="توضیحات کوتاه درباره رویکرد مشاوره و نظارت دپارتمان..." rows="2">راهبری تیم مشاوران تخصصی و نظارت بر روند تحصیلی دانش‌آموزان</textarea>
+</div>
+<div class="hidden text-[11px] p-2 rounded-xl text-center font-bold" id="ha-prof-save-feedback"></div>
+<button class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-3 rounded-2xl transition" onclick="saveHeadAdvisorProfileDetails()" type="button">
+                                ذخیره اطلاعات پروفایل
+                            </button>
 </div>
 </div>
 <!-- کادر بازشونده تغییر رمز عبور مشاور ارشد -->
@@ -5862,18 +5875,29 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             renderHeadAdvisorViews();
         }
 
-        function updateHeadAdvisorPassword() {
+        async function updateHeadAdvisorPassword() {
             const newPass = document.getElementById('ha-new-pass').value;
             const confirmPass = document.getElementById('ha-confirm-pass').value;
             const feedback = document.getElementById('ha-pass-change-feedback');
             feedback.classList.remove('hidden');
 
-            if (!newPass || newPass.length < 4 || newPass !== confirmPass) {
+            if (!newPass || newPass.length < 6 || newPass !== confirmPass) {
                 feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-meta-gold/25 text-meta-navy";
-                feedback.innerText = "رمز عبور باید حداقل ۴ کاراکتر و با تکرار آن یکسان باشد.";
+                feedback.innerText = "رمز عبور باید حداقل ۶ کاراکتر و با تکرار آن یکسان باشد.";
                 return;
             }
-            adminSavedPassword = newPass;
+
+            if (typeof MetadarsAPI !== 'undefined' && typeof MetadarsAPI.changePassword === 'function') {
+                try {
+                    await MetadarsAPI.changePassword(newPass, confirmPass);
+                } catch (err) {
+                    feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-rose-100 text-rose-800";
+                    feedback.innerText = err?.message || "خطا در تغییر رمز عبور در سرور.";
+                    return;
+                }
+            }
+
+            if (typeof adminSavedPassword !== 'undefined') adminSavedPassword = newPass;
             localStorage.setItem('metadars_admin_pass', newPass);
             document.getElementById('ha-new-pass').value = '';
             document.getElementById('ha-confirm-pass').value = '';
@@ -7299,7 +7323,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
   updateAuthView();
 })();
 </script>
-<script src="../js/api.js"></script>
-<script src="../js/head-advisor-bridge.js"></script>
+<script src="../js/api.js?v=20261209v3"></script>
+<script src="../js/head-advisor-bridge.js?v=20261211v5"></script>
 </body>
 </html>

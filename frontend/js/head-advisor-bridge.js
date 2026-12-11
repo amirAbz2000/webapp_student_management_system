@@ -103,6 +103,22 @@
     };
   };
 
+  const origSwitchHeadTab = window.switchHeadAdvisorTab;
+  window.switchHeadAdvisorTab = function (tabName) {
+    if (typeof origSwitchHeadTab === "function") origSwitchHeadTab(tabName);
+    if (tabName === "profile" && currentHeadUser) {
+      const realName = currentHeadUser.full_name || currentHeadUser.phone || "";
+      if (realName) {
+        const disp = document.getElementById("ha-prof-display-name");
+        const inp = document.getElementById("ha-prof-name-input");
+        const hdrTitle = document.getElementById("header-title");
+        if (disp) disp.innerText = realName;
+        if (inp) inp.value = realName;
+        if (hdrTitle) hdrTitle.innerText = realName;
+      }
+    }
+  };
+
   function safeRun(fnName) {
     if (typeof window[fnName] === "function") {
       try {
@@ -146,8 +162,9 @@
   function mapStaffToUi(apiList, fallbackSpecFa) {
     return (apiList || []).map((u) => {
       const { firstName, lastName } = splitFullName(u.full_name || u.phone);
+      const cleanId = String(u.id);
       return {
-        id: String(u.id),
+        id: cleanId,
         backendId: u.id,
         firstName,
         lastName,
@@ -383,6 +400,19 @@
     }
   };
 
+  const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+  function resolveStaffUuid(rawVal, list, selectEl) {
+    const val = String(rawVal || "").trim();
+    if (UUID_RE.test(val)) return val;
+    const pool = Array.isArray(list) ? list : [];
+    const matched =
+      pool.find((item) => String(item.id) === val || String(item.backendId) === val) ||
+      (selectEl && selectEl.selectedIndex > 0 ? pool[selectEl.selectedIndex - 1] : null);
+    const candidate = matched ? String(matched.backendId || matched.id || "").trim() : "";
+    return UUID_RE.test(candidate) ? candidate : "";
+  }
+
   // ۲. تخصیص مشاور و پشتیبان به دانش‌آموز -> POST /api/v1/students/<id>/assign/
   window.assignAdvisorAndSupporterToStudent = async function (studentId) {
     const advSelect = document.getElementById(`assign-adv-select-${studentId}`);
@@ -394,26 +424,48 @@
       return alert("لطفاً ابتدا یک مشاور انتخاب کنید.");
     }
 
-    const advId = parseInt(toLatinDigits(advVal), 10);
-    if (!Number.isInteger(advId) || advId <= 0) {
-      return alert("مشاور انتخاب‌شده معتبر نیست.");
+    const advUuid = resolveStaffUuid(
+      advVal,
+      typeof registeredAdvisorsList !== "undefined" ? registeredAdvisorsList : [],
+      advSelect
+    );
+    if (!advUuid) {
+      return alert("مشاور انتخاب‌شده معتبر نیست. لطفاً صفحه را رفرش کنید.");
     }
 
-    const payload = { advisor_id: advId };
+    const payload = { advisor_id: advUuid };
     const supVal = String(supSelect.value || "").trim();
     if (supVal && supVal !== "none") {
-      const supId = parseInt(toLatinDigits(supVal), 10);
-      if (Number.isInteger(supId) && supId > 0) {
-        payload.supporter_id = supId;
+      const supUuid = resolveStaffUuid(
+        supVal,
+        typeof registeredSupportersList !== "undefined" ? registeredSupportersList : [],
+        supSelect
+      );
+      if (supUuid) {
+        payload.supporter_id = supUuid;
       }
     }
 
     try {
-      await MetadarsAPI.assignStaff(Number(studentId), payload);
+      const numericStudentId = parseInt(toLatinDigits(String(studentId)), 10);
+      await MetadarsAPI.assignStaff(numericStudentId, payload);
       await refreshAllHeadAdvisorData();
       alert("تخصیص مشاور و پشتیبان با موفقیت در سرور ثبت شد ✓");
     } catch (err) {
-      alert(err.message);
+      console.error("[head-advisor-bridge] assign error:", err, payload);
+      alert(err?.message || "خطا در ثبت تخصیص در سرور.");
+    }
+  };
+
+  // ۲.۵ تغییر وضعیت دانش‌آموز (فعال / غیرفعال) -> PATCH /api/v1/students/<id>/status/
+  window.toggleStudentActiveGroupStatus = async function (studentId, targetGroup) {
+    try {
+      const numericStudentId = parseInt(toLatinDigits(String(studentId)), 10);
+      await MetadarsAPI.updateStudentStatus(numericStudentId, targetGroup);
+      await refreshAllHeadAdvisorData();
+      alert(targetGroup === "inactive" ? "دانش‌آموز غیرفعال شد ✓" : "دانش‌آموز مجدداً فعال شد ✓");
+    } catch (err) {
+      alert(err?.message || "خطا در تغییر وضعیت دانش‌آموز.");
     }
   };
 
@@ -432,15 +484,19 @@
       chosenVal = String(registeredAdvisorsList[0].id);
     }
 
-    const advisorId = parseInt(toLatinDigits(chosenVal), 10);
-    if (!Number.isInteger(advisorId) || advisorId <= 0) {
+    const advisorUuid = resolveStaffUuid(
+      chosenVal,
+      typeof registeredAdvisorsList !== "undefined" ? registeredAdvisorsList : [],
+      sel
+    );
+    if (!advisorUuid) {
       return alert("لطفاً یک مشاور انتخاب کنید.");
     }
 
     const today = window.getIranDateInfo(0);
     try {
       await MetadarsAPI.saveEvaluation({
-        advisor_id: advisorId,
+        advisor_id: advisorUuid,
         month_key: today.monthKey,
         score: 90,
         evaluation_note: txt,

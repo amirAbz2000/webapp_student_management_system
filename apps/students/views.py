@@ -97,3 +97,28 @@ class UpdateNextSessionView(APIView):
         if changed:
             profile.save(update_fields=changed)
         return Response(_StudentProfileSerializer(profile).data)
+
+
+class UpdateStudentLifecycleStatusView(APIView):
+    permission_classes = [IsHeadAdvisor | IsGeneralManager]
+
+    @extend_schema(
+        tags=["Students"],
+        request=inline_serializer(
+            name="StudentLifecycleStatusRequest",
+            fields={"lifecycle_status": serializers.ChoiceField(choices=["new", "active", "inactive"])},
+        ) if "inline_serializer" in globals() else None,
+        responses=StudentProfileSerializer,
+    )
+    def patch(self, request, student_id: int):
+        from apps.students.models import StudentLifecycleStatus
+        profile = get_object_or_404(get_visible_students(user=request.user), id=student_id)
+        target = request.data.get("lifecycle_status")
+        if target not in {StudentLifecycleStatus.NEW, StudentLifecycleStatus.ACTIVE, StudentLifecycleStatus.INACTIVE}:
+            return Response(
+                {"detail": "وضعیت انتخاب‌شده معتبر نیست."},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
+        profile.lifecycle_status = target
+        profile.save(update_fields=["lifecycle_status", "updated_at"])
+        return Response(StudentProfileSerializer(profile).data, status=status.HTTP_200_OK)
