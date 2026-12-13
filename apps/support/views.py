@@ -50,7 +50,9 @@ class StudentCallLogListCreateView(APIView):
     )
     def get(self, request, student_id: int):
         profile = get_object_or_404(get_visible_students(user=request.user), id=student_id)
-        logs = get_visible_call_logs(user=request.user, student_profile=profile)
+        all_logs = get_visible_call_logs(user=request.user, student_profile=profile)
+        total_logs = all_logs.count()
+        logs = all_logs[max(0, total_logs - 20):]
         serializer_cls = (
             StudentSupporterCallLogSerializer
             if request.user.role == UserRole.STUDENT

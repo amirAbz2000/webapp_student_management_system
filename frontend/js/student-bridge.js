@@ -382,13 +382,14 @@
       advisorPhone: defaultStudentTemplate.advisorPhone || "",
       supporterName: profile?.supporter_name || "بدون پشتیبان",
       nextSessionDateStr: profile?.next_session_date || "تعیین نشده",
-      nextSessionTime: defaultStudentTemplate.nextSessionTime || "18:00",
+      nextSessionTime: profile?.next_session_time || defaultStudentTemplate.nextSessionTime || "18:00",
       sessionLogs: [],
       weeklyCalls: [],
     };
 
     advisorStudents = [hydratedStudent];
     advisorFeedbacks = [];
+    if (typeof syncStudentSessionDisplay === "function") syncStudentSessionDisplay();
     fillProfileInputs(user, profile);
 
     document.querySelectorAll(".advisor-name-display").forEach((el) => {

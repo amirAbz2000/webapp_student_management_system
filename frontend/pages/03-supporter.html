@@ -4739,53 +4739,86 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             document.getElementById('supporter-student-advisor-phone').innerText = stu.advisorPhone;
             document.getElementById('supporter-student-advisor-phone-link').href = `tel:${stu.advisorPhone}`;
 
+            window.supporterChecklistWeekMap = window.supporterChecklistWeekMap || {};
+            window.changeSupporterChecklistWeek = window.changeSupporterChecklistWeek || function (studentId, delta) {
+                const targetStu = advisorStudents.find(s => s.id === studentId);
+                if (!targetStu) return;
+                const q = Math.max(1, Number(targetStu.weeklyQuota) || 2);
+                const maxWeek = Math.floor((targetStu.weeklyCalls || []).length / q);
+                const cur = window.supporterChecklistWeekMap[studentId] !== undefined
+                    ? window.supporterChecklistWeekMap[studentId]
+                    : maxWeek;
+                window.supporterChecklistWeekMap[studentId] = Math.max(0, Math.min(maxWeek, cur + delta));
+                renderSupporterViews();
+            };
+
             document.getElementById('supporter-selected-student-total-badge').innerText = `مجموع تماس این دانش‌آموز: ${stu.weeklyCalls.length.toLocaleString('fa-IR')}`;
             const rowsContainer = document.getElementById('supporter-single-student-checklist-rows');
             rowsContainer.innerHTML = '';
 
-            const numRows = Math.floor(stu.weeklyCalls.length / quota) + 1;
-
-            for (let r = 0; r < numRows; r++) {
-                const startIdx = r * quota;
-                const rowCalls = stu.weeklyCalls.slice(startIdx, startIdx + quota);
-                const isRowComplete = rowCalls.length >= quota;
-
-                const boxesHTML = Array.from({ length: quota }, (_, slotIdx) => {
-                    const callItem = rowCalls[slotIdx];
-                    if (callItem) {
-                        const timeFa = callItem.timeStr.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-                        return `
-                            <div class="p-2.5 rounded-xl bg-meta-royal text-white flex items-center justify-between text-[10px] shadow-sm">
-                                <div>
-                                    <span class="font-black">✓ تماس ${(slotIdx + 1).toLocaleString('fa-IR')}</span>
-                                    <div class="text-white/85 mt-0.5">${callItem.dateStr} (${timeFa})</div>
-                                </div>
-                                <button onclick="deleteSupporterCall('${stu.id}', ${callItem.id})" class="text-meta-gold font-black px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20" title="حذف">✕</button>
-                            </div>
-                        `;
-                    } else {
-                        return `
-                            <div class="p-2.5 rounded-xl bg-white border border-dashed border-meta-sky/40 text-meta-deep flex items-center justify-center text-[10px] font-bold py-3.5">
-                                نوبت تماس ${(slotIdx + 1).toLocaleString('fa-IR')} (خالی)
-                            </div>
-                        `;
-                    }
-                }).join('');
-
-                rowsContainer.innerHTML += `
-                    <div class="p-3.5 rounded-2xl ${isRowComplete ? 'bg-meta-gold/15 border border-meta-darkgold/30' : 'bg-meta-sky/5 border border-meta-sky/25'} space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="font-black text-meta-navy">هفته ${(r + 1).toLocaleString('fa-IR')} پیگیری (${stu.name})</span>
-                            <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${isRowComplete ? 'bg-meta-gold text-meta-navy' : 'bg-meta-sky/15 text-meta-royal'}">
-                                ${isRowComplete ? 'تکمیل شده ✓' : `${rowCalls.length.toLocaleString('fa-IR')} از ${quota.toLocaleString('fa-IR')} تماس`}
-                            </span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-2">
-                            ${boxesHTML}
-                        </div>
-                    </div>
-                `;
+            const safeQuota = Math.max(1, Number(quota) || 2);
+            const totalWeeks = Math.floor(stu.weeklyCalls.length / safeQuota) + 1;
+            const latestWeekIdx = totalWeeks - 1;
+            if (window.supporterChecklistWeekMap[stu.id] === undefined || window.supporterChecklistWeekMap[stu.id] > latestWeekIdx) {
+                window.supporterChecklistWeekMap[stu.id] = latestWeekIdx;
             }
+            const r = Math.max(0, window.supporterChecklistWeekMap[stu.id]);
+            const startIdx = r * safeQuota;
+            const rowCalls = stu.weeklyCalls.slice(startIdx, startIdx + safeQuota);
+            const isRowComplete = rowCalls.length >= safeQuota;
+            const isCurrentWeek = r === latestWeekIdx;
+
+            const boxesHTML = Array.from({ length: safeQuota }, (_, slotIdx) => {
+                const callItem = rowCalls[slotIdx];
+                if (callItem) {
+                    const timeFa = (callItem.timeStr || '').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]).trim();
+                    const dateTimeText = timeFa ? `${callItem.dateStr} (${timeFa})` : callItem.dateStr;
+                    return `
+                        <div class="p-2.5 rounded-xl bg-meta-royal text-white flex items-center justify-between text-[10px] shadow-sm">
+                            <div>
+                                <span class="font-black">✓ تماس ${(slotIdx + 1).toLocaleString('fa-IR')}</span>
+                                <div class="text-white/85 mt-0.5">${dateTimeText}</div>
+                            </div>
+                            <button onclick="deleteSupporterCall('${stu.id}', ${callItem.id})" class="text-meta-gold font-black px-1.5 py-0.5 rounded bg-white/10 hover:bg-white/20" title="حذف">✕</button>
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="p-2.5 rounded-xl bg-white border border-dashed border-meta-sky/40 text-meta-deep flex items-center justify-center text-[10px] font-bold py-3.5">
+                            نوبت تماس ${(slotIdx + 1).toLocaleString('fa-IR')} (خالی)
+                        </div>
+                    `;
+                }
+            }).join('');
+
+            const weekNavHTML = totalWeeks > 1 ? `
+                <div class="flex items-center justify-between bg-white/80 border border-meta-sky/25 rounded-xl px-2.5 py-1.5 text-[10px]">
+                    <button type="button" onclick="changeSupporterChecklistWeek('${stu.id}', -1)" ${r === 0 ? 'disabled' : ''} class="font-black px-2 py-0.5 rounded-lg ${r === 0 ? 'text-meta-deep/35 cursor-not-allowed' : 'text-meta-royal hover:bg-meta-sky/15'}">
+                        ‹ هفته قبل
+                    </button>
+                    <span class="font-bold text-meta-deep">
+                        هفته ${(r + 1).toLocaleString('fa-IR')} از ${totalWeeks.toLocaleString('fa-IR')} ${isCurrentWeek ? '(جاری)' : ''}
+                    </span>
+                    <button type="button" onclick="changeSupporterChecklistWeek('${stu.id}', 1)" ${isCurrentWeek ? 'disabled' : ''} class="font-black px-2 py-0.5 rounded-lg ${isCurrentWeek ? 'text-meta-deep/35 cursor-not-allowed' : 'text-meta-royal hover:bg-meta-sky/15'}">
+                        هفته بعد ›
+                    </button>
+                </div>
+            ` : '';
+
+            rowsContainer.innerHTML = `
+                <div class="p-3.5 rounded-2xl ${isRowComplete ? 'bg-meta-gold/15 border border-meta-darkgold/30' : 'bg-meta-sky/5 border border-meta-sky/25'} space-y-2.5">
+                    ${weekNavHTML}
+                    <div class="flex items-center justify-between">
+                        <span class="font-black text-meta-navy">هفته ${(r + 1).toLocaleString('fa-IR')} پیگیری (${stu.name})</span>
+                        <span class="text-[10px] font-black px-2.5 py-0.5 rounded-full ${isRowComplete ? 'bg-meta-gold text-meta-navy' : 'bg-meta-sky/15 text-meta-royal'}">
+                            ${isRowComplete ? 'تکمیل شده ✓' : `${rowCalls.length.toLocaleString('fa-IR')} از ${safeQuota.toLocaleString('fa-IR')} تماس`}
+                        </span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        ${boxesHTML}
+                    </div>
+                </div>
+            `;
 
             renderSupporterAnnouncements();
             renderSupporterDonutReport();

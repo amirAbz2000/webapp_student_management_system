@@ -197,9 +197,11 @@
     });
   }
 
-  async function hydrateStudentCalls(studentObj) {
+  async function hydrateStudentCalls(studentObj, force = false) {
+    if (!studentObj || (studentObj._callsLoaded && !force)) return;
     try {
       const data = await MetadarsAPI.getStudentCalls(studentObj.backendId);
+      studentObj._callsLoaded = true;
       if (data?.quota?.weekly_quota) {
         studentObj.weeklyQuota = data.quota.weekly_quota;
         studentObj.planName =
@@ -287,7 +289,9 @@
       weeklyCalls: [],
     }));
 
-    await Promise.all(advisorStudents.map(hydrateStudentCalls));
+    if (advisorStudents.length > 0) {
+      await hydrateStudentCalls(advisorStudents[0]);
+    }
 
     const stuSelect = document.getElementById("supporter-student-select");
     if (stuSelect) {
@@ -332,6 +336,16 @@
     }
   }
 
+  const origChangeStudent = window.changeSupporterSelectedStudent;
+  window.changeSupporterSelectedStudent = async function (studentId) {
+    if (typeof origChangeStudent === "function") origChangeStudent(studentId);
+    const stu = advisorStudents.find((s) => s.id === studentId);
+    if (stu && !stu._callsLoaded) {
+      await hydrateStudentCalls(stu);
+      safeRun("renderSupporterViews");
+    }
+  };
+
   // ۱. ثبت تماس جدید -> POST /api/v1/support/students/<id>/calls/
   window.submitSupporterChecklistCall = async function () {
     const stu = advisorStudents.find((s) => s.id === supporterSelectedStudentId);
@@ -358,7 +372,10 @@
       });
 
       document.getElementById("call-secret-note").value = "";
-      await hydrateStudentCalls(stu);
+      if (window.supporterChecklistWeekMap) {
+        delete window.supporterChecklistWeekMap[stu.id];
+      }
+      await hydrateStudentCalls(stu, true);
       safeRun("renderSupporterViews");
     } catch (err) {
       alert(err.message);
