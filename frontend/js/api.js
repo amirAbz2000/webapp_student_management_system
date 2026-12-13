@@ -198,6 +198,8 @@ const MetadarsAPI = {
   getSessions: (studentId) => apiRequest(`/planning/students/${studentId}/sessions/`),
   logSession: (studentId, payload) =>
     apiRequest(`/planning/students/${studentId}/sessions/`, { method: "POST", body: payload }),
+  deleteSession: (sessionId) =>
+    apiRequest(`/planning/sessions/${sessionId}/`, { method: "DELETE" }),
   getFeedbacks: (studentId) => apiRequest(`/planning/students/${studentId}/feedback/`),
   saveFeedback: (studentId, payload) =>
     apiRequest(`/planning/students/${studentId}/feedback/`, { method: "POST", body: payload }),

@@ -106,6 +106,9 @@
   const origSwitchHeadTab = window.switchHeadAdvisorTab;
   window.switchHeadAdvisorTab = function (tabName) {
     if (typeof origSwitchHeadTab === "function") origSwitchHeadTab(tabName);
+    if (tabName === "reports" && currentHeadUser) {
+      refreshAllHeadAdvisorData();
+    }
     if (tabName === "profile" && currentHeadUser) {
       const realName = currentHeadUser.full_name || currentHeadUser.phone || "";
       if (realName) {
@@ -270,6 +273,23 @@
     advisorStudents =
       studentsRes.status === "fulfilled" ? mapStudentsToUi(studentsRes.value, specFa) : [];
 
+    await Promise.all(
+      advisorStudents.map(async (stu) => {
+        try {
+          const sessions = await MetadarsAPI.getSessions(stu.backendId);
+          if (Array.isArray(sessions)) {
+            stu.sessionLogs = sessions.map((s) => ({
+              id: s.id,
+              date: toFaDigits(s.session_date),
+              note: s.note,
+            }));
+          }
+        } catch (err) {
+          console.warn("[head-advisor-bridge] sessions load warning:", stu.backendId, err);
+        }
+      })
+    );
+
     if (ticketsRes.status === "fulfilled") {
       hydrateTickets(ticketsRes.value, currentHeadUser.id);
     }
@@ -329,6 +349,13 @@
     setVal("ha-prof-name-input", headName);
     setVal("ha-prof-phone-input", user.phone);
     setVal("ha-new-adv-specialty", specFa);
+    try {
+      const savedMeta = JSON.parse(localStorage.getItem(`metadars_ha_meta_${user.id}`) || "{}");
+      const resolvedTitle = user.university_major || savedMeta.title || "";
+      const resolvedBio = user.bio || savedMeta.bio || "";
+      if (resolvedTitle) setVal("ha-prof-title-input", resolvedTitle);
+      if (resolvedBio) setVal("ha-prof-bio-input", resolvedBio);
+    } catch {}
 
     await refreshAllHeadAdvisorData();
 
@@ -348,6 +375,70 @@
       window.switchHeadAdvisorTab("students");
     }
   }
+
+  // ۰. ذخیره پروفایل مشاور ارشد در سرور -> PATCH /api/v1/auth/me/
+  window.saveHeadAdvisorProfileDetails = async function () {
+    const nameInput = document.getElementById("ha-prof-name-input");
+    const titleInput = document.getElementById("ha-prof-title-input");
+    const bioInput = document.getElementById("ha-prof-bio-input");
+    const feedback = document.getElementById("ha-prof-save-feedback") || document.getElementById("ha-prof-save-msg");
+
+    const fullName = nameInput?.value.trim() || "";
+    const title = titleInput?.value.trim() || "";
+    const bio = bioInput?.value.trim() || "";
+
+    if (!fullName) {
+      if (feedback) {
+        feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-red-50 text-red-600";
+        feedback.innerText = "لطفاً نام و نام خانوادگی مشاور ارشد را وارد کنید.";
+      }
+      return;
+    }
+
+    try {
+      const updatedUser = await MetadarsAPI.updateMyProfile({
+        full_name: fullName,
+        university_major: title.slice(0, 120),
+        bio,
+      });
+      currentHeadUser = updatedUser;
+      if (typeof AuthStorage !== "undefined") {
+        AuthStorage.saveSession({ user: updatedUser });
+      }
+      localStorage.setItem(
+        `metadars_ha_meta_${updatedUser.id}`,
+        JSON.stringify({ title, bio })
+      );
+
+      const specFa = SPECIALTY_TO_FA[updatedUser.specialty] || "تجربی";
+      if (typeof headMentorsBySpecialty !== "undefined") {
+        headMentorsBySpecialty[specFa] = fullName;
+      }
+      const disp = document.getElementById("ha-prof-display-name");
+      if (disp) disp.innerText = fullName;
+      const hdrTitle = document.getElementById("header-title");
+      if (hdrTitle && currentHeadAdvisorTab === "profile") {
+        hdrTitle.innerText = fullName;
+      }
+
+      if (feedback) {
+        feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-emerald-50 text-emerald-700";
+        feedback.innerText = "اطلاعات پروفایل مشاور ارشد با موفقیت در سرور ذخیره شد ✓";
+        setTimeout(() => feedback.classList.add("hidden"), 3500);
+      }
+    } catch (err) {
+      if (feedback) {
+        feedback.className = "text-[11px] p-2 rounded-xl text-center font-bold bg-red-50 text-red-600";
+        feedback.innerText = err?.message || "خطا در ذخیره اطلاعات پروفایل.";
+      } else {
+        alert(err?.message || "خطا در ذخیره اطلاعات پروفایل.");
+      }
+    }
+  };
+
+  window.saveHeadAdvisorProfile = function () {
+    return window.saveHeadAdvisorProfileDetails();
+  };
 
   // ۱. ساخت اکانت مشاور جدید -> POST /api/v1/auth/staff/
   window.createAdvisorByHeadAdvisor = async function () {

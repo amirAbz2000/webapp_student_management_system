@@ -23,6 +23,8 @@ class UserSummarySerializer(serializers.ModelSerializer):
     university_name = serializers.SerializerMethodField()
     national_id = serializers.SerializerMethodField()
     alocom_link = serializers.SerializerMethodField()
+    bio = serializers.SerializerMethodField()
+    head_advisor_name = serializers.SerializerMethodField()
 
     def _staff(self, obj):
         return getattr(obj, "staff_profile", None)
@@ -47,6 +49,23 @@ class UserSummarySerializer(serializers.ModelSerializer):
         sp = self._staff(obj)
         return sp.alocom_link if sp else ""
 
+    def get_bio(self, obj):
+        sp = self._staff(obj)
+        return sp.bio if sp else ""
+
+    def get_head_advisor_name(self, obj):
+        sp = self._staff(obj)
+        spec = sp.specialty if sp else None
+        if not spec:
+            return None
+        head = (
+            User.objects.active()
+            .filter(role=UserRole.HEAD_ADVISOR, staff_profile__specialty=spec)
+            .order_by("created_at")
+            .first()
+        )
+        return (head.full_name or head.phone) if head else None
+
     class Meta:
         model = User
         fields = (
@@ -59,6 +78,8 @@ class UserSummarySerializer(serializers.ModelSerializer):
             "university_name",
             "national_id",
             "alocom_link",
+            "bio",
+            "head_advisor_name",
         )
 
 
@@ -89,3 +110,4 @@ class UpdateMyProfileSerializer(serializers.Serializer):
     university_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
     national_id = serializers.CharField(max_length=10, required=False, allow_blank=True)
     alocom_link = serializers.URLField(max_length=300, required=False, allow_blank=True)
+    bio = serializers.CharField(required=False, allow_blank=True)

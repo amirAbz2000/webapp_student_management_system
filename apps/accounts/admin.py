@@ -1,3 +1,4 @@
+from django import forms
 from django.contrib import admin, messages
 from django.contrib.auth.admin import UserAdmin as BaseUserAdmin
 from django.db.models import QuerySet
@@ -13,11 +14,13 @@ class StaffProfileInline(admin.StackedInline):
     extra = 0
     fields = (
         "specialty",
+        "is_head_advisor",
         "max_capacity",
         "university_major",
         "university_name",
         "national_id",
         "alocom_link",
+        "bio",
     )
 
 
@@ -138,9 +141,61 @@ class CustomUserAdmin(BaseUserAdmin):
         self.message_user(request, f"{restored} کاربر بازیابی شدند.", messages.SUCCESS)
 
 
+class StaffProfileAdminForm(forms.ModelForm):
+    full_name = forms.CharField(
+        label="نام و نام خانوادگی",
+        max_length=150,
+        required=False,
+    )
+
+    class Meta:
+        model = StaffProfile
+        fields = "__all__"
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        user = getattr(self.instance, "user", None)
+        if user is not None:
+            self.fields["full_name"].initial = user.full_name
+
+    def save(self, commit=True):
+        instance = super().save(commit=commit)
+        user = getattr(instance, "user", None)
+        if user is not None:
+            new_name = (self.cleaned_data.get("full_name") or "").strip()
+            if user.full_name != new_name:
+                user.full_name = new_name
+                user.save(update_fields=["full_name"])
+        return instance
+
+
 @admin.register(StaffProfile)
 class StaffProfileAdmin(admin.ModelAdmin):
-    list_display = ("user", "specialty", "max_capacity", "university_name")
-    list_filter = ("specialty",)
-    search_fields = ("user__phone", "user__full_name", "university_name", "national_id")
+    form = StaffProfileAdminForm
+    list_display = (
+        "get_full_name",
+        "user",
+        "specialty",
+        "is_head_advisor",
+        "max_capacity",
+        "university_major",
+    )
+    list_filter = ("specialty", "is_head_advisor")
+    search_fields = ("user__phone", "user__full_name", "university_name", "university_major", "national_id")
     autocomplete_fields = ("user",)
+    fields = (
+        "user",
+        "full_name",
+        "specialty",
+        "is_head_advisor",
+        "max_capacity",
+        "university_major",
+        "university_name",
+        "national_id",
+        "alocom_link",
+        "bio",
+    )
+
+    @admin.display(description="نام و نام خانوادگی", ordering="user__full_name")
+    def get_full_name(self, obj: StaffProfile) -> str:
+        return obj.user.full_name or "—"

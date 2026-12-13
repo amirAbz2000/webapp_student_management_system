@@ -106,6 +106,7 @@ class StaffProfile(TimeStampedModel):
     university_name = models.CharField(max_length=150, blank=True, default="")
     national_id = models.CharField(max_length=10, blank=True, default="")
     alocom_link = models.URLField(max_length=300, blank=True, default="")
+    bio = models.TextField(blank=True, default="", verbose_name="معرفی کوتاه / یادداشت پروفایل")
 
     class Meta:
         db_table = "accounts_staff_profile"

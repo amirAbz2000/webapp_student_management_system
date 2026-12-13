@@ -92,7 +92,7 @@ class SubmitStudyReportView(APIView):
 
 
 class AdvisorSessionCreateView(APIView):
-    permission_classes = [IsAdvisor]
+    permission_classes = [IsAuthenticated]
 
     @extend_schema(tags=["Planning"], responses=AdvisorSessionSerializer(many=True))
     def get(self, request, student_id: int):
@@ -106,6 +106,11 @@ class AdvisorSessionCreateView(APIView):
         responses={201: AdvisorSessionSerializer},
     )
     def post(self, request, student_id: int):
+        if not IsAdvisor().has_permission(request, self):
+            return Response(
+                {"detail": "فقط مشاور مجاز به ثبت جلسه است."},
+                status=status.HTTP_403_FORBIDDEN,
+            )
         profile = get_object_or_404(get_visible_students(user=request.user), id=student_id)
         serializer = AdvisorSessionSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -115,6 +120,20 @@ class AdvisorSessionCreateView(APIView):
             **serializer.validated_data,
         )
         return Response(AdvisorSessionSerializer(session).data, status=status.HTTP_201_CREATED)
+
+
+class AdvisorSessionDeleteView(APIView):
+    permission_classes = [IsAdvisor]
+
+    @extend_schema(tags=["Planning"], responses={204: None})
+    def delete(self, request, session_id: int):
+        session = get_object_or_404(
+            AdvisorSession.objects.select_related("student"),
+            id=session_id,
+            student__in=get_visible_students(user=request.user),
+        )
+        session.delete()
+        return Response(status=status.HTTP_204_NO_CONTENT)
 
 
 class DailyFeedbackView(APIView):

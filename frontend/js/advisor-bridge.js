@@ -294,12 +294,15 @@
     return { mappedTasks, mappedFeedbacks };
   }
 
+  let currentHeadAdvisorName = "";
+
   window.syncAdvisorProfile = function () {
     const fn = document.getElementById("adv-prof-firstname")?.value.trim() || "";
     const ln = document.getElementById("adv-prof-lastname")?.value.trim() || "";
     const fullName = `${fn} ${ln}`.trim();
     const spec = document.getElementById("adv-prof-specialty")?.value || "تجربی";
     const headName =
+      currentHeadAdvisorName ||
       (typeof headMentorsBySpecialty !== "undefined" && headMentorsBySpecialty[spec]) ||
       "سرمشاور دپارتمان";
 
@@ -327,6 +330,20 @@
 
     const { firstName, lastName } = splitFullName(user.full_name);
     const specFa = SPECIALTY_TO_FA[user.specialty] || "تجربی";
+    currentHeadAdvisorName = user.head_advisor_name || "";
+    if (currentHeadAdvisorName && typeof headMentorsBySpecialty !== "undefined") {
+      headMentorsBySpecialty[specFa] = currentHeadAdvisorName;
+    }
+    const resolvedHeadName =
+      currentHeadAdvisorName ||
+      (typeof headMentorsBySpecialty !== "undefined" && headMentorsBySpecialty[specFa]) ||
+      `سرمشاور دپارتمان ${specFa}`;
+    const headLabelEl = document.getElementById("advisor-head-mentor-label");
+    if (headLabelEl) headLabelEl.innerText = resolvedHeadName;
+    const headTitleEl = document.getElementById("head-mentor-title");
+    if (headTitleEl) headTitleEl.innerText = resolvedHeadName;
+    const fbAuthorInit = document.getElementById("head-feedback-author");
+    if (fbAuthorInit) fbAuthorInit.innerText = resolvedHeadName;
     const setVal = (id, val) => {
       const el = document.getElementById(id);
       if (el && val) el.value = val;
@@ -410,7 +427,7 @@
       const fbAuthor = document.getElementById("head-feedback-author");
       const fbDate = document.getElementById("head-feedback-date");
       const fbText = document.getElementById("head-feedback-text");
-      if (fbAuthor) fbAuthor.innerText = `سرمشاور دپارتمان ${specFa}`;
+      if (fbAuthor) fbAuthor.innerText = resolvedHeadName;
       if (fbDate)
         fbDate.innerText = `ماه ارزیابی: ${toFaDigits(latest.month_key)} (امتیاز: ${toFaDigits(latest.score)} از ۱۰۰)`;
       if (fbText) fbText.innerText = latest.evaluation_note;
@@ -539,6 +556,18 @@
       safeRun("renderAdvisorViews");
     } catch (err) {
       alert(err.message);
+    }
+  };
+
+  window.deleteRecordedSession = async function (studentIdx, logId) {
+    const stu = advisorStudents[studentIdx];
+    if (!stu) return;
+    try {
+      await MetadarsAPI.deleteSession(logId);
+      stu.sessionLogs = stu.sessionLogs.filter((l) => String(l.id) !== String(logId));
+      safeRun("renderAdvisorViews");
+    } catch (err) {
+      alert(err?.message || "خطا در حذف جلسه.");
     }
   };
 

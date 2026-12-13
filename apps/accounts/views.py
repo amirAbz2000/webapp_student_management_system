@@ -131,7 +131,7 @@ class MeView(APIView):
             user.full_name = data["full_name"].strip()
             user.save(update_fields=["full_name"])
 
-        staff_fields = ("specialty", "university_major", "university_name", "national_id", "alocom_link")
+        staff_fields = ("specialty", "university_major", "university_name", "national_id", "alocom_link", "bio")
         if any(f in data for f in staff_fields):
             from apps.accounts.models import StaffProfile
             sp, _ = StaffProfile.objects.get_or_create(user=user)
