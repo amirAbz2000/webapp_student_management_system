@@ -12,11 +12,14 @@ from apps.accounts.serializers import (
     OTPVerifySerializer,
     PasswordLoginSerializer,
     StaffCreateSerializer,
+    StaffUpdateSerializer,
     UserSummarySerializer,
     ChangePasswordSerializer
 )
 from apps.accounts.services import (
     create_staff_member,
+    delete_staff_member,
+    update_staff_member,
     login_with_password,
     request_otp,
     verify_otp_and_login,
@@ -209,3 +212,27 @@ class ChangePasswordView(APIView):
         request.user.set_password(serializer.validated_data["new_password"])
         request.user.save(update_fields=["password"])
         return Response({"detail": "رمز عبور با موفقیت تغییر یافت."})
+
+class StaffDetailView(APIView):
+    permission_classes = [IsManagerOrHeadAdvisor]
+
+    def _get_target(self, user_id):
+        from django.shortcuts import get_object_or_404
+        return get_object_or_404(
+            User.objects.active().exclude(role=UserRole.STUDENT).select_related("staff_profile"),
+            id=user_id,
+        )
+
+    @extend_schema(tags=["Auth"], request=StaffUpdateSerializer, responses=UserSummarySerializer)
+    def patch(self, request, user_id):
+        target = self._get_target(user_id)
+        serializer = StaffUpdateSerializer(data=request.data, partial=True)
+        serializer.is_valid(raise_exception=True)
+        updated = update_staff_member(editor=request.user, target=target, **serializer.validated_data)
+        return Response(UserSummarySerializer(updated).data)
+
+    @extend_schema(tags=["Auth"], responses={204: None})
+    def delete(self, request, user_id):
+        target = self._get_target(user_id)
+        delete_staff_member(editor=request.user, target=target)
+        return Response(status=status.HTTP_204_NO_CONTENT)

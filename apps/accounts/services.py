@@ -118,6 +118,9 @@ def create_staff_member(
     specialty: str | None = None,
     password: str | None = None,
     max_capacity: int = 50,
+    university_major: str = "",
+    university_name: str = "",
+    national_id: str = "",
 ) -> User:
     """
     Enforces RBAC hierarchy when creating staff accounts:
@@ -157,5 +160,79 @@ def create_staff_member(
         specialty=specialty,
         is_head_advisor=(role == UserRole.HEAD_ADVISOR),
         max_capacity=max_capacity,
+        university_major=university_major,
+        university_name=university_name,
+        national_id=national_id,
     )
     return user
+
+
+def _check_staff_manage_permission(editor: User, target: User) -> None:
+    if editor.role == UserRole.GENERAL_MANAGER:
+        return
+    if editor.role == UserRole.SUPPORT_MANAGER:
+        if target.role != UserRole.SUPPORTER:
+            raise PermissionDenied("مدیر پشتیبانی فقط مجاز به مدیریت پشتیبانان است.")
+        return
+    if editor.role == UserRole.HEAD_ADVISOR:
+        editor_spec = getattr(getattr(editor, "staff_profile", None), "specialty", None)
+        target_spec = getattr(getattr(target, "staff_profile", None), "specialty", None)
+        if target.role != UserRole.ADVISOR or target_spec != editor_spec:
+            raise PermissionDenied("سرمشاور فقط مجاز به مدیریت مشاوران رشته تخصصی خود است.")
+        return
+    raise PermissionDenied("شما دسترسی لازم برای مدیریت همکاران را ندارید.")
+
+
+@transaction.atomic
+def update_staff_member(*, editor: User, target: User, **data) -> User:
+    _check_staff_manage_permission(editor, target)
+
+    user_changed = []
+    if "full_name" in data:
+        target.full_name = data["full_name"].strip()
+        user_changed.append("full_name")
+
+    if "phone" in data:
+        new_phone = data["phone"].strip()
+        validate_iranian_phone(new_phone)
+        if User.objects.filter(phone=new_phone).exclude(id=target.id).exists():
+            raise ValidationError({"phone": "این شماره موبایل قبلاً برای کاربر دیگری ثبت شده است."})
+        target.phone = new_phone
+        user_changed.append("phone")
+
+    if user_changed:
+        target.save(update_fields=user_changed)
+
+    sp, _ = StaffProfile.objects.get_or_create(user=target)
+    sp_fields = (
+        "specialty",
+        "university_major",
+        "university_name",
+        "national_id",
+        "alocom_link",
+        "bio",
+        "max_capacity",
+    )
+    sp_changed = []
+    for f in sp_fields:
+        if f in data:
+            setattr(sp, f, data[f])
+            sp_changed.append(f)
+    if sp_changed:
+        sp.save(update_fields=sp_changed)
+
+    target.refresh_from_db()
+    return target
+
+
+@transaction.atomic
+def delete_staff_member(*, editor: User, target: User) -> None:
+    _check_staff_manage_permission(editor, target)
+    from apps.students.models import StudentProfile
+
+    if target.role == UserRole.SUPPORTER:
+        StudentProfile.objects.filter(supporter=target).update(supporter=None)
+    elif target.role == UserRole.ADVISOR:
+        StudentProfile.objects.filter(advisor=target).update(advisor=None)
+
+    target.delete()

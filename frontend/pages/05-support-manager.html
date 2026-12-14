@@ -102,9 +102,6 @@ body[data-panel="head_advisor"] #btn-role-supporter,
 body[data-panel="support_manager"] #btn-role-student,
 body[data-panel="support_manager"] #btn-role-advisor,
 body[data-panel="support_manager"] #btn-role-supporter,
-body[data-panel="general_manager"] #btn-role-student,
-body[data-panel="general_manager"] #btn-role-advisor,
-body[data-panel="general_manager"] #btn-role-supporter {display:none!important}
 body[data-panel="student"] #staff-login-screen,
 body[data-panel="student"] #admin-login-screen,
 body[data-panel="advisor"] #student-login-screen,
@@ -115,8 +112,6 @@ body[data-panel="head_advisor"] #student-login-screen,
 body[data-panel="head_advisor"] #staff-login-screen,
 body[data-panel="support_manager"] #student-login-screen,
 body[data-panel="support_manager"] #staff-login-screen,
-body[data-panel="general_manager"] #student-login-screen,
-body[data-panel="general_manager"] #staff-login-screen {display:none!important}
 body[data-panel="student"] #view-advisor,
 body[data-panel="student"] #view-supporter,
 body[data-panel="student"] #view-admin,
@@ -132,9 +127,6 @@ body[data-panel="head_advisor"] #view-supporter,
 body[data-panel="support_manager"] #view-student,
 body[data-panel="support_manager"] #view-advisor,
 body[data-panel="support_manager"] #view-supporter,
-body[data-panel="general_manager"] #view-student,
-body[data-panel="general_manager"] #view-advisor,
-body[data-panel="general_manager"] #view-supporter {display:none!important}
 body[data-panel="student"] #advisor-bottom-nav,
 body[data-panel="student"] #supporter-bottom-nav,
 body[data-panel="student"] #head-advisor-bottom-nav,
@@ -155,32 +147,14 @@ body[data-panel="support_manager"] #student-bottom-nav,
 body[data-panel="support_manager"] #advisor-bottom-nav,
 body[data-panel="support_manager"] #supporter-bottom-nav,
 body[data-panel="support_manager"] #head-advisor-bottom-nav,
-body[data-panel="general_manager"] #student-bottom-nav,
-body[data-panel="general_manager"] #advisor-bottom-nav,
-body[data-panel="general_manager"] #supporter-bottom-nav,
-body[data-panel="general_manager"] #head-advisor-bottom-nav,
-body[data-panel="general_manager"] #support-mgr-bottom-nav {display:none!important}
 body[data-panel="advisor"] #btn-staff-target-supporter,
 body[data-panel="supporter"] #btn-staff-target-advisor,
-body[data-panel="head_advisor"] #btn-admin-target-general_manager,
 body[data-panel="head_advisor"] #btn-admin-target-support_manager,
-body[data-panel="support_manager"] #btn-admin-target-general_manager,
 body[data-panel="support_manager"] #btn-admin-target-head_advisor,
-body[data-panel="general_manager"] #btn-admin-target-head_advisor,
-body[data-panel="general_manager"] #btn-admin-target-support_manager {display:none!important}
 body[data-panel="head_advisor"] #subrole-btn-support_manager,
-body[data-panel="head_advisor"] #subrole-btn-general_manager,
 body[data-panel="support_manager"] #subrole-btn-head_advisor,
-body[data-panel="support_manager"] #subrole-btn-general_manager,
-body[data-panel="general_manager"] #subrole-btn-head_advisor,
-body[data-panel="general_manager"] #subrole-btn-support_manager {display:none!important}
 body[data-panel="head_advisor"] #admin-subview-support_manager,
-body[data-panel="head_advisor"] #admin-subview-general_manager,
 body[data-panel="support_manager"] #admin-subview-head_advisor,
-body[data-panel="support_manager"] #admin-subview-general_manager,
-body[data-panel="general_manager"] #admin-subview-head_advisor,
-body[data-panel="general_manager"] #admin-subview-support_manager {display:none!important}
-
 .metadars-page-banner,
 body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 #app-authenticated-wrapper > header { top: 0 !important; }
@@ -386,12 +360,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <!-- ۳ دکمه انتخاب نقش مدیریتی -->
 <div class="grid grid-cols-3 gap-1.5 bg-meta-navy/5 p-1.5 rounded-2xl text-[11px] mb-4 border border-meta-sky/25">
-<button class="text-meta-navy font-bold py-2.5 rounded-xl transition flex flex-col items-center justify-center gap-1" id="btn-admin-target-general_manager" onclick="selectAdminLoginTarget('general_manager')">
-<svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
-<path d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" stroke-linecap="round" stroke-linejoin="round"></path>
-</svg>
-<span>مدیریت</span>
-</button>
 <button class="bg-meta-navy text-meta-gold font-black py-2.5 rounded-xl shadow-md transition flex flex-col items-center justify-center gap-1" id="btn-admin-target-head_advisor" onclick="selectAdminLoginTarget('head_advisor')">
 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewbox="0 0 24 24">
 <path d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1604,7 +1572,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="flex items-center gap-1">
 <button class="px-2.5 py-1.5 rounded-xl bg-meta-navy text-meta-gold font-black transition" id="subrole-btn-head_advisor" onclick="switchActiveAdminSubRole('head_advisor')">مشاور ارشد</button>
 <button class="px-2.5 py-1.5 rounded-xl text-meta-navy font-bold hover:bg-meta-sky/15 transition" id="subrole-btn-support_manager" onclick="switchActiveAdminSubRole('support_manager')">مدیر پشتیبانی</button>
-<button class="px-2.5 py-1.5 rounded-xl text-meta-navy font-bold hover:bg-meta-sky/15 transition" id="subrole-btn-general_manager" onclick="switchActiveAdminSubRole('general_manager')">مدیریت</button>
 </div>
 </div>
 <!-- ==================== الف) پنل اختصاصی مشاور ارشد (۵ تب با پروفایل در وسط) ==================== -->
@@ -2170,22 +2137,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="space-y-3 text-xs" id="sm-incoming-tickets-list"></div>
 </div>
 </div>
-<!-- ==================== ج) پنل اختصاصی مدیریت کل ==================== -->
-<div class="hidden space-y-4" id="admin-subview-general_manager">
-<div class="bg-meta-navy text-white p-4 rounded-3xl flex items-center justify-between">
-<div>
-<span class="text-[10px] bg-meta-gold text-meta-navy font-black px-2.5 py-0.5 rounded-full">پنل مدیریت کل متادرس</span>
-<h2 class="font-black text-sm text-white mt-1.5">مدیریت کل سیستم و نظارت جامع</h2>
-</div>
-<button class="text-[10px] bg-white/10 hover:bg-white/20 text-meta-gold font-bold px-3 py-2 rounded-xl border border-white/15 transition" onclick="logoutUser('admin')">
-                        خروج
-                    </button>
-</div>
-<div class="card-soft p-4 rounded-3xl space-y-2 text-xs">
-<h3 class="font-black text-meta-navy border-b border-meta-sky/15 pb-2">وضعیت دسته‌بندی مشاوران زیر نظر مشاور ارشد:</h3>
-<div class="p-3 bg-meta-sky/10 rounded-2xl text-meta-navy font-bold" id="admin-advisor-routing-box"></div>
-</div>
-</div>
+
 </section>
 <!-- ==================== ۱. BOTTOM NAVIGATION BAR دانش‌آموز (۵ بخش) ==================== -->
 <nav class="fixed bottom-0 left-0 right-0 z-40 bg-white bottom-nav-shadow border-t border-meta-sky/20" id="student-bottom-nav">
@@ -2710,7 +2662,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         let isAdminAuthenticated = false;
 
         let staffLoginTargetRole = 'advisor';
-        let adminLoginTargetRole = 'head_advisor'; // 'general_manager' | 'head_advisor' | 'support_manager'
+        let adminLoginTargetRole = 'head_advisor'; // 'head_advisor' | 'support_manager'
         let activeHeadAdvisorSpecialty = 'تجربی'; // 'تجربی' | 'انسانی' | 'ریاضی' | 'دوره متوسطه اول'
         let managerAnnouncementMode = 'individual'; // 'individual' | 'file'
         let currentHeadAdvisorStudentGroup = 'new'; // 'new' | 'active' | 'inactive'
@@ -5069,9 +5021,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         // ==================== منطق کامل پنل مشاور ارشد (۵ تب: مشاوران، دانش‌آموزان، پروفایل، گزارش، پاسخ‌گویی) ====================
         function selectAdminLoginTarget(targetRole) {
             adminLoginTargetRole = targetRole;
-            const roles = ['general_manager', 'head_advisor', 'support_manager'];
+            const roles = ['head_advisor', 'support_manager'];
             const titles = {
-                general_manager: 'مدیریت کل',
                 head_advisor: 'مشاور ارشد',
                 support_manager: 'مدیر پشتیبانی'
             };
@@ -5099,7 +5050,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
         function switchActiveAdminSubRole(subRole) {
             adminLoginTargetRole = subRole;
-            ['head_advisor', 'support_manager', 'general_manager'].forEach(r => {
+            ['head_advisor', 'support_manager'].forEach(r => {
                 const btn = document.getElementById('subrole-btn-' + r);
                 if (!btn) return;
                 if (r === subRole) {
@@ -5810,7 +5761,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                             <p class="text-meta-navy leading-relaxed">${tk.text}</p>
                             <div class="flex items-center justify-between pt-1">
                                 <span class="text-[10px] text-meta-deep">زمان ثبت: ${tk.ticketDate}</span>
-                                <button type="button" onclick="toggleTicketReplyFormBox('sm-${tk.sourceType}', ${tk.id})" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3.5 py-1.5 rounded-xl shadow-sm transition">
+                                <button type="button" onclick="toggleTicketReplyFormBox('sm-${tk.sourceType}', '${tk.id}')" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3.5 py-1.5 rounded-xl shadow-sm transition">
                                     ${tk.isAnswered ? 'ویرایش پاسخ' : 'پاسخ به تیکت'}
                                 </button>
                             </div>
@@ -5824,7 +5775,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
                             <div id="sm-${tk.sourceType}-reply-box-${tk.id}" class="hidden pt-2 border-t border-meta-sky/15 space-y-2">
                                 <textarea id="sm-reply-input-${tk.sourceType}-${tk.id}" rows="2" placeholder="پاسخ خود را برای این ${tk.roleBadge} بنویسید..." class="w-full border border-meta-royal/40 rounded-xl p-2.5 text-xs outline-none">${tk.replyText || ''}</textarea>
-                                <button type="button" onclick="submitSupportManagerTicketReply('${tk.sourceType}', ${tk.id})" class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-2.5 rounded-xl text-xs transition">
+                                <button type="button" onclick="submitSupportManagerTicketReply('${tk.sourceType}', '${tk.id}')" class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-2.5 rounded-xl text-xs transition">
                                     ثبت و ارسال پاسخ
                                 </button>
                             </div>
@@ -7292,9 +7243,10 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <script id="metadars-panel-initializer">
 (function () {
   currentActiveRole = "admin";
-  
   adminLoginTargetRole = "support_manager";
-  updateAuthView();
 })();
-</script></body>
+</script>
+<script src="../js/api.js?v=20261214v1"></script>
+<script src="../js/support-manager-bridge.js?v=20261214v1"></script>
+</body>
 </html>

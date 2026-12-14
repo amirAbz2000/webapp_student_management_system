@@ -8,6 +8,7 @@ from apps.accounts.views import (
     OTPVerifyView,
     PasswordLoginView,
     StaffCreateView,
+    StaffDetailView,
     ChangePasswordView ,
     MeView,
 )
@@ -19,5 +20,6 @@ urlpatterns = [
     path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("me/", MeView.as_view(), name="auth-me"),
     path("staff/", StaffCreateView.as_view(), name="staff-create"),
+    path("staff/<uuid:user_id>/", StaffDetailView.as_view(), name="staff-detail"),
     path("change-password/", ChangePasswordView.as_view(), name="change-password"),
 ]

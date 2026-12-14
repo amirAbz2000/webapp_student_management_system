@@ -90,6 +90,21 @@ class StaffCreateSerializer(serializers.Serializer):
     specialty = serializers.ChoiceField(choices=Specialty.choices, required=False, allow_null=True)
     password = serializers.CharField(write_only=True, required=False, min_length=8)
     max_capacity = serializers.IntegerField(required=False, default=50, min_value=1)
+    university_major = serializers.CharField(max_length=120, required=False, allow_blank=True, default="")
+    university_name = serializers.CharField(max_length=150, required=False, allow_blank=True, default="")
+    national_id = serializers.CharField(max_length=10, required=False, allow_blank=True, default="")
+
+
+class StaffUpdateSerializer(serializers.Serializer):
+    full_name = serializers.CharField(max_length=150, required=False, allow_blank=False)
+    phone = serializers.CharField(max_length=11, required=False, allow_blank=False)
+    specialty = serializers.ChoiceField(choices=Specialty.choices, required=False, allow_null=True)
+    university_major = serializers.CharField(max_length=120, required=False, allow_blank=True)
+    university_name = serializers.CharField(max_length=150, required=False, allow_blank=True)
+    national_id = serializers.CharField(max_length=10, required=False, allow_blank=True)
+    alocom_link = serializers.URLField(max_length=300, required=False, allow_blank=True)
+    bio = serializers.CharField(required=False, allow_blank=True)
+    max_capacity = serializers.IntegerField(required=False, min_value=1)
 
 
 

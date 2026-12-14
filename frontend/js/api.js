@@ -7,7 +7,6 @@ const ROLE_PAGES = {
   supporter: "/pages/03-supporter.html",
   head_advisor: "/pages/04-head-advisor.html",
   support_manager: "/pages/05-support-manager.html",
-  general_manager: "/pages/06-general-manager.html",
 };
 
 const AuthStorage = {
@@ -130,7 +129,7 @@ async function requireRole(expectedRole) {
     const user = await apiRequest("/auth/me/");
     AuthStorage.saveSession({ user });
     if (expectedRole && user.role !== expectedRole) {
-      window.location.href = ROLE_PAGES[user.role] || "/index.html";
+      window.location.href = ROLE_PAGES[user.role] || "http://localhost:8000/admin/";
       return null;
     }
     return user;
@@ -166,6 +165,8 @@ const MetadarsAPI = {
   me: () => apiRequest("/auth/me/"),
   listStaff: (role = "") => apiRequest(`/auth/staff/${role ? `?role=${role}` : ""}`),
   createStaff: (payload) => apiRequest("/auth/staff/", { method: "POST", body: payload }),
+  updateStaff: (userId, payload) => apiRequest(`/auth/staff/${userId}/`, { method: "PATCH", body: payload }),
+  deleteStaff: (userId) => apiRequest(`/auth/staff/${userId}/`, { method: "DELETE" }),
 
   updateMyProfile: (payload) =>
     apiRequest("/auth/me/", { method: "PATCH", body: payload }),
