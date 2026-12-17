@@ -178,6 +178,7 @@ const MetadarsAPI = {
 
   // Students
   completeProfile: (payload) => apiRequest("/students/complete-profile/", { method: "POST", body: payload }),
+  createStudent: (payload) => apiRequest("/students/create/", { method: "POST", body: payload }),
   listStudents: (lifecycleStatus = "") =>
     apiRequest(`/students/${lifecycleStatus ? `?lifecycle_status=${lifecycleStatus}` : ""}`),
   assignStaff: (studentId, payload) =>

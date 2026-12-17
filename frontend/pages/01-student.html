@@ -3614,6 +3614,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                 }
                 return;
             }
+            isPlanExpired = false;
+            updateAuthView();
             document.getElementById('student-profile-main-view')?.classList.add('hidden');
             document.getElementById('student-plans-page-view')?.classList.remove('hidden');
             document.getElementById('header-greeting').innerText = 'انتخاب و خرید اشتراک';
@@ -3632,7 +3634,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         }
 
         function goToProfilePlansSection() {
-            document.getElementById('simulate-plan-expired').checked = false;
+            const simEl = document.getElementById('simulate-plan-expired');
+            if (simEl) simEl.checked = false;
             isPlanExpired = false;
             updateAuthView();
             switchStudentTab('profile');
@@ -3926,12 +3929,13 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         }
 
         function togglePlanExpiry() {
-            isPlanExpired = document.getElementById('simulate-plan-expired').checked;
+            isPlanExpired = Boolean(document.getElementById('simulate-plan-expired')?.checked);
             updateAuthView();
         }
 
         function simulateWebhookRenewal() {
-            document.getElementById('simulate-plan-expired').checked = false;
+            const simEl = document.getElementById('simulate-plan-expired');
+            if (simEl) simEl.checked = false;
             isPlanExpired = false;
             document.getElementById('student-plan-badge').innerText = "طرح متاپلاس (فعال تا ۱۴۰۵/۱۰/۰۱)";
             updateAuthView();
@@ -5038,28 +5042,24 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             const headSubView = document.getElementById('admin-subview-head_advisor');
             const supMgrSubView = document.getElementById('admin-subview-support_manager');
-            const genMgrSubView = document.getElementById('admin-subview-general_manager');
             const headBottomNav = document.getElementById('head-advisor-bottom-nav');
             const supMgrBottomNav = document.getElementById('support-mgr-bottom-nav');
 
-            headSubView.classList.add('hidden');
-            supMgrSubView.classList.add('hidden');
-            genMgrSubView.classList.add('hidden');
-            headBottomNav.classList.add('hidden');
-            supMgrBottomNav.classList.add('hidden');
+            headSubView?.classList.add('hidden');
+            supMgrSubView?.classList.add('hidden');
+            headBottomNav?.classList.add('hidden');
+            supMgrBottomNav?.classList.add('hidden');
 
             if (subRole === 'head_advisor') {
-                headSubView.classList.remove('hidden');
-                headBottomNav.classList.remove('hidden');
+                headSubView?.classList.remove('hidden');
+                headBottomNav?.classList.remove('hidden');
                 switchHeadAdvisorTab(currentHeadAdvisorTab);
             } else if (subRole === 'support_manager') {
-                supMgrSubView.classList.remove('hidden');
-                supMgrBottomNav.classList.remove('hidden');
+                supMgrSubView?.classList.remove('hidden');
+                supMgrBottomNav?.classList.remove('hidden');
                 switchSupportMgrTab(currentSupportMgrTab);
             } else {
-                genMgrSubView.classList.remove('hidden');
-                document.getElementById('header-greeting').innerText = 'مدیریت کل متادرس';
-                document.getElementById('header-title').innerText = 'پنل مدیریت کل';
+                window.location.href = 'http://localhost:8000/admin/';
             }
         }
 

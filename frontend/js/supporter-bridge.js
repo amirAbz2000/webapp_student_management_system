@@ -197,6 +197,72 @@
     });
   }
 
+  function renderSupporterAdvisorsContactCard() {
+    const box = document.getElementById("supporter-advisors-contact-card");
+    if (!box) return;
+
+    const map = new Map();
+    (advisorStudents || []).forEach((st) => {
+      if (!st.advisorName || st.advisorName === "بدون مشاور") return;
+      const key = `${st.advisorName}|${st.advisorPhone || ""}`;
+      if (!map.has(key)) {
+        map.set(key, {
+          name: st.advisorName,
+          phone: st.advisorPhone || "",
+          students: [],
+        });
+      }
+      map.get(key).students.push(st.name);
+    });
+
+    const advisors = Array.from(map.values());
+    if (advisors.length === 0) {
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <h4 class="font-black text-sm text-meta-navy">اطلاعات تماس مشاوران</h4>
+          <span class="text-[10px] text-meta-deep">هماهنگی مستقیم</span>
+        </div>
+        <div class="p-3 rounded-2xl bg-meta-sky/5 text-center text-meta-deep">
+          هنوز مشاوری برای دانش‌آموزان شما ثبت نشده است.
+        </div>
+      `;
+      return;
+    }
+
+    box.innerHTML = `
+      <div class="flex items-center justify-between border-b border-meta-sky/15 pb-2">
+        <h4 class="font-black text-sm text-meta-navy">شماره تماس مشاوران دانش‌آموزان شما</h4>
+        <span class="text-[10px] bg-meta-sky/15 text-meta-royal px-2.5 py-0.5 rounded-full font-black">ارتباط مستقیم</span>
+      </div>
+      <div class="space-y-2">
+        ${advisors
+          .map(
+            (adv) => `
+              <div class="p-3 rounded-2xl bg-meta-sky/5 border border-meta-sky/20 flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-black text-meta-navy">${adv.name}</div>
+                  <div class="text-[10px] text-meta-deep mt-0.5">دانش‌آموزان مشترک: ${adv.students.join("، ")}</div>
+                </div>
+                ${
+                  adv.phone
+                    ? `<div class="flex items-center gap-1.5 shrink-0">
+                        <a href="tel:${adv.phone}" dir="ltr" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3 py-1.5 rounded-xl transition">
+                          ${toFaDigits(adv.phone)}
+                        </a>
+                        <button type="button" onclick="navigator.clipboard?.writeText('${adv.phone}'); this.innerText='کپی شد ✓'; setTimeout(()=>this.innerText='کپی', 1500)" class="bg-white border border-meta-sky/30 text-meta-navy font-bold text-[10px] px-2.5 py-1.5 rounded-xl hover:bg-meta-sky/10 transition">
+                          کپی
+                        </button>
+                      </div>`
+                    : `<span class="text-[10px] text-meta-deep">شماره ثبت نشده</span>`
+                }
+              </div>
+            `
+          )
+          .join("")}
+      </div>
+    `;
+  }
+
   async function hydrateStudentCalls(studentObj, force = false) {
     if (!studentObj || (studentObj._callsLoaded && !force)) return;
     try {
@@ -281,7 +347,7 @@
       groupStatus: s.lifecycle_status || "active",
       weeklyQuota: 2,
       advisorName: s.advisor_name || "بدون مشاور",
-      advisorPhone: "",
+      advisorPhone: s.advisor_phone || "",
       supporterName: user.full_name || user.phone,
       nextSessionDateStr: s.next_session_date ? toFaDigits(s.next_session_date) : "تعیین نشده",
       nextSessionTime: "18:00",
@@ -317,6 +383,7 @@
       renderLiveNotifications(notifsRes.value);
     }
 
+    renderSupporterAdvisorsContactCard();
     safeRun("updateIranLiveClock");
     safeRun("syncSupporterProfile");
     safeRun("updateAuthView");
@@ -330,6 +397,7 @@
     if (typeof window.switchSupporterTab === "function") {
       window.switchSupporterTab("support");
     }
+    renderSupporterAdvisorsContactCard();
     if (advisorStudents.length === 0) {
       safeRun("renderSupporterAnnouncements");
       safeRun("renderSupporterTickets");

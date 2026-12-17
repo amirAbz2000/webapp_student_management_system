@@ -999,7 +999,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-bold" id="plan-time" min="0" type="number" value="90"/>
 </div>
 <div>
-<label class="block text-meta-deep mb-1 font-bold">هدف تعداد تست (۰ یا خالی = بدون تست):</label>
+<label class="block text-meta-deep mb-1 font-bold">هدف تعداد تست :</label>
 <input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-bold" id="plan-tests" min="0" placeholder="0" type="number" value="0"/>
 </div>
 </div>
@@ -1039,7 +1039,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <div class="card-soft p-4 rounded-3xl space-y-3 text-xs">
 <div class="flex justify-between items-center">
-<h4 class="font-black text-sm text-meta-navy">ثبت بازخورد مشاور (برای گزارش امروز)</h4>
+<h4 class="font-black text-sm text-meta-navy">ثبت بازخورد مشاور </h4>
 <span class="text-[10px] text-meta-royal font-bold">نمایش در گزارش‌کار دانش‌آموز</span>
 </div>
 <textarea class="w-full border border-meta-sky/40 rounded-2xl p-3 outline-none focus:border-meta-royal" id="advisor-feedback-input" placeholder="تحلیل و بازخورد شما نسبت به گزارش‌کار امروز این دانش‌آموز..." rows="2"></textarea>
@@ -5064,28 +5064,24 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             const headSubView = document.getElementById('admin-subview-head_advisor');
             const supMgrSubView = document.getElementById('admin-subview-support_manager');
-            const genMgrSubView = document.getElementById('admin-subview-general_manager');
             const headBottomNav = document.getElementById('head-advisor-bottom-nav');
             const supMgrBottomNav = document.getElementById('support-mgr-bottom-nav');
 
-            headSubView.classList.add('hidden');
-            supMgrSubView.classList.add('hidden');
-            genMgrSubView.classList.add('hidden');
-            headBottomNav.classList.add('hidden');
-            supMgrBottomNav.classList.add('hidden');
+            headSubView?.classList.add('hidden');
+            supMgrSubView?.classList.add('hidden');
+            headBottomNav?.classList.add('hidden');
+            supMgrBottomNav?.classList.add('hidden');
 
             if (subRole === 'head_advisor') {
-                headSubView.classList.remove('hidden');
-                headBottomNav.classList.remove('hidden');
+                headSubView?.classList.remove('hidden');
+                headBottomNav?.classList.remove('hidden');
                 switchHeadAdvisorTab(currentHeadAdvisorTab);
             } else if (subRole === 'support_manager') {
-                supMgrSubView.classList.remove('hidden');
-                supMgrBottomNav.classList.remove('hidden');
+                supMgrSubView?.classList.remove('hidden');
+                supMgrBottomNav?.classList.remove('hidden');
                 switchSupportMgrTab(currentSupportMgrTab);
             } else {
-                genMgrSubView.classList.remove('hidden');
-                document.getElementById('header-greeting').innerText = 'مدیریت کل متادرس';
-                document.getElementById('header-title').innerText = 'پنل مدیریت کل';
+                window.location.href = 'http://localhost:8000/admin/';
             }
         }
 

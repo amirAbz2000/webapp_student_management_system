@@ -1535,6 +1535,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <!-- 🟣 تب ۵ پشتیبان: تیکت (مخاطبین: مدیریت متادرس، مدیر پشتیبانی، فنی و پشتیبانی) -->
 <div class="supporter-tab-pane hidden space-y-4" id="supporter-tab-ticket">
+<div class="card-soft p-4 rounded-3xl space-y-2.5 text-xs" id="supporter-advisors-contact-card"></div>
 <div class="card-soft p-4 rounded-3xl space-y-3 text-xs">
 <h4 class="font-black text-sm text-meta-navy border-b border-meta-sky/15 pb-2">ارسال تیکت پشتیبان</h4>
 <div class="grid grid-cols-2 gap-2">
@@ -5141,28 +5142,24 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             const headSubView = document.getElementById('admin-subview-head_advisor');
             const supMgrSubView = document.getElementById('admin-subview-support_manager');
-            const genMgrSubView = document.getElementById('admin-subview-general_manager');
             const headBottomNav = document.getElementById('head-advisor-bottom-nav');
             const supMgrBottomNav = document.getElementById('support-mgr-bottom-nav');
 
-            headSubView.classList.add('hidden');
-            supMgrSubView.classList.add('hidden');
-            genMgrSubView.classList.add('hidden');
-            headBottomNav.classList.add('hidden');
-            supMgrBottomNav.classList.add('hidden');
+            headSubView?.classList.add('hidden');
+            supMgrSubView?.classList.add('hidden');
+            headBottomNav?.classList.add('hidden');
+            supMgrBottomNav?.classList.add('hidden');
 
             if (subRole === 'head_advisor') {
-                headSubView.classList.remove('hidden');
-                headBottomNav.classList.remove('hidden');
+                headSubView?.classList.remove('hidden');
+                headBottomNav?.classList.remove('hidden');
                 switchHeadAdvisorTab(currentHeadAdvisorTab);
             } else if (subRole === 'support_manager') {
-                supMgrSubView.classList.remove('hidden');
-                supMgrBottomNav.classList.remove('hidden');
+                supMgrSubView?.classList.remove('hidden');
+                supMgrBottomNav?.classList.remove('hidden');
                 switchSupportMgrTab(currentSupportMgrTab);
             } else {
-                genMgrSubView.classList.remove('hidden');
-                document.getElementById('header-greeting').innerText = 'مدیریت کل متادرس';
-                document.getElementById('header-title').innerText = 'پنل مدیریت کل';
+                window.location.href = 'http://localhost:8000/admin/';
             }
         }
 
@@ -7339,6 +7336,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 })();
 </script>
 <script src="../js/api.js"></script>
-<script src="../js/supporter-bridge.js?v=20261208v1"></script>
+<script src="../js/supporter-bridge.js?v=20261215v2"></script>
 </body>
 </html>

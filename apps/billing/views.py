@@ -1,4 +1,9 @@
+from urllib.parse import urlencode
+
+from django.conf import settings
+from django.http import HttpResponseRedirect
 from drf_spectacular.utils import OpenApiParameter, extend_schema, inline_serializer
+from rest_framework.exceptions import ValidationError
 from rest_framework import serializers, status
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -68,11 +73,39 @@ class ZibalCallbackView(APIView):
     def get(self, request):
         track_id = request.query_params.get("trackId", "")
         success_flag = request.query_params.get("success", "0")
-        result = verify_zibal_callback(
-            track_id=track_id,
-            success_flag=success_flag,
-            callback_params=dict(request.query_params),
+        wants_html = (
+            "text/html" in request.headers.get("Accept", "")
+            or request.query_params.get("redirect") == "1"
         )
+        frontend_url = getattr(settings, "FRONTEND_STUDENT_URL", "").strip()
+        sep = "&" if "?" in frontend_url else "?"
+
+        try:
+            result = verify_zibal_callback(
+                track_id=track_id,
+                success_flag=success_flag,
+                callback_params=dict(request.query_params),
+            )
+        except ValidationError:
+            if wants_html and frontend_url:
+                params = urlencode({"payment": "failed", "msg": "تراکنش یافت نشد."})
+                return HttpResponseRedirect(f"{frontend_url}{sep}{params}")
+            raise
+
+        if wants_html and frontend_url:
+            if result["verified"]:
+                params = urlencode({
+                    "payment": "success",
+                    "ref": result.get("ref_number", ""),
+                    "already": "1" if result.get("already_verified") else "0",
+                })
+            else:
+                params = urlencode({
+                    "payment": "failed",
+                    "msg": result.get("detail", "پرداخت ناموفق بود."),
+                })
+            return HttpResponseRedirect(f"{frontend_url}{sep}{params}")
+
         http_status = status.HTTP_200_OK if result["verified"] else status.HTTP_400_BAD_REQUEST
         return Response(result, status=http_status)
 

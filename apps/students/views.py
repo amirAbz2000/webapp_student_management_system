@@ -11,6 +11,7 @@ from apps.students.serializers import (
     AssignStaffSerializer,
     CompleteProfileSerializer,
     StudentProfileSerializer,
+CreateStudentByStaffSerializer ,
 )
 from apps.students.services import assign_staff_to_student, complete_student_profile
 
@@ -122,3 +123,21 @@ class UpdateStudentLifecycleStatusView(APIView):
         profile.lifecycle_status = target
         profile.save(update_fields=["lifecycle_status", "updated_at"])
         return Response(StudentProfileSerializer(profile).data, status=status.HTTP_200_OK)
+
+
+class CreateStudentByStaffView(APIView):
+    permission_classes = [IsHeadAdvisor | IsGeneralManager]
+
+    @extend_schema(
+        tags=["Students"],
+        request=CreateStudentByStaffSerializer,
+        responses=StudentProfileSerializer,
+    )
+    def post(self, request):
+        from apps.students.serializers import CreateStudentByStaffSerializer
+        from apps.students.services import create_student_by_staff
+
+        serializer = CreateStudentByStaffSerializer(data=request.data)
+        serializer.is_valid(raise_exception=True)
+        profile = create_student_by_staff(actor=request.user, **serializer.validated_data)
+        return Response(StudentProfileSerializer(profile).data, status=status.HTTP_201_CREATED)

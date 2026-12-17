@@ -669,3 +669,53 @@ window.updateStudentPassword = async function () {
     boot();
   }
 })();
+
+(function handleZibalPaymentBanner() {
+  const show = () => {
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get("payment");
+    if (!status) return;
+
+    const ref = params.get("ref") || "";
+    const msg = params.get("msg") || "";
+    const isSuccess = status === "success";
+
+    const banner = document.createElement("div");
+    banner.id = "zibal-payment-banner";
+    banner.setAttribute("dir", "rtl");
+    banner.className = isSuccess
+      ? "fixed top-4 left-4 right-4 max-w-md mx-auto z-[9999] bg-emerald-600 text-white p-4 rounded-2xl shadow-2xl text-xs font-bold flex items-center justify-between gap-3"
+      : "fixed top-4 left-4 right-4 max-w-md mx-auto z-[9999] bg-rose-600 text-white p-4 rounded-2xl shadow-2xl text-xs font-bold flex items-center justify-between gap-3";
+
+    const textEl = document.createElement("div");
+    textEl.innerText = isSuccess
+      ? `پرداخت با موفقیت انجام شد و اشتراک شما فعال گردید ✓${ref ? ` (کد پیگیری: ${ref})` : ""}`
+      : `پرداخت ناموفق بود: ${msg || "تراکنش تکمیل نشد."}`;
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "shrink-0 bg-white/20 hover:bg-white/30 px-2.5 py-1 rounded-lg font-black";
+    closeBtn.innerText = "بستن";
+    closeBtn.onclick = () => banner.remove();
+
+    banner.appendChild(textEl);
+    banner.appendChild(closeBtn);
+    document.body.appendChild(banner);
+
+    params.delete("payment");
+    params.delete("ref");
+    params.delete("already");
+    params.delete("msg");
+    const newQs = params.toString();
+    const cleanUrl = window.location.pathname + (newQs ? `?${newQs}` : "") + window.location.hash;
+    window.history.replaceState({}, "", cleanUrl);
+
+    setTimeout(() => banner.remove(), 10000);
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", show);
+  } else {
+    show();
+  }
+})();

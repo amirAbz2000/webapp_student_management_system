@@ -46,7 +46,100 @@ class KavenegarSMSProvider(BaseSMSProvider):
         return True
 
 
+class MelipayamakSMSProvider(BaseSMSProvider):
+    OTP_URL = "https://rest.payamak-panel.com/api/SendSMS/BaseServiceNumber"
+    MESSAGE_URL = "https://rest.payamak-panel.com/api/SendSMS/SendSMS"
+
+    def send_otp(self, phone: str, code: str) -> bool:
+        username = (settings.MELIPAYAMAK_USERNAME or "").strip()
+        api_key = (settings.MELIPAYAMAK_API_KEY or "").strip()
+        body_id_raw = str(settings.MELIPAYAMAK_BODY_ID or "").strip()
+
+        if not (username and api_key and body_id_raw):
+            logger.error("Melipayamak settings are incomplete (username/api_key/body_id).")
+            return False
+
+        try:
+            body_id = int(body_id_raw)
+        except ValueError:
+            logger.error("Invalid MELIPAYAMAK_BODY_ID value: must be numeric.")
+            return False
+
+        payload = {
+            "username": username,
+            "password": api_key,
+            "text": str(code),
+            "to": phone,
+            "bodyId": body_id,
+        }
+        try:
+            resp = requests.post(self.OTP_URL, json=payload, timeout=10)
+            resp.raise_for_status()
+            data = resp.json()
+        except (requests.RequestException, ValueError) as exc:
+            logger.error(
+                "Failed to send OTP via Melipayamak to %s***%s: %s",
+                phone[:4],
+                phone[-2:],
+                type(exc).__name__,
+            )
+            return False
+
+        if not isinstance(data, dict) or str(data.get("RetStatus")) != "1":
+            logger.error(
+                "Melipayamak rejected OTP for %s***%s: %s",
+                phone[:4],
+                phone[-2:],
+                data if isinstance(data, dict) else type(data).__name__,
+            )
+            return False
+        return True
+
+    def send_message(self, phone: str, message: str) -> bool:
+        username = (settings.MELIPAYAMAK_USERNAME or "").strip()
+        api_key = (settings.MELIPAYAMAK_API_KEY or "").strip()
+        sender = (settings.MELIPAYAMAK_FROM or "").strip()
+
+        if not (username and api_key and sender):
+            logger.warning("Melipayamak send_message skipped: MELIPAYAMAK_FROM is not configured.")
+            return False
+
+        payload = {
+            "username": username,
+            "password": api_key,
+            "to": phone,
+            "from": sender,
+            "text": message,
+            "isFlash": False,
+        }
+        try:
+            resp = requests.post(self.MESSAGE_URL, json=payload, timeout=10)
+            resp.raise_for_status()
+            data = resp.json()
+        except (requests.RequestException, ValueError) as exc:
+            logger.error(
+                "Failed to send SMS via Melipayamak to %s***%s: %s",
+                phone[:4],
+                phone[-2:],
+                type(exc).__name__,
+            )
+            return False
+
+        if not isinstance(data, dict) or str(data.get("RetStatus")) != "1":
+            logger.error(
+                "Melipayamak rejected SMS for %s***%s: %s",
+                phone[:4],
+                phone[-2:],
+                data if isinstance(data, dict) else type(data).__name__,
+            )
+            return False
+        return True
+
+
 def get_sms_provider() -> BaseSMSProvider:
-    if settings.SMS_PROVIDER == "kavenegar":
+    provider = (settings.SMS_PROVIDER or "console").strip().lower()
+    if provider == "melipayamak":
+        return MelipayamakSMSProvider()
+    if provider == "kavenegar":
         return KavenegarSMSProvider()
     return ConsoleSMSProvider()

@@ -174,6 +174,10 @@ CELERY_TASK_TIME_LIMIT = 30 * 60
 
 # SMS Config
 SMS_PROVIDER = env("SMS_PROVIDER", default="console")
+MELIPAYAMAK_USERNAME = env("MELIPAYAMAK_USERNAME", default="")
+MELIPAYAMAK_API_KEY = env("MELIPAYAMAK_API_KEY", default="")
+MELIPAYAMAK_BODY_ID = env("MELIPAYAMAK_BODY_ID", default="")
+MELIPAYAMAK_FROM = env("MELIPAYAMAK_FROM", default="")
 KAVENEGAR_API_KEY = env("KAVENEGAR_API_KEY", default="")
 OTP_EXPIRY_SECONDS = 120
 OTP_MAX_ATTEMPTS = 3
@@ -184,6 +188,7 @@ OTP_RESEND_COOLDOWN_SECONDS = 60
 
 ZIBAL_MERCHANT = env("ZIBAL_MERCHANT", default="zibal")
 ZIBAL_CALLBACK_URL = env("ZIBAL_CALLBACK_URL", default="http://localhost:8000/api/v1/billing/callback/")
+FRONTEND_STUDENT_URL = env("FRONTEND_STUDENT_URL", default="http://localhost:3000/pages/01-student.html")
 
 CELERY_BEAT_SCHEDULE = {
     "expire-overdue-subscriptions-every-hour": {

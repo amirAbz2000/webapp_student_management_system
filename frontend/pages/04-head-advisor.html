@@ -5077,28 +5077,24 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             const headSubView = document.getElementById('admin-subview-head_advisor');
             const supMgrSubView = document.getElementById('admin-subview-support_manager');
-            const genMgrSubView = document.getElementById('admin-subview-general_manager');
             const headBottomNav = document.getElementById('head-advisor-bottom-nav');
             const supMgrBottomNav = document.getElementById('support-mgr-bottom-nav');
 
-            headSubView.classList.add('hidden');
-            supMgrSubView.classList.add('hidden');
-            genMgrSubView.classList.add('hidden');
-            headBottomNav.classList.add('hidden');
-            supMgrBottomNav.classList.add('hidden');
+            headSubView?.classList.add('hidden');
+            supMgrSubView?.classList.add('hidden');
+            headBottomNav?.classList.add('hidden');
+            supMgrBottomNav?.classList.add('hidden');
 
             if (subRole === 'head_advisor') {
-                headSubView.classList.remove('hidden');
-                headBottomNav.classList.remove('hidden');
+                headSubView?.classList.remove('hidden');
+                headBottomNav?.classList.remove('hidden');
                 switchHeadAdvisorTab(currentHeadAdvisorTab);
             } else if (subRole === 'support_manager') {
-                supMgrSubView.classList.remove('hidden');
-                supMgrBottomNav.classList.remove('hidden');
+                supMgrSubView?.classList.remove('hidden');
+                supMgrBottomNav?.classList.remove('hidden');
                 switchSupportMgrTab(currentSupportMgrTab);
             } else {
-                genMgrSubView.classList.remove('hidden');
-                document.getElementById('header-greeting').innerText = 'مدیریت کل متادرس';
-                document.getElementById('header-title').innerText = 'پنل مدیریت کل';
+                window.location.href = 'http://localhost:8000/admin/';
             }
         }
 
@@ -7274,7 +7270,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
   updateAuthView();
 })();
 </script>
-<script src="../js/api.js?v=20261209v3"></script>
-<script src="../js/head-advisor-bridge.js?v=20261211v5"></script>
+<script src="../js/api.js?v=20261216v3"></script>
+<script src="../js/head-advisor-bridge.js?v=20261216v3"></script>
 </body>
 </html>

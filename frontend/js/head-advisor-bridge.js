@@ -199,10 +199,19 @@
         phone: s.phone,
         grade: s.grade || "نامشخص",
         specialty: SPECIALTY_TO_FA[s.specialty] || fallbackSpecFa,
-        planId: s.supporter_name ? "meta_plus" : "meta_plan",
-        planName: s.supporter_name ? "طرح دارای پشتیبان" : "طرح مشاوره",
-        durationMonths: 1,
-        remainingDays: 30,
+        planId:
+          s.plan_code === "metaplan"
+            ? "meta_plan"
+            : s.plan_code === "metamentor"
+              ? "meta_mentor"
+              : s.plan_code === "metaplus"
+                ? "meta_plus"
+                : s.has_supporter
+                  ? "meta_plus"
+                  : "meta_plan",
+        planName: s.plan_title || (s.has_supporter ? "طرح دارای پشتیبان" : "طرح مشاوره"),
+        durationMonths: s.duration_months || 1,
+        remainingDays: s.remaining_days ?? 30,
         groupStatus,
         purchaseStatus: purchaseLabel,
         weeklyQuota: s.supporter_name ? 2 : 0,
@@ -491,6 +500,113 @@
     }
   };
 
+
+  // ۱.۵ ثبت مستقیم دانش‌آموز جدید توسط مشاور ارشد -> POST /api/v1/students/create/
+  window.createStudentByHeadAdvisor = async function () {
+    const fname = document.getElementById("ha-stu-fname")?.value.trim() || "";
+    const lname = document.getElementById("ha-stu-lname")?.value.trim() || "";
+    const gradeVal = document.getElementById("ha-stu-grade")?.value || "12";
+    const majorVal = document.getElementById("ha-stu-major")?.value || "تجربی";
+    const nid = toLatinDigits(document.getElementById("ha-stu-nid")?.value.trim() || "");
+    const examFa = document.getElementById("ha-stu-exam")?.value || "قلم چی";
+    const phone = toLatinDigits(document.getElementById("ha-stu-phone")?.value.trim() || "");
+    const parentPhone = toLatinDigits(document.getElementById("ha-stu-parent-phone")?.value.trim() || "");
+    const planRaw = document.getElementById("ha-stu-plan")?.value || "meta_plus";
+    const durationMonths = parseInt(document.getElementById("ha-stu-duration")?.value, 10) || 1;
+    const errBox = document.getElementById("ha-add-stu-error");
+
+    const showErr = (msg) => {
+      if (errBox) {
+        errBox.classList.remove("hidden");
+        errBox.innerText = msg;
+      } else {
+        alert(msg);
+      }
+    };
+
+    if (!fname || !lname || !phone) {
+      return showErr("لطفاً نام، نام خانوادگی و شماره موبایل دانش‌آموز را وارد نمایید.");
+    }
+    if (errBox) errBox.classList.add("hidden");
+
+    const gradeNames = { "12": "دوازدهم", "11": "یازدهم", "10": "دهم", "9": "نهم", "8": "هشتم", "7": "هفتم" };
+    const isFirstCycle = parseInt(gradeVal, 10) <= 9;
+    const majorToApi = { "تجربی": "tajrobi", "ریاضی": "riazi", "انسانی": "ensani" };
+    const specialtyApi = isFirstCycle
+      ? "motavaseteh_1"
+      : majorToApi[majorVal] || currentHeadUser?.specialty || "tajrobi";
+    const gradeTitle = isFirstCycle
+      ? `${gradeNames[gradeVal] || gradeVal} متوسطه اول`
+      : `${gradeNames[gradeVal] || gradeVal} ${majorVal}`;
+
+    const examToApi = {
+      "قلم چی": "qalamchi",
+      "ماز": "maz",
+      "گاج": "gaj",
+      "سنجش": "sanjesh",
+    };
+    const planToApi = {
+      meta_plan: "metaplan",
+      meta_mentor: "metamentor",
+      meta_plus: "metaplus",
+    };
+
+    try {
+      await MetadarsAPI.createStudent({
+        full_name: `${fname} ${lname}`.trim(),
+        phone,
+        national_id: nid,
+        parent_phone: parentPhone,
+        grade: gradeTitle,
+        specialty: specialtyApi,
+        exam_type: examToApi[examFa] || "other",
+        plan_code: planToApi[planRaw] || "metaplus",
+        duration_months: durationMonths,
+      });
+
+      [
+        "ha-stu-fname",
+        "ha-stu-lname",
+        "ha-stu-phone",
+        "ha-stu-nid",
+        "ha-stu-parent-phone",
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+
+      if (typeof window.closeModal === "function") {
+        window.closeModal("ha-add-student-modal");
+      }
+      currentHeadAdvisorStudentGroup = "new";
+      await refreshAllHeadAdvisorData();
+      alert(`دانش‌آموز «${fname} ${lname}» با موفقیت در سرور ثبت شد و در گروه «جدید» قرار گرفت ✓`);
+    } catch (err) {
+      showErr(err?.message || "خطا در ثبت اطلاعات دانش‌آموز در سرور.");
+    }
+  };
+
+
+  const origOpenModal = window.openModal;
+  window.openModal = function (modalId) {
+    if (typeof origOpenModal === "function") origOpenModal(modalId);
+    if (modalId === "ha-add-student-modal" && currentHeadUser?.specialty) {
+      const spec = currentHeadUser.specialty;
+      const gradeSel = document.getElementById("ha-stu-grade");
+      const majorSel = document.getElementById("ha-stu-major");
+      if (spec === "motavaseteh_1" && gradeSel) {
+        gradeSel.value = "9";
+        if (typeof window.handleHaModalGradeChange === "function") window.handleHaModalGradeChange();
+      } else if (majorSel && SPECIALTY_TO_FA[spec]) {
+        if (gradeSel && parseInt(gradeSel.value, 10) <= 9) {
+          gradeSel.value = "12";
+          if (typeof window.handleHaModalGradeChange === "function") window.handleHaModalGradeChange();
+        }
+        majorSel.value = SPECIALTY_TO_FA[spec];
+      }
+    }
+  };
+
   const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
   function resolveStaffUuid(rawVal, list, selectEl) {
@@ -538,8 +654,13 @@
     }
 
     try {
-      const numericStudentId = parseInt(toLatinDigits(String(studentId)), 10);
-      await MetadarsAPI.assignStaff(numericStudentId, payload);
+      const matchedStu = (typeof advisorStudents !== "undefined" ? advisorStudents : []).find(
+        (s) => String(s.id) === String(studentId)
+      );
+      const resolvedStudentId = matchedStu
+        ? matchedStu.backendId
+        : toLatinDigits(String(studentId)).trim();
+      await MetadarsAPI.assignStaff(resolvedStudentId, payload);
       await refreshAllHeadAdvisorData();
       alert("تخصیص مشاور و پشتیبان با موفقیت در سرور ثبت شد ✓");
     } catch (err) {
@@ -551,8 +672,13 @@
   // ۲.۵ تغییر وضعیت دانش‌آموز (فعال / غیرفعال) -> PATCH /api/v1/students/<id>/status/
   window.toggleStudentActiveGroupStatus = async function (studentId, targetGroup) {
     try {
-      const numericStudentId = parseInt(toLatinDigits(String(studentId)), 10);
-      await MetadarsAPI.updateStudentStatus(numericStudentId, targetGroup);
+      const matchedStu = (typeof advisorStudents !== "undefined" ? advisorStudents : []).find(
+        (s) => String(s.id) === String(studentId)
+      );
+      const resolvedStudentId = matchedStu
+        ? matchedStu.backendId
+        : toLatinDigits(String(studentId)).trim();
+      await MetadarsAPI.updateStudentStatus(resolvedStudentId, targetGroup);
       await refreshAllHeadAdvisorData();
       alert(targetGroup === "inactive" ? "دانش‌آموز غیرفعال شد ✓" : "دانش‌آموز مجدداً فعال شد ✓");
     } catch (err) {

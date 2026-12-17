@@ -108,3 +108,117 @@ def assign_staff_to_student(
         note=note,
     )
     return student_profile
+
+@transaction.atomic
+def create_student_by_staff(
+    *,
+    actor: User,
+    full_name: str,
+    phone: str,
+    national_id: str = "",
+    parent_phone: str = "",
+    grade: str = "",
+    specialty: str = "tajrobi",
+    exam_type: str = "qalamchi",
+    plan_code: str = "metaplus",
+    duration_months: int = 1,
+) -> StudentProfile:
+    """
+    Allows a Head Advisor (within their specialty) or General Manager to register
+    an offline-enrolled student with an active subscription so staff can be assigned immediately.
+    """
+    from datetime import timedelta
+    from django.core.exceptions import ValidationError as DjangoValidationError
+    from django.utils import timezone
+    from apps.billing.models import Subscription, SubscriptionStatus
+    from apps.plans.models import Plan, PlanPricing
+
+    if actor.role == UserRole.HEAD_ADVISOR:
+        head_specialty = getattr(getattr(actor, "staff_profile", None), "specialty", None)
+        if head_specialty and specialty != head_specialty:
+            raise ValidationError({"specialty": "رشته دانش‌آموز باید با دپارتمان تخصصی شما مطابقت داشته باشد."})
+    elif actor.role != UserRole.GENERAL_MANAGER:
+        raise PermissionDenied("فقط مشاور ارشد یا مدیر کل مجاز به ثبت دانش‌آموز هستند.")
+
+    try:
+        validate_iranian_phone(phone)
+    except DjangoValidationError as exc:
+        raise ValidationError({"phone": exc.messages or ["شماره موبایل دانش‌آموز معتبر نیست."]}) from exc
+
+    clean_parent_phone = (parent_phone or "").strip()
+    if clean_parent_phone:
+        try:
+            validate_iranian_phone(clean_parent_phone)
+        except DjangoValidationError as exc:
+            raise ValidationError({"parent_phone": exc.messages or ["شماره تماس والدین معتبر نیست."]}) from exc
+
+    clean_nid = (national_id or "").strip()
+    if clean_nid:
+        try:
+            validate_iranian_national_id(clean_nid)
+        except DjangoValidationError as exc:
+            raise ValidationError({"national_id": exc.messages or ["کد ملی واردشده معتبر نیست."]}) from exc
+
+    existing_user = User.objects.filter(phone=phone).first()
+    if existing_user:
+        if existing_user.role != UserRole.STUDENT:
+            raise ValidationError({"phone": "این شماره موبایل قبلاً برای یک همکار ثبت شده است."})
+        student_user = existing_user
+        student_user.full_name = full_name.strip()
+        student_user.is_active = True
+        student_user.save(update_fields=["full_name", "is_active", "updated_at"])
+    else:
+        student_user = User.objects.create_user(
+            phone=phone,
+            full_name=full_name.strip(),
+            role=UserRole.STUDENT,
+        )
+
+    if clean_nid and StudentProfile.objects.filter(national_id=clean_nid).exclude(user=student_user).exists():
+        raise ValidationError({"national_id": "این کد ملی قبلاً برای دانش‌آموز دیگری ثبت شده است."})
+
+    profile, _ = StudentProfile.objects.get_or_create(user=student_user)
+    profile.national_id = clean_nid or None
+    profile.parent_phone = clean_parent_phone
+    profile.grade = grade.strip()
+    profile.specialty = specialty
+    profile.exam_type = exam_type
+    profile.is_profile_complete = True
+    if not profile.advisor_id:
+        profile.lifecycle_status = StudentLifecycleStatus.NEW
+    profile.save()
+
+    plan_defaults = {
+        "metaplan": {"title": "طرح متاپلن", "has_supporter": False, "weekly_call_quota": 0, "price": 1500000},
+        "metamentor": {"title": "طرح متامنتور", "has_supporter": True, "weekly_call_quota": 2, "price": 2500000},
+        "metaplus": {"title": "طرح متاپلاس", "has_supporter": True, "weekly_call_quota": 4, "price": 3500000},
+    }
+    meta = plan_defaults.get(plan_code, plan_defaults["metaplus"])
+    plan_obj, _ = Plan.objects.get_or_create(
+        code=plan_code,
+        defaults={
+            "title": meta["title"],
+            "has_supporter": meta["has_supporter"],
+            "weekly_call_quota": meta["weekly_call_quota"],
+        },
+    )
+    pricing_obj, _ = PlanPricing.objects.get_or_create(
+        plan=plan_obj,
+        duration_months=int(duration_months),
+        defaults={"price_toman": meta["price"] * int(duration_months)},
+    )
+
+    now = timezone.now()
+    Subscription.objects.filter(
+        student=student_user,
+        status=SubscriptionStatus.ACTIVE,
+    ).update(status=SubscriptionStatus.CANCELLED)
+
+    Subscription.objects.create(
+        student=student_user,
+        plan_pricing=pricing_obj,
+        status=SubscriptionStatus.ACTIVE,
+        starts_at=now,
+        expires_at=now + timedelta(days=30 * int(duration_months)),
+    )
+    return profile

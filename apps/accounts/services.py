@@ -45,7 +45,11 @@ def request_otp(*, phone: str) -> int:
     cache.set(_otp_cooldown_key(phone), True, timeout=settings.OTP_RESEND_COOLDOWN_SECONDS)
 
     provider = get_sms_provider()
-    provider.send_otp(phone=phone, code=code)
+    sent = provider.send_otp(phone=phone, code=code)
+    if sent is False:
+        cache.delete(_otp_cache_key(phone))
+        cache.delete(_otp_cooldown_key(phone))
+        raise ValidationError({"detail": "ارسال پیامک کد تایید با خطا مواجه شد. لطفاً لحظاتی دیگر مجدداً تلاش کنید."})
     return settings.OTP_EXPIRY_SECONDS
 
 
