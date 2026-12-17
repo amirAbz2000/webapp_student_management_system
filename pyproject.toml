@@ -59,3 +59,6 @@ ignore = []
 "**/migrations/*" = ["E501", "I001"]
 
 
+
+[tool.setuptools]
+py-modules = []
