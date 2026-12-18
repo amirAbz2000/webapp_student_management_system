@@ -1,39 +1,17 @@
-x-django-env: &django-env
-  DJANGO_SETTINGS_MODULE: config.settings.product
-  DEBUG: "False"
-  SECRET_KEY: ${SECRET_KEY:?SECRET_KEY must be set}
-  ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
-  CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-}
-  CSRF_TRUSTED_ORIGINS: ${CSRF_TRUSTED_ORIGINS:-}
-  SECURE_SSL_REDIRECT: ${SECURE_SSL_REDIRECT:-True}
-
-  POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB must be set}
-  POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER must be set}
-  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set}
-  POSTGRES_HOST: ${POSTGRES_HOST:?POSTGRES_HOST must be set}
-  POSTGRES_PORT: ${POSTGRES_PORT:-5432}
-
-  REDIS_URL: redis://redis:6379/0
-  CELERY_BROKER_URL: redis://redis:6379/1
-
-  SMS_PROVIDER: ${SMS_PROVIDER:-console}
-  MELIPAYAMAK_USERNAME: ${MELIPAYAMAK_USERNAME:-}
-  MELIPAYAMAK_API_KEY: ${MELIPAYAMAK_API_KEY:-}
-  MELIPAYAMAK_BODY_ID: ${MELIPAYAMAK_BODY_ID:-}
-  MELIPAYAMAK_FROM: ${MELIPAYAMAK_FROM:-}
-  KAVENEGAR_API_KEY: ${KAVENEGAR_API_KEY:-}
-
-  ZIBAL_MERCHANT: ${ZIBAL_MERCHANT:-zibal}
-  ZIBAL_CALLBACK_URL: ${ZIBAL_CALLBACK_URL:-http://localhost/api/v1/billing/callback/}
-  FRONTEND_STUDENT_URL: ${FRONTEND_STUDENT_URL:-http://localhost/pages/01-student.html}
-
-  SENTRY_DSN: ${SENTRY_DSN:-}
-  S3_BUCKET_NAME: ${S3_BUCKET_NAME:-}
-  S3_ENDPOINT_URL: ${S3_ENDPOINT_URL:-}
-  S3_ACCESS_KEY: ${S3_ACCESS_KEY:-}
-  S3_SECRET_KEY: ${S3_SECRET_KEY:-}
-
 services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   redis:
     image: redis:7-alpine
     restart: unless-stopped
@@ -56,14 +34,23 @@ services:
       sh -c "python manage.py migrate --noinput &&
              python manage.py collectstatic --noinput &&
              exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 2 --timeout 120"
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.product
+      DEBUG: "False"
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
     expose:
       - "8000"
     volumes:
       - static_data:/app/staticfiles
       - media_data:/app/media
-    environment:
-      <<: *django-env
     depends_on:
+      db:
+        condition: service_healthy
       redis:
         condition: service_healthy
 
@@ -74,11 +61,20 @@ services:
     image: metadars-backend:prod
     restart: unless-stopped
     command: celery -A config worker -l info --concurrency=2
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: config.settings.product
+      DEBUG: "False"
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
     volumes:
       - media_data:/app/media
-    environment:
-      <<: *django-env
     depends_on:
+      db:
+        condition: service_healthy
       redis:
         condition: service_healthy
 
@@ -89,9 +85,18 @@ services:
     image: metadars-backend:prod
     restart: unless-stopped
     command: celery -A config beat -l info
+    env_file:
+      - .env
     environment:
-      <<: *django-env
+      DJANGO_SETTINGS_MODULE: config.settings.product
+      DEBUG: "False"
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/1
     depends_on:
+      db:
+        condition: service_healthy
       redis:
         condition: service_healthy
 
@@ -109,6 +114,7 @@ services:
       - web
 
 volumes:
+  postgres_data:
   redis_data:
   static_data:
   media_data:
