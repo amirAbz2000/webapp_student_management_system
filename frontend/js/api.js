@@ -1,5 +1,9 @@
 // metadars_project/js/api.js
-const API_BASE = "http://localhost:8000/api/v1";
+const API_BASE =
+  (location.hostname === "localhost" || location.hostname === "127.0.0.1") &&
+  location.port === "3000"
+    ? "http://localhost:8000/api/v1"
+    : "/api/v1";
 
 const ROLE_PAGES = {
   student: "/pages/01-student.html",
@@ -129,7 +133,7 @@ async function requireRole(expectedRole) {
     const user = await apiRequest("/auth/me/");
     AuthStorage.saveSession({ user });
     if (expectedRole && user.role !== expectedRole) {
-      window.location.href = ROLE_PAGES[user.role] || "http://localhost:8000/admin/";
+      window.location.href = ROLE_PAGES[user.role] || ((location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port === "3000" ? "http://localhost:8000/admin/" : "/admin/");
       return null;
     }
     return user;

@@ -239,7 +239,7 @@
         AuthStorage.saveSession({ user });
         document.getElementById("active-session-name").textContent = user.full_name || user.phone;
         document.getElementById("active-session-role").textContent = ROLE_FA[user.role] || user.role;
-        document.getElementById("btn-go-my-panel").href = ROLE_PAGES[user.role] || "http://localhost:8000/admin/";
+        document.getElementById("btn-go-my-panel").href = ROLE_PAGES[user.role] || ((location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port === "3000" ? "http://localhost:8000/admin/" : "/admin/");
         document.getElementById("active-session-banner").classList.remove("hidden");
       } catch {
         AuthStorage.clear();
@@ -302,7 +302,7 @@
       try {
         const data = await MetadarsAPI.verifyOtp(phone, code);
         AuthStorage.saveSession(data);
-        window.location.href = ROLE_PAGES[data.user.role] || "http://localhost:8000/admin/";
+        window.location.href = ROLE_PAGES[data.user.role] || ((location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port === "3000" ? "http://localhost:8000/admin/" : "/admin/");
       } catch (err) {
         showBoxError("student-otp-error-msg", err.message);
       } finally {
@@ -329,7 +329,7 @@
       try {
         const data = await MetadarsAPI.loginPassword(phone, password);
         AuthStorage.saveSession(data);
-        window.location.href = ROLE_PAGES[data.user.role] || "http://localhost:8000/admin/";
+        window.location.href = ROLE_PAGES[data.user.role] || ((location.hostname === "localhost" || location.hostname === "127.0.0.1") && location.port === "3000" ? "http://localhost:8000/admin/" : "/admin/");
       } catch (err) {
         showBoxError("student-login-error-msg", err.message);
       } finally {
