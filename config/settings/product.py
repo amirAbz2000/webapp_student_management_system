@@ -43,3 +43,6 @@ if S3_BUCKET_NAME:
             "querystring_auth": True,
         },
     }
+
+STATIC_ROOT = BASE_DIR / "staticfiles"
+CSRF_TRUSTED_ORIGINS = env.list("CSRF_TRUSTED_ORIGINS", default=[])
