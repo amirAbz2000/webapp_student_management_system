@@ -23,6 +23,7 @@ dependencies = [
     "requests>=2.32.3",
     "sentry-sdk[django]>=2.13.0",
     "gunicorn>=23.0.0",
+    "packaging",
 ]
 
 [project.optional-dependencies]
