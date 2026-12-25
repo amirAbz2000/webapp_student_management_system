@@ -27,9 +27,9 @@
 
   const PLAN_TYPE_TO_FA = {
     study: "کتاب درسی",
-    test: "تست‌زنی",
+    test: "کتاب کمک درسی",
     review: "مرور",
-    compensatory: "جبرانی",
+    compensatory: "ویدیو آموزشی",
   };
 
   const PRIORITY_TO_FA = {
@@ -115,9 +115,9 @@
 
   function mapFaPlanTypeToApi(val) {
     const text = String(val || "");
-    if (text.includes("تست")) return "test";
+    if (text.includes("کمک") || text.includes("تست")) return "test";
     if (text.includes("مرور")) return "review";
-    if (text.includes("جبران")) return "compensatory";
+    if (text.includes("ویدیو") || text.includes("جبران")) return "compensatory";
     return "study";
   }
 

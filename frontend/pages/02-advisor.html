@@ -972,7 +972,10 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <h4 class="font-black text-meta-navy border-b border-meta-sky/15 pb-2">افزودن پارت درسی به این روز</h4>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
-<label class="block text-meta-deep mb-1 font-bold">نام درس:</label>
+<div class="flex items-center justify-between mb-1">
+<label class="text-meta-deep font-bold" for="plan-subject">نام درس:</label>
+<button class="text-[11px] font-bold text-meta-royal hover:text-meta-deep transition" id="plan-subject-add-btn" type="button">+ افزودن درس</button>
+</div>
 <select class="w-full border border-meta-sky/40 rounded-xl p-2.5 font-bold bg-white" id="plan-subject">
 <option>زیست‌شناسی ۳</option>
 <option>فیزیک ۳</option>
@@ -989,6 +992,11 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <option>ویدیو آموزشی</option>
 </select>
 </div>
+</div>
+<div class="hidden items-center gap-2 bg-meta-sky/5 border border-meta-sky/30 rounded-xl p-2" id="plan-subject-add-row">
+<input class="flex-1 min-w-0 border border-meta-sky/40 rounded-lg px-2.5 py-1.5 text-xs bg-white focus:outline-none focus:border-meta-royal" id="plan-subject-new-input" maxlength="100" placeholder="نام درس جدید (مثلاً: ادبیات ۳)" type="text"/>
+<button class="shrink-0 bg-meta-royal hover:bg-meta-deep text-white font-bold text-xs px-3 py-1.5 rounded-lg transition" id="plan-subject-save-btn" type="button">افزودن</button>
+<button class="shrink-0 bg-white border border-meta-sky/30 text-meta-navy font-bold text-xs px-2.5 py-1.5 rounded-lg" id="plan-subject-cancel-btn" type="button">لغو</button>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام مبحث / فصل:</label>
@@ -7248,6 +7256,103 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 })();
 </script>
 <script src="../js/api.js?v=20261202v2"></script>
-<script src="../js/advisor-bridge.js?v=20261202v2"></script>
+<script src="../js/advisor-bridge.js?v=20261225"></script>
+
+<script>
+(function () {
+  const STORAGE_KEY = "metadars_custom_subjects_v1";
+
+  function loadCustomSubjects() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed.filter((s) => typeof s === "string" && s.trim()) : [];
+    } catch (_) {
+      return [];
+    }
+  }
+
+  function saveCustomSubjects(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (_) {}
+  }
+
+  function ensureOption(selectEl, label) {
+    const clean = label.trim();
+    if (!clean) return false;
+    const exists = Array.from(selectEl.options).some((opt) => opt.value.trim() === clean || opt.textContent.trim() === clean);
+    if (!exists) {
+      const opt = document.createElement("option");
+      opt.value = clean;
+      opt.textContent = clean;
+      selectEl.appendChild(opt);
+    }
+    return true;
+  }
+
+  function initCustomSubjects() {
+    const selectEl = document.getElementById("plan-subject");
+    const addBtn = document.getElementById("plan-subject-add-btn");
+    const addRow = document.getElementById("plan-subject-add-row");
+    const inputEl = document.getElementById("plan-subject-new-input");
+    const saveBtn = document.getElementById("plan-subject-save-btn");
+    const cancelBtn = document.getElementById("plan-subject-cancel-btn");
+    if (!selectEl || !addBtn || !addRow || !inputEl || !saveBtn || !cancelBtn) return;
+
+    loadCustomSubjects().forEach((name) => ensureOption(selectEl, name));
+
+    function openRow() {
+      addRow.classList.remove("hidden");
+      addRow.classList.add("flex");
+      inputEl.value = "";
+      inputEl.focus();
+    }
+
+    function closeRow() {
+      addRow.classList.add("hidden");
+      addRow.classList.remove("flex");
+      inputEl.value = "";
+    }
+
+    function commitSubject() {
+      const name = inputEl.value.trim().slice(0, 100);
+      if (!name) {
+        inputEl.focus();
+        return;
+      }
+      ensureOption(selectEl, name);
+      selectEl.value = name;
+      const saved = loadCustomSubjects();
+      if (!saved.includes(name)) {
+        saved.push(name);
+        saveCustomSubjects(saved);
+      }
+      closeRow();
+    }
+
+    addBtn.addEventListener("click", () => {
+      if (addRow.classList.contains("hidden")) openRow();
+      else closeRow();
+    });
+    saveBtn.addEventListener("click", commitSubject);
+    cancelBtn.addEventListener("click", closeRow);
+    inputEl.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        commitSubject();
+      } else if (e.key === "Escape") {
+        closeRow();
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCustomSubjects);
+  } else {
+    initCustomSubjects();
+  }
+})();
+</script>
 </body>
 </html>

@@ -14,7 +14,7 @@
     study: "کتاب درسی",
     test: "کتاب کمک درسی",
     review: "مرور",
-    compensatory: "جبرانی",
+    compensatory: "ویدیو آموزشی",
   };
 
   const MOOD_TO_FA = {
