@@ -437,7 +437,7 @@
       const fbText = document.getElementById("head-feedback-text");
       if (fbAuthor) fbAuthor.innerText = resolvedHeadName;
       if (fbDate)
-        fbDate.innerText = `ماه ارزیابی: ${toFaDigits(latest.month_key)} (امتیاز: ${toFaDigits(latest.score)} از ۱۰۰)`;
+        fbDate.innerText = `ماه ارزیابی: ${toFaDigits(latest.month_key)}`;
       if (fbText) fbText.innerText = latest.evaluation_note;
     }
 
