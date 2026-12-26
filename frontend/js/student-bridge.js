@@ -197,16 +197,28 @@
     const hydrated = apiPlans.map((plan) => {
       const uiId = PLAN_CODE_TO_UI[plan.code] || plan.code;
       const existing = existingById.get(uiId) || {};
+      const descLines = (plan.description || "")
+        .split(/\r?\n/)
+        .map((line) => line.replace(/^[\s•\-*–—·]+/, "").trim())
+        .filter(Boolean)
+        .map((line) =>
+          line
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#39;")
+        );
       return {
         ...existing,
         id: uiId,
         backendCode: plan.code,
         title: plan.title,
-        subtitle: plan.description || existing.subtitle || "",
+        subtitle: existing.subtitle || "",
         hasSupport: plan.has_supporter,
         weeklyQuota: plan.weekly_call_quota,
         reportTracking: plan.has_supporter ? "توسط پشتیبان" : "توسط مشاور",
-        features: existing.features || [],
+        features: descLines.length > 0 ? descLines : existing.features || [],
         durations: (plan.pricings || []).map((pr) => ({
           pricingId: pr.id,
           months: pr.duration_months,
