@@ -383,9 +383,19 @@
       phone: s.phone,
       grade: s.grade || "",
       specialty: SPECIALTY_TO_FA[s.specialty] || specFa,
-      planName: "اشتراک فعال",
+      planName: s.plan_title || (s.expires_at ? "اشتراک فعال" : "فاقد طرح فعال"),
+      durationMonths: s.duration_months != null ? Number(s.duration_months) : 0,
+      remainingDays: s.remaining_days != null ? Math.max(0, Number(s.remaining_days)) : 0,
+      expiresAt: s.expires_at || null,
       groupStatus: s.lifecycle_status || "active",
-      weeklyQuota: 2,
+      weeklyQuota:
+        s.weekly_call_quota != null
+          ? Math.max(0, Number(s.weekly_call_quota))
+          : s.plan_code === "metaplus"
+            ? 4
+            : s.has_supporter
+              ? 2
+              : 0,
       advisorName: user.full_name || user.phone,
       advisorPhone: user.phone,
       supporterName: s.supporter_name || "بدون پشتیبان",

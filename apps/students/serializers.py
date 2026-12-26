@@ -34,6 +34,8 @@ class StudentProfileSerializer(serializers.ModelSerializer):
     has_supporter = serializers.SerializerMethodField()
     duration_months = serializers.SerializerMethodField()
     remaining_days = serializers.SerializerMethodField()
+    expires_at = serializers.SerializerMethodField()
+    weekly_call_quota = serializers.SerializerMethodField()
 
     def get_advisor_alocom_link(self, obj):
         if obj.advisor:
@@ -63,15 +65,25 @@ class StudentProfileSerializer(serializers.ModelSerializer):
 
     def get_duration_months(self, obj):
         sub = self._get_active_sub(obj)
-        return sub.plan_pricing.duration_months if sub else 1
+        return sub.plan_pricing.duration_months if sub else 0
 
     def get_remaining_days(self, obj):
         sub = self._get_active_sub(obj)
         if sub and sub.expires_at:
+            import math
             from django.utils import timezone
-            delta = (sub.expires_at - timezone.now()).days
-            return max(0, delta)
-        return 30
+
+            seconds = (sub.expires_at - timezone.now()).total_seconds()
+            return max(0, math.ceil(seconds / 86400)) if seconds > 0 else 0
+        return 0
+
+    def get_expires_at(self, obj):
+        sub = self._get_active_sub(obj)
+        return sub.expires_at.isoformat() if (sub and sub.expires_at) else None
+
+    def get_weekly_call_quota(self, obj):
+        sub = self._get_active_sub(obj)
+        return sub.plan_pricing.plan.weekly_call_quota if sub else 0
 
     class Meta:
         model = StudentProfile
@@ -99,6 +111,8 @@ class StudentProfileSerializer(serializers.ModelSerializer):
             "has_supporter",
             "duration_months",
             "remaining_days",
+            "expires_at",
+            "weekly_call_quota",
         )
 
 

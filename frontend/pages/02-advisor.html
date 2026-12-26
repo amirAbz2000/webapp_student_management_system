@@ -890,6 +890,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <option value="s2">سارا احمدی (یازدهم تجربی - طرح متامنتور)</option>
 <option value="s3">محمدرضا کریمی (دوازدهم تجربی - طرح متاپلاس)</option>
 </select>
+<!-- تایمر زنده اعتبار طرح دانش‌آموز انتخابی (همگام با پروفایل دانش‌آموز) -->
+<div class="p-3 rounded-2xl border flex items-center justify-between transition hidden" id="advisor-student-timer-box"></div>
 </div>
 <!-- کادر تنظیم جلسه مشاوره -->
 <div class="card-soft p-4 rounded-3xl space-y-3 text-xs relative">
@@ -3990,6 +3992,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             document.getElementById('persian-calendar-popup-advisor').classList.add('hidden');
             document.getElementById('time-picker-popup-advisor').classList.add('hidden');
             renderAdvisorViews();
+            window.MetadarsPlanTimer?.refreshAdvisor();
         }
 
         function switchStudentTab(tabName) {
@@ -7235,7 +7238,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 })();
 </script>
 <script src="../js/api.js?v=20261202v2"></script>
-<script src="../js/advisor-bridge.js?v=20261226"></script>
+<script src="../js/plan-timer.js?v=20261226"></script>
+<script src="../js/advisor-bridge.js?v=20261226timer1"></script>
 
 <script>
 (function () {
