@@ -342,8 +342,6 @@
     if (headLabelEl) headLabelEl.innerText = resolvedHeadName;
     const headTitleEl = document.getElementById("head-mentor-title");
     if (headTitleEl) headTitleEl.innerText = resolvedHeadName;
-    const fbAuthorInit = document.getElementById("head-feedback-author");
-    if (fbAuthorInit) fbAuthorInit.innerText = resolvedHeadName;
     const setVal = (id, val) => {
       const el = document.getElementById(id);
       if (el && val) el.value = val;
