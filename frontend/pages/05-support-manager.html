@@ -2120,7 +2120,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <!-- بخش دوم: تمامی تماس‌های ثبت‌شده توسط این پشتیبان از آخرین تماس به اولین تماس -->
 <div class="card-soft p-4 rounded-3xl space-y-3 text-xs">
 <div class="flex items-center justify-between border-b border-meta-sky/15 pb-2">
-<h4 class="font-black text-sm text-meta-navy">تمامی تماس‌های ثبت‌شده توسط این پشتیبان</h4>
+<h4 class="font-black text-sm text-meta-navy">آخرین تماس ثبت‌شده توسط این پشتیبان</h4>
 <span class="text-[10px] bg-meta-sky/15 text-meta-royal px-2.5 py-0.5 rounded-full font-black" id="sm-report-supporter-calls-count">۰ تماس</span>
 </div>
 <div class="space-y-2.5 text-xs" id="admin-confidential-logs"></div>
@@ -5564,7 +5564,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                 if (supCalls.length === 0) {
                     aLogs.innerHTML = `<div class="p-4 rounded-2xl bg-meta-sky/5 text-center text-meta-deep">هنوز هیچ تماسی توسط «${reportSupFullName}» ثبت نشده است.</div>`;
                 } else {
-                    aLogs.innerHTML = supCalls.map((l, idx) => {
+                    aLogs.innerHTML = supCalls.slice(0, 1).map((l, idx) => {
                         const timeFa = (l.timeStr || '').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
                         return `
                             <div class="p-3.5 rounded-2xl border ${idx === 0 ? 'border-meta-royal/50 bg-meta-sky/10' : 'border-meta-sky/20 bg-white'} space-y-1.5">
