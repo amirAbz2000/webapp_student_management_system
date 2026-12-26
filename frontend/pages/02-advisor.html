@@ -5754,7 +5754,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                             <p class="text-meta-navy leading-relaxed">${tk.text}</p>
                             <div class="flex items-center justify-between pt-1">
                                 <span class="text-[10px] text-meta-deep">زمان ثبت: ${tk.ticketDate}</span>
-                                <button type="button" onclick="toggleTicketReplyFormBox('sm-${tk.sourceType}', ${tk.id})" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3.5 py-1.5 rounded-xl shadow-sm transition">
+                                <button type="button" onclick="toggleTicketReplyFormBox('sm-${tk.sourceType}', '${tk.id}')" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3.5 py-1.5 rounded-xl shadow-sm transition">
                                     ${tk.isAnswered ? 'ویرایش پاسخ' : 'پاسخ به تیکت'}
                                 </button>
                             </div>
@@ -5768,7 +5768,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
                             <div id="sm-${tk.sourceType}-reply-box-${tk.id}" class="hidden pt-2 border-t border-meta-sky/15 space-y-2">
                                 <textarea id="sm-reply-input-${tk.sourceType}-${tk.id}" rows="2" placeholder="پاسخ خود را برای این ${tk.roleBadge} بنویسید..." class="w-full border border-meta-royal/40 rounded-xl p-2.5 text-xs outline-none">${tk.replyText || ''}</textarea>
-                                <button type="button" onclick="submitSupportManagerTicketReply('${tk.sourceType}', ${tk.id})" class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-2.5 rounded-xl text-xs transition">
+                                <button type="button" onclick="submitSupportManagerTicketReply('${tk.sourceType}', '${tk.id}')" class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-2.5 rounded-xl text-xs transition">
                                     ثبت و ارسال پاسخ
                                 </button>
                             </div>
@@ -6338,7 +6338,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                             <p class="text-meta-navy leading-relaxed">${tk.text}</p>
                             <div class="flex items-center justify-between pt-1">
                                 <span class="text-[10px] text-meta-deep">زمان ثبت تیکت: ${tk.ticketDate}</span>
-                                <button type="button" onclick="toggleTicketReplyFormBox('ha-${tk.sourceType}', ${tk.id})" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3.5 py-1.5 rounded-xl shadow-sm transition">
+                                <button type="button" onclick="toggleTicketReplyFormBox('ha-${tk.sourceType}', '${tk.id}')" class="bg-meta-royal hover:bg-meta-deep text-white font-black text-[11px] px-3.5 py-1.5 rounded-xl shadow-sm transition">
                                     ${tk.isAnswered ? 'ویرایش پاسخ' : 'پاسخ به تیکت'}
                                 </button>
                             </div>
@@ -6350,7 +6350,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                             ` : ''}
                             <div id="ha-${tk.sourceType}-reply-box-${tk.id}" class="hidden pt-2 border-t border-meta-sky/15 space-y-2">
                                 <textarea id="ha-ticket-reply-input-${tk.sourceType}-${tk.id}" rows="2" placeholder="پاسخ خود را بنویسید تا در پنل ${tk.roleBadge} ثبت شود..." class="w-full border border-meta-royal/40 rounded-xl p-2.5 text-xs outline-none">${tk.replyText || ''}</textarea>
-                                <button type="button" onclick="replyToAdvisorTicketFromHead('${tk.sourceType}', ${tk.id})" class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-2.5 rounded-xl text-xs transition">
+                                <button type="button" onclick="replyToAdvisorTicketFromHead('${tk.sourceType}', '${tk.id}')" class="w-full bg-meta-navy hover:bg-meta-deep text-meta-gold font-black py-2.5 rounded-xl text-xs transition">
                                     ثبت و ارسال پاسخ
                                 </button>
                             </div>
