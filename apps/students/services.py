@@ -159,6 +159,8 @@ def create_student_by_staff(
         except DjangoValidationError as exc:
             raise ValidationError({"national_id": exc.messages or ["کد ملی واردشده معتبر نیست."]}) from exc
 
+    default_password = phone
+
     existing_user = User.objects.filter(phone=phone).first()
     if existing_user:
         if existing_user.role != UserRole.STUDENT:
@@ -166,10 +168,15 @@ def create_student_by_staff(
         student_user = existing_user
         student_user.full_name = full_name.strip()
         student_user.is_active = True
-        student_user.save(update_fields=["full_name", "is_active", "updated_at"])
+        update_fields = ["full_name", "is_active", "updated_at"]
+        if not student_user.has_usable_password():
+            student_user.set_password(default_password)
+            update_fields.append("password")
+        student_user.save(update_fields=update_fields)
     else:
         student_user = User.objects.create_user(
             phone=phone,
+            password=default_password,
             full_name=full_name.strip(),
             role=UserRole.STUDENT,
         )
