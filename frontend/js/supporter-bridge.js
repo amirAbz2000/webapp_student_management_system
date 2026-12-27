@@ -379,6 +379,8 @@
 
     if (advisorStudents.length > 0) {
       supporterSelectedStudentId = advisorStudents[0].id;
+    } else {
+      supporterSelectedStudentId = "";
     }
 
     supporterAnnouncements =
@@ -407,6 +409,7 @@
     }
     renderSupporterAdvisorsContactCard();
     if (advisorStudents.length === 0) {
+      safeRun("renderSupporterViews");
       safeRun("renderSupporterAnnouncements");
       safeRun("renderSupporterTickets");
     }
