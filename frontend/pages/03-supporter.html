@@ -3415,12 +3415,14 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                 document.getElementById('head-feedback-author').innerText = headMentorOnlyName;
             }
 
-            if (advisorStudents.length > 0) {
-                if (advisorStudents[0]) advisorStudents[0].advisorName = fullName;
+            if (advisorStudents[0]) {
+                advisorStudents[0].advisorName = fullName;
                 advisorStudents[0].advisorPhone = advPhone;
             }
-            if (advisorStudents[1]) advisorStudents[1].advisorName = fullName;
-            advisorStudents[1].advisorPhone = advPhone;
+            if (advisorStudents[1]) {
+                advisorStudents[1].advisorName = fullName;
+                advisorStudents[1].advisorPhone = advPhone;
+            }
 
             if (alocomUrl) document.getElementById('student-alocom-link').href = alocomUrl;
 
