@@ -369,6 +369,9 @@
     if (registeredSupportersList.length > 0) {
       supportMgrSelectedSupporterId = registeredSupportersList[0].id;
       supportMgrReportSupporterId = registeredSupportersList[0].id;
+    } else {
+      supportMgrSelectedSupporterId = "";
+      supportMgrReportSupporterId = "";
     }
 
     const apiStudents =
@@ -430,6 +433,9 @@
       const { supList, stuList } = mapTicketsFromApi(ticketsRes.value, user.id);
       supporterTickets = supList;
       studentTickets = stuList;
+    } else {
+      supporterTickets = [];
+      studentTickets = [];
     }
 
     if (notifsRes.status === "fulfilled") {

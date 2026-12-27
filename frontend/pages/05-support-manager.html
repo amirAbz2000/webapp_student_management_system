@@ -1198,8 +1198,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <div class="p-3.5 rounded-2xl bg-meta-sky/10 border border-meta-sky/25 space-y-1.5">
 <div class="flex justify-between items-center font-black text-meta-royal text-[11px]">
-<span id="head-feedback-author">دکتر رادمنش</span>
-<span class="text-[10px] text-meta-deep font-bold" id="head-feedback-date">تاریخ پیام: ۱۴۰۵/۰۸/۳۰</span>
+<span id="head-feedback-author">مشاور ارشد</span>
+<span class="text-[10px] text-meta-deep font-bold" id="head-feedback-date"></span>
 </div>
 <p class="text-meta-navy leading-relaxed" id="head-feedback-text">
                             جناب دکتر علوی، نظم برگزاری جلسات مشاوره و پیگیری گزارش‌کار دانش‌آموزان شما در این ماه بسیار مطلوب بوده است. لطفاً برای ماه آینده تمرکز ویژه‌ای روی افزایش ساعت مطالعه دروس پایه دوازدهم داشته باشید.
@@ -1807,7 +1807,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="bg-meta-navy text-white p-4 rounded-3xl flex items-center justify-between shadow-lg">
 <div>
 <span class="text-[10px] text-meta-sky font-bold block">مدیریت تیم پشتیبانی متادرس</span>
-<h3 class="font-black text-sm text-white mt-0.5">پشتیبانان فعال (<span id="sm-supporters-count-badge">۴</span> نفر)</h3>
+<h3 class="font-black text-sm text-white mt-0.5">پشتیبانان فعال (<span id="sm-supporters-count-badge">۰</span> نفر)</h3>
 </div>
 <button class="bg-meta-gold hover:bg-meta-darkgold text-meta-navy text-xs font-black px-3.5 py-2 rounded-xl shadow transition shrink-0" onclick="toggleSupportMgrCreateSupporterBox()" type="button">
                             + افزودن پشتیبان
@@ -2773,8 +2773,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
         let selectedPlanDayOffset = 0;
         let advisorPlanDayOffset = 0;
-        let advisorSelectedStudentId = 's1';
-        let supporterSelectedStudentId = 's1';
+        let advisorSelectedStudentId = '';
+        let supporterSelectedStudentId = '';
         let activeTaskId = null;
 
         const headMentorsBySpecialty = {
@@ -2786,102 +2786,10 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         };
 
         // لیست کامل مشاوران سیستم (قابل افزودن توسط مشاور ارشد هر رشته)
-        let registeredAdvisorsList = [
-            {
-                id: 'adv1',
-                firstName: 'دکتر سید امید',
-                lastName: 'علوی',
-                major: 'پزشکی عمومی',
-                university: 'دانشگاه علوم پزشکی تهران',
-                phone: '09121112233',
-                nid: '0012345678',
-                specialty: 'تجربی'
-            },
-            {
-                id: 'adv2',
-                firstName: 'استاد بهرام',
-                lastName: 'کریمی',
-                major: 'داروسازی',
-                university: 'دانشگاه علوم پزشکی شهید بهشتی',
-                phone: '09123334455',
-                nid: '0019876543',
-                specialty: 'تجربی'
-            },
-            {
-                id: 'adv3',
-                firstName: 'استاد مریم',
-                lastName: 'نوری',
-                major: 'حقوق',
-                university: 'دانشگاه تهران',
-                phone: '09125556677',
-                nid: '0021122334',
-                specialty: 'انسانی'
-            },
-            {
-                id: 'adv4',
-                firstName: 'مهندس آرش',
-                lastName: 'کمالی',
-                major: 'مهندسی کامپیوتر',
-                university: 'دانشگاه صنعتی شریف',
-                phone: '09128889900',
-                nid: '0034455667',
-                specialty: 'ریاضی'
-            },
-            {
-                id: 'adv5',
-                firstName: 'خانم نازنین',
-                lastName: 'مهدوی',
-                major: 'روانشناسی تربیتی',
-                university: 'دانشگاه علامه طباطبایی',
-                phone: '09124443322',
-                nid: '0045566778',
-                specialty: 'دوره متوسطه اول'
-            }
-        ];
+        let registeredAdvisorsList = [];
 
         // لیست پشتیبانان به همراه رشته تخصصی ثبت‌شده در پروفایل آن‌ها (جهت نمایش در دراپ‌داون مشاور ارشد)
-        let registeredSupportersList = [
-            {
-                id: 'sup1',
-                firstName: 'خانم سارا',
-                lastName: 'رضایی',
-                major: 'پرستاری',
-                university: 'دانشگاه علوم پزشکی شهید بهشتی',
-                nid: '0023456789',
-                specialty: 'تجربی',
-                phone: '09129998877'
-            },
-            {
-                id: 'sup2',
-                firstName: 'آقای علی',
-                lastName: 'محمدی',
-                major: 'مهندسی مکانیک',
-                university: 'دانشگاه علم و صنعت',
-                nid: '0029988776',
-                specialty: 'ریاضی',
-                phone: '09127776655'
-            },
-            {
-                id: 'sup3',
-                firstName: 'خانم زهرا',
-                lastName: 'احمدپور',
-                major: 'روانشناسی',
-                university: 'دانشگاه تهران',
-                nid: '0031122334',
-                specialty: 'انسانی',
-                phone: '09126665544'
-            },
-            {
-                id: 'sup4',
-                firstName: 'خانم مریم',
-                lastName: 'حسینی',
-                major: 'علوم تربیتی',
-                university: 'دانشگاه خوارزمی',
-                nid: '0042233445',
-                specialty: 'دوره متوسطه اول',
-                phone: '09125554433'
-            }
-        ];
+        let registeredSupportersList = [];
 
         const persianMonths1405 = [
             { num: 1, name: 'فروردین', days: 31, startOffset: 0 },
@@ -2918,176 +2826,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         }
         const all15MinSlots = generate15MinTimeSlots();
 
-        let advisorStudents = [
-            {
-                id: 's1',
-                name: 'امیرعلی محمدی',
-                firstName: 'امیرعلی',
-                lastName: 'محمدی',
-                phone: '09123456789',
-                parentPhone: '09121112233',
-                nid: '0024567891',
-                examType: 'قلم چی',
-                gradeNum: '12',
-                grade: 'دوازدهم تجربی',
-                specialty: 'تجربی',
-                planId: 'meta_plus',
-                planName: 'طرح متاپلاس',
-                durationMonths: 3,
-                remainingDays: 89,
-                groupStatus: 'active', // 'new' | 'active' | 'inactive'
-                purchaseStatus: 'فعال (۳ ماهه)',
-                weeklyQuota: 4,
-                advisorName: 'دکتر سید امید علوی',
-                advisorPhone: '09121112233',
-                supporterName: 'خانم سارا رضایی',
-                supporterSpecialty: 'تجربی',
-                nextSessionMonth: 8,
-                nextSessionDay: 12,
-                nextSessionDateStr: 'سه‌شنبه ۱۲ آبان ۱۴۰۵',
-                nextSessionTime: '18:00',
-                sessionLogs: [
-                    { id: 1001, date: '۱۴۰۵/۰۸/۰۱', note: 'جلسه تحلیل آزمون اول' },
-                    { id: 1002, date: '۱۴۰۵/۰۸/۰۴', note: 'بررسی روند زیست و شیمی' },
-                    { id: 1003, date: '۱۴۰۵/۰۸/۰۷', note: 'تنظیم برنامه هفته دوم' },
-                    { id: 1004, date: '۱۴۰۵/۰۸/۰۹', note: 'جلسه رفع اشکال تست‌زنی' }
-                ],
-                weeklyCalls: [
-                    { id: 501, dateStr: 'شنبه ۰۹ آبان ۱۴۰۵', timeStr: '18:15', duration: 15, mood: 'عالی و باانگیزه', secret: 'بررسی شروع هفته انجام شد.' },
-                    { id: 502, dateStr: 'یکشنبه ۱۰ آبان ۱۴۰۵', timeStr: '19:45', duration: 20, mood: 'نیازمند پیگیری', secret: 'برای درس فیزیک نیاز به مرور ویدیو آموزشی و پیگیری تست‌ها دارد.' }
-                ]
-            },
-            {
-                id: 's2',
-                name: 'سارا احمدی',
-                firstName: 'سارا',
-                lastName: 'احمدی',
-                phone: '09127778899',
-                parentPhone: '09124445566',
-                nid: '0023344556',
-                examType: 'قلم چی',
-                gradeNum: '11',
-                grade: 'یازدهم تجربی',
-                specialty: 'تجربی',
-                planId: 'meta_mentor',
-                planName: 'طرح متامنتور',
-                durationMonths: 1,
-                remainingDays: 24,
-                groupStatus: 'active',
-                purchaseStatus: 'فعال (۱ ماهه)',
-                weeklyQuota: 2,
-                advisorName: 'دکتر سید امید علوی',
-                advisorPhone: '09121112233',
-                supporterName: 'خانم سارا رضایی',
-                supporterSpecialty: 'تجربی',
-                nextSessionMonth: 8,
-                nextSessionDay: 14,
-                nextSessionDateStr: 'پنجشنبه ۱۴ آبان ۱۴۰۵',
-                nextSessionTime: '16:30',
-                sessionLogs: [
-                    { id: 2001, date: '۱۴۰۵/۰۸/۰۲', note: 'جلسه هدف‌گذاری آبان' },
-                    { id: 2002, date: '۱۴۰۵/۰۸/۰۸', note: 'بررسی درصدهای زیست' }
-                ],
-                weeklyCalls: [
-                    { id: 503, dateStr: 'شنبه ۰۹ آبان ۱۴۰۵', timeStr: '17:00', duration: 12, mood: 'عالی و باانگیزه', secret: 'گزارش‌کارها بسیار منظم ثبت شده و درصدهای زیست بالای ۸۰٪ است.' }
-                ]
-            },
-            {
-                id: 's3',
-                name: 'محمدرضا کریمی',
-                firstName: 'محمدرضا',
-                lastName: 'کریمی',
-                phone: '09123338899',
-                parentPhone: '09123331122',
-                nid: '0018899001',
-                examType: 'ماز',
-                gradeNum: '12',
-                grade: 'دوازدهم تجربی',
-                specialty: 'تجربی',
-                planId: 'meta_plus',
-                planName: 'طرح متاپلاس',
-                durationMonths: 6,
-                remainingDays: 172,
-                groupStatus: 'active',
-                purchaseStatus: 'فعال (۶ ماهه)',
-                weeklyQuota: 4,
-                advisorName: 'استاد بهرام کریمی',
-                advisorPhone: '09123334455',
-                supporterName: 'خانم سارا رضایی',
-                supporterSpecialty: 'تجربی',
-                nextSessionMonth: 8,
-                nextSessionDay: 15,
-                nextSessionDateStr: 'جمعه ۱۵ آبان ۱۴۰۵',
-                nextSessionTime: '19:00',
-                sessionLogs: [
-                    { id: 3001, date: '۱۴۰۵/۰۸/۰۳', note: 'جلسه اول مشاوره' },
-                    { id: 3002, date: '۱۴۰۵/۰۸/۰۶', note: 'پیگیری بودجه‌بندی آزمون' }
-                ],
-                weeklyCalls: [
-                    { id: 504, dateStr: 'یکشنبه ۱۰ آبان ۱۴۰۵', timeStr: '16:15', duration: 18, mood: 'افت انگیزه', secret: 'به دلیل افت تراز در آزمون قبلی دچار استرس و افت ساعت مطالعه شده است.' }
-                ]
-            },
-            {
-                id: 's4',
-                name: 'کیانا مرادی',
-                firstName: 'کیانا',
-                lastName: 'مرادی',
-                phone: '09129991100',
-                parentPhone: '09128881100',
-                nid: '0031122445',
-                examType: 'قلم چی',
-                gradeNum: '12',
-                grade: 'دوازدهم تجربی',
-                specialty: 'تجربی',
-                planId: 'meta_plan',
-                planName: 'طرح متاپلن',
-                durationMonths: 3,
-                remainingDays: 90,
-                groupStatus: 'new',
-                purchaseStatus: 'دانش‌آموز جدید',
-                weeklyQuota: 0,
-                advisorName: 'بدون مشاور',
-                advisorPhone: '09121112233',
-                supporterName: 'بدون پشتیبان',
-                supporterSpecialty: '—',
-                nextSessionMonth: 8,
-                nextSessionDay: 16,
-                nextSessionDateStr: 'شنبه ۱۶ آبان ۱۴۰۵',
-                nextSessionTime: '17:30',
-                sessionLogs: [],
-                weeklyCalls: []
-            },
-            {
-                id: 's5',
-                name: 'پارسا جاوید',
-                firstName: 'پارسا',
-                lastName: 'جاوید',
-                phone: '09126661122',
-                parentPhone: '09126660011',
-                nid: '0049988776',
-                examType: 'گزینه دو',
-                gradeNum: '11',
-                grade: 'یازدهم تجربی',
-                specialty: 'تجربی',
-                planId: 'meta_mentor',
-                planName: 'طرح متامنتور',
-                durationMonths: 1,
-                remainingDays: 0,
-                groupStatus: 'inactive',
-                purchaseStatus: 'غیرفعال (پایان اشتراک)',
-                weeklyQuota: 2,
-                advisorName: 'دکتر سید امید علوی',
-                advisorPhone: '09121112233',
-                supporterName: 'خانم سارا رضایی',
-                supporterSpecialty: 'تجربی',
-                nextSessionMonth: 8,
-                nextSessionDay: 10,
-                nextSessionDateStr: 'یکشنبه ۱۰ آبان ۱۴۰۵',
-                nextSessionTime: '18:00',
-                sessionLogs: [],
-                weeklyCalls: []
-            }
-        ];
+        let advisorStudents = [];
 
         function getIranDateInfo(offsetDays = 0) {
             const baseDay = 10 + offsetDays;
@@ -3268,146 +3007,26 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         }
 
         function syncStudentSessionDisplay() {
+            const el = document.getElementById('student-next-session-time');
+            if (!el) return;
             const s1 = advisorStudents[0];
-            const timeFa = s1.nextSessionTime.replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
-            document.getElementById('student-next-session-time').innerText = `${s1.nextSessionDateStr} - ساعت ${timeFa}`;
+            if (!s1) {
+                el.innerText = 'تعیین نشده';
+                return;
+            }
+            const timeFa = (s1.nextSessionTime || '—').replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+            el.innerText = `${s1.nextSessionDateStr || 'تعیین نشده'} - ساعت ${timeFa}`;
         }
 
-        let studyTasks = [
-            {
-                id: 101, studentId: 's1', dayOffset: -1,
-                subject: "شیمی ۳", topic: "فصل ۱ - مولکول‌ها در خدمت تندرستی", planType: "کتاب درسی", planTime: 90, planTests: 35,
-                reported: true, actualType: "کتاب درسی", actualTime: 90, totalTests: 35, correctTests: 30, wrongTests: 3, desc: "مرور کامل انجام شد."
-            },
-            {
-                id: 201, studentId: 's1', dayOffset: 0,
-                subject: "زیست‌شناسی ۳", topic: "فصل ۱ - مولکول‌های اطلاعاتی", planType: "کتاب کمک درسی", planTime: 120, planTests: 50,
-                reported: true, actualType: "کتاب کمک درسی", actualTime: 115, totalTests: 45, correctTests: 38, wrongTests: 4, desc: "تست‌های ترکیبی آخر فصل کمی زمان‌بر بود."
-            },
-            {
-                id: 202, studentId: 's1', dayOffset: 0,
-                subject: "فیزیک ۳", topic: "حرکت بر خط راست (شتاب ثابت)", planType: "ویدیو آموزشی", planTime: 90, planTests: 30,
-                reported: false, actualType: "ویدیو آموزشی", actualTime: 0, totalTests: 0, correctTests: 0, wrongTests: 0, desc: ""
-            },
-            {
-                id: 301, studentId: 's1', dayOffset: 1,
-                subject: "ریاضیات تجربی", topic: "تابع و معادلات درجه دوم", planType: "کتاب کمک درسی", planTime: 105, planTests: 40,
-                reported: false, actualType: "کتاب کمک درسی", actualTime: 0, totalTests: 0, correctTests: 0, wrongTests: 0, desc: ""
-            },
-            {
-                id: 302, studentId: 's1', dayOffset: 1,
-                subject: "شیمی ۳", topic: "مسائل استوکیومتری و اسید و باز", planType: "ویدیو آموزشی", planTime: 80, planTests: 25,
-                reported: false, actualType: "ویدیو آموزشی", actualTime: 0, totalTests: 0, correctTests: 0, wrongTests: 0, desc: ""
-            },
-            {
-                id: 401, studentId: 's2', dayOffset: 0,
-                subject: "زیست‌شناسی ۲", topic: "تنظیم عصبی و حواس", planType: "کتاب کمک درسی", planTime: 100, planTests: 40,
-                reported: true, actualType: "کتاب کمک درسی", actualTime: 100, totalTests: 40, correctTests: 34, wrongTests: 2, desc: "عالی و بدون مشکل."
-            },
-            {
-                id: 501, studentId: 's3', dayOffset: 0,
-                subject: "ریاضیات تجربی", topic: "حد و پیوستگی", planType: "ویدیو آموزشی", planTime: 95, planTests: 30,
-                reported: false, actualType: "ویدیو آموزشی", actualTime: 0, totalTests: 0, correctTests: 0, wrongTests: 0, desc: ""
-            }
-        ];
+        let studyTasks = [];
 
-        let advisorFeedbacks = [
-            { studentId: 's1', dayOffset: 0, author: "دکتر سید امید علوی", time: "امروز ساعت ۲۰:۱۰", text: "امیرعلی جان، درصد زیستت فوق‌العاده است (۸۱٪)! حتماً گزارش فیزیک رو هم تا قبل از ساعت ۷ صبح فردا ثبت کن." },
-            { studentId: 's2', dayOffset: 0, author: "دکتر سید امید علوی", time: "امروز ساعت ۱۹:۳۰", text: "سارا جان، عملکرد زیستت عالی بود، همین روند رو حفظ کن." }
-        ];
+        let advisorFeedbacks = [];
 
-        let headAdvisorTickets = [
-            {
-                id: 1,
-                senderRole: "مشاور",
-                senderName: "دکتر سید امید علوی",
-                recipient: "مشاور ارشد",
-                priority: "مهم",
-                ticketDate: "۱۴۰۵/۰۸/۰۷ - ۱۸:۲۰",
-                text: "دانش‌آموز محمدرضا کریمی در مبحث فیزیک نیاز به کارگاه تست‌زنی تکمیلی دارد.",
-                status: "بررسی شده ✓",
-                isAnswered: true,
-                replyAuthor: "مشاور ارشد (دکتر رادمنش)",
-                replyDate: "۱۴۰۵/۰۸/۰۸ - ۱۰:۱۵",
-                replyText: "دستور ثبت‌نام ایشان در کارگاه تست‌زنی فیزیک صادر شد و به پشتیبان اطلاع داده شد."
-            },
-            {
-                id: 2,
-                senderRole: "مشاور",
-                senderName: "دکتر سید امید علوی",
-                recipient: "مشاور ارشد",
-                priority: "فوری",
-                ticketDate: "۱۴۰۵/۰۸/۱۰ - ۲۰:۳۰",
-                text: "لطفاً مجوز تغییر برنامه مطالعاتی هفته سوم برای دانش‌آموز امیرعلی محمدی بررسی شود.",
-                status: "در انتظار بررسی",
-                isAnswered: false,
-                replyAuthor: "",
-                replyDate: "",
-                replyText: ""
-            }
-        ];
+        let headAdvisorTickets = [];
 
-        let supporterTickets = [
-            {
-                id: 101,
-                senderRole: "پشتیبان",
-                senderName: "خانم سارا رضایی",
-                recipient: "مدیر پشتیبانی",
-                priority: "مهم",
-                ticketDate: "۱۴۰۵/۰۸/۰۹ - ۱۷:۴۰",
-                text: "شماره تماس والدین دانش‌آموز محمدرضا کریمی نیاز به بروزرسانی در پرونده دارد.",
-                status: "بررسی شده ✓",
-                isAnswered: true,
-                replyAuthor: "مدیر پشتیبانی",
-                replyDate: "۱۴۰۵/۰۸/۰۹ - ۱۹:۱۰",
-                replyText: "شماره جدید از واحد ثبت‌نام دریافت و در پرونده دانش‌آموز جایگزین شد."
-            },
-            {
-                id: 102,
-                senderRole: "پشتیبان",
-                senderName: "خانم سارا رضایی",
-                recipient: "مدیر پشتیبانی",
-                priority: "عادی",
-                ticketDate: "۱۴۰۵/۰۸/۱۰ - ۲۱:۱۰",
-                text: "فایل اکسل اطلاع‌رسانی همایش زیست را کامل تماس گرفتم، لطفاً بررسی بفرمایید.",
-                status: "در انتظار بررسی",
-                isAnswered: false,
-                replyAuthor: "",
-                replyDate: "",
-                replyText: ""
-            }
-        ];
+        let supporterTickets = [];
 
-        let studentTickets = [
-            {
-                id: 501,
-                senderRole: "دانش‌آموز",
-                senderName: "امیرعلی محمدی",
-                recipient: "مشاور ارشد",
-                priority: "عادی",
-                ticketDate: "۱۴۰۵/۰۸/۰۸ - ۱۹:۳۰",
-                text: "سلام وقت بخیر، برای مبحث حرکت‌شناسی فیزیک نیاز به منبع تست سطح بالاتر دارم.",
-                status: "بررسی شده ✓",
-                isAnswered: true,
-                replyAuthor: "مشاور ارشد (دکتر رادمنش)",
-                replyDate: "۱۴۰۵/۰۸/۰۸ - ۲۱:۰۰",
-                replyText: "سلام امیرعلی جان، به مشاور شما دکتر علوی اعلام شد تا در جلسه سه‌شنبه کتاب تست تکمیلی را برایت مشخص کنند."
-            },
-            {
-                id: 502,
-                senderRole: "دانش‌آموز",
-                senderName: "امیرعلی محمدی",
-                recipient: "مدیر پشتیبانی",
-                priority: "مهم",
-                ticketDate: "۱۴۰۵/۰۸/۱۰ - ۱۸:۴۵",
-                text: "سلام، لطفاً ساعت تماس‌های هفتگی پشتیبانی من را به بعد از ساعت ۱۹ تغییر دهید.",
-                status: "در انتظار بررسی",
-                isAnswered: false,
-                replyAuthor: "",
-                replyDate: "",
-                replyText: ""
-            }
-        ];
+        let studentTickets = [];
 
         let headAdvisorFeedbackByAdvisorName = {
             "دکتر سید امید علوی": {
@@ -3418,103 +3037,9 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         };
 
         // لیست مشترک اطلاع‌رسانی‌ها برای تمام پشتیبانان (پشتیبانی از ۲ حالت: فردی و فایل اکسل گروهی + ماه ثبت برای محاسبه کارکرد ماهانه و کل)
-        let supporterAnnouncements = [
-            {
-                id: 901,
-                monthNum: 8,
-                mode: "individual", // 'individual' | 'file'
-                studentName: "امیرعلی محمدی",
-                grade: "دوازدهم تجربی",
-                phone: "09123456789",
-                fileName: "",
-                fileCount: 1,
-                topic: "اطلاع‌رسانی شرکت در وبینار رایگان استراتژی آزمون آبان",
-                details: "توضیح زمان برگزاری وبینار (پنجشنبه ساعت ۱۹) و نحوه ورود از طریق لینک پنل کاربری.",
-                suggestedMinutes: 5,
-                suggestedPrice: 25000,
-                status: "open", // 'open' | 'mine' | 'done'
-                claimedBy: "",
-                actualMinutes: 5,
-                callOutcome: "انجام شد - دانش‌آموز تایید کرد"
-            },
-            {
-                id: 902,
-                monthNum: 8,
-                mode: "file",
-                studentName: "لیست گروهی دانش‌آموزان دوازدهم",
-                grade: "فایل اکسل گروهی",
-                phone: "",
-                fileName: "لیست_همایش_زیست_آبان.xlsx",
-                fileCount: 25,
-                topic: "تماس گروهی اطلاع‌رسانی ثبت‌نام همایش جمع‌بندی زیست (فایل اکسل)",
-                details: "فایل اکسل شامل ۲۵ شماره تماس دانش‌آموزان دوازدهم تجربی است. لطفاً فایل را دریافت و با شماره‌های داخل آن تماس بگیرید.",
-                suggestedMinutes: 60,
-                suggestedPrice: 280000,
-                status: "open",
-                claimedBy: "",
-                actualMinutes: 60,
-                callOutcome: "انجام شد - کل لیست تماس گرفته شد"
-            },
-            {
-                id: 903,
-                monthNum: 8,
-                mode: "individual",
-                studentName: "سارا احمدی",
-                grade: "یازدهم تجربی",
-                phone: "09127778899",
-                fileName: "",
-                fileCount: 1,
-                topic: "اطلاع‌رسانی ثبت‌نام کارگاه جمع‌بندی زیست‌شناسی",
-                details: "معرفی سرفصل‌های کارگاه دکتر علوی و بررسی تمایل دانش‌آموز جهت رزرو ظرفیت.",
-                suggestedMinutes: 6,
-                suggestedPrice: 30000,
-                status: "mine",
-                claimedBy: "خانم سارا رضایی",
-                actualMinutes: 6,
-                callOutcome: "انجام شد - دانش‌آموز تایید کرد"
-            },
-            {
-                id: 904,
-                monthNum: 8,
-                mode: "individual",
-                studentName: "هلیا کاظمی",
-                grade: "دهم تجربی",
-                phone: "09125551122",
-                fileName: "",
-                fileCount: 1,
-                topic: "هماهنگی دریافت رمز سامانه آزمون متاکوئیز",
-                details: "اطلاع‌رسانی نحوه ورود به سامانه آزمون و بررسی عدم وجود مشکل فنی برای آزمون جمعه.",
-                suggestedMinutes: 6,
-                suggestedPrice: 30000,
-                status: "done",
-                claimedBy: "خانم سارا رضایی",
-                actualMinutes: 6,
-                callOutcome: "انجام شد - دانش‌آموز تایید کرد"
-            },
-            {
-                id: 905,
-                monthNum: 7,
-                mode: "file",
-                studentName: "لیست ثبت‌نام آزمون مهرماه",
-                grade: "فایل اکسل گروهی",
-                phone: "",
-                fileName: "لیست_مهرماه.xlsx",
-                fileCount: 15,
-                topic: "پیگیری ثبت‌نام کارگاه مهرماه",
-                details: "تماس‌های انجام‌شده در مهرماه ۱۴۰۵",
-                suggestedMinutes: 40,
-                suggestedPrice: 180000,
-                status: "done",
-                claimedBy: "خانم سارا رضایی",
-                actualMinutes: 42,
-                callOutcome: "انجام شد - کل لیست تماس گرفته شد"
-            }
-        ];
+        let supporterAnnouncements = [];
 
-        let taraazHistory = [
-            { id: 1, date: "۱۸ مهر ۱۴۰۵", score: 6300 },
-            { id: 2, date: "۰۲ آبان ۱۴۰۵", score: 6550 }
-        ];
+        let taraazHistory = [];
 
         function getActiveStudentRecord() {
             return advisorStudents.find(s => s.id === currentLoggedInStudentId) || advisorStudents[0];
@@ -4337,7 +3862,46 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const activeReportOffset = getActiveReportDayOffset();
             const studentObj = advisorStudents.find(s => s.id === advisorSelectedStudentId) || advisorStudents[0];
 
-            document.getElementById('session-box-student-name').innerText = studentObj.name;
+            if (!studentObj) {
+                const sessName = document.getElementById('session-box-student-name');
+                if (sessName) sessName.innerText = '—';
+                const sessDate = document.getElementById('selected-session-date-text');
+                if (sessDate) sessDate.innerText = 'تعیین نشده';
+                const sessTime = document.getElementById('selected-session-time-text');
+                if (sessTime) sessTime.innerText = '—';
+                syncStudentSessionDisplay();
+
+                const advPlanDateInfo = getIranDateInfo(advisorPlanDayOffset);
+                const planTitle = document.getElementById('adv-plan-date-title');
+                if (planTitle) planTitle.innerText = advPlanDateInfo.fullTitle;
+                const planRel = document.getElementById('adv-plan-day-rel');
+                if (planRel) planRel.innerText = 'برنامه دانش‌آموز در تاریخ:';
+                const advTodayBtn = document.getElementById('adv-btn-today-day');
+                if (advTodayBtn) {
+                    advTodayBtn.className = advisorPlanDayOffset === activeReportOffset
+                        ? "text-xs font-black bg-meta-royal text-white px-4 py-2 rounded-xl shadow-sm transition"
+                        : "text-xs font-bold bg-meta-sky/15 text-meta-navy px-4 py-2 rounded-xl transition";
+                }
+                const planCnt = document.getElementById('adv-plan-day-count');
+                if (planCnt) planCnt.innerText = '۰';
+                const advPlanList = document.getElementById('advisor-day-plan-list');
+                if (advPlanList) {
+                    advPlanList.innerHTML = `<div class="card-soft p-4 rounded-2xl text-center text-xs text-meta-deep">هنوز دانش‌آموزی به شما تخصیص نیافته است.</div>`;
+                }
+                const latestSupporterBox = document.getElementById('advisor-supporter-latest-status-box');
+                if (latestSupporterBox) {
+                    latestSupporterBox.innerHTML = `<div class="card-soft p-3.5 rounded-3xl text-center text-xs text-meta-deep">هنوز دانش‌آموزی به شما تخصیص نیافته است.</div>`;
+                }
+                const advReportCards = document.getElementById('advisor-student-report-cards');
+                if (advReportCards) {
+                    advReportCards.innerHTML = `<div class="card-soft p-4 rounded-2xl text-center text-xs text-meta-deep">هنوز دانش‌آموزی به شما تخصیص نیافته است.</div>`;
+                }
+                const progTxt = document.getElementById('adv-student-progress-text');
+                if (progTxt) progTxt.innerText = '۰٪';
+                const progBar = document.getElementById('adv-student-progress-bar');
+                if (progBar) progBar.style.width = '0%';
+            } else {
+                document.getElementById('session-box-student-name').innerText = studentObj.name;
             document.getElementById('selected-session-date-text').innerText = studentObj.nextSessionDateStr;
             document.getElementById('selected-session-time-text').innerText = studentObj.nextSessionTime;
             syncStudentSessionDisplay();
@@ -4467,12 +4031,20 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const stuProg = studentActiveTasks.length ? Math.round((comp / studentActiveTasks.length) * 100) : 0;
             document.getElementById('adv-student-progress-text').innerText = stuProg.toLocaleString('fa-IR') + '٪';
             document.getElementById('adv-student-progress-bar').style.width = stuProg + '%';
+            }
 
             // تب مشاور ارشد: نمایش لیست جلسات از آخرین جلسه (جدیدترین در بالا) به اولین جلسه (پایین) - بدون دکمه ویرایش
             let totalSessionsAllStudents = 0;
-            advisorStudents.forEach(s => { totalSessionsAllStudents += s.sessionLogs.length; });
-            document.getElementById('total-monthly-sessions-badge').innerText = totalSessionsAllStudents.toLocaleString('fa-IR');
+            advisorStudents.forEach(s => { totalSessionsAllStudents += (s.sessionLogs || []).length; });
+            const totalBadge = document.getElementById('total-monthly-sessions-badge');
+            if (totalBadge) totalBadge.innerText = totalSessionsAllStudents.toLocaleString('fa-IR');
 
+            if (advisorStudents.length === 0) {
+                const emptyBox = document.getElementById('advisor-selected-student-sessions-box');
+                if (emptyBox) {
+                    emptyBox.innerHTML = `<div class="p-4 rounded-2xl bg-meta-sky/5 border border-meta-sky/20 text-center text-xs text-meta-deep">هنوز دانش‌آموزی به شما تخصیص نیافته است.</div>`;
+                }
+            } else {
             const selectedStudentIdx = advisorStudents.findIndex(s => s.id === advisorSelectedStudentId);
             const sIdx = selectedStudentIdx >= 0 ? selectedStudentIdx : 0;
             const s = advisorStudents[sIdx];
@@ -4517,9 +4089,15 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                     }
                 </div>
             `;
+            }
 
             // تب تیکت مشاور
             const ticketsHistoryEl = document.getElementById('head-tickets-history');
+            if (!ticketsHistoryEl) return;
+            if (!headAdvisorTickets || headAdvisorTickets.length === 0) {
+                ticketsHistoryEl.innerHTML = `<div class="p-4 rounded-2xl bg-meta-sky/5 border border-meta-sky/20 text-center text-xs text-meta-deep">هنوز تیکتی ثبت نشده است.</div>`;
+                return;
+            }
             ticketsHistoryEl.innerHTML = headAdvisorTickets.map(tk => `
                 <div class="p-3.5 rounded-2xl bg-meta-sky/5 border border-meta-sky/25 space-y-2.5">
                     <div class="flex flex-wrap justify-between items-center gap-1 border-b border-meta-sky/15 pb-2">
@@ -5392,10 +4970,12 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                 if (!registeredSupportersList.some(s => s.id === supportMgrSelectedSupporterId) && registeredSupportersList.length > 0) {
                     supportMgrSelectedSupporterId = registeredSupportersList[0].id;
                 }
-                supSelectEl.innerHTML = registeredSupportersList.map(sp => {
-                    const fName = `${sp.firstName} ${sp.lastName}`.trim();
-                    return `<option value="${sp.id}" ${sp.id === supportMgrSelectedSupporterId ? 'selected' : ''}>${fName} (رشته تخصصی: ${sp.specialty})</option>`;
-                }).join('');
+                supSelectEl.innerHTML = registeredSupportersList.length > 0
+                    ? registeredSupportersList.map(sp => {
+                        const fName = `${sp.firstName} ${sp.lastName}`.trim();
+                        return `<option value="${sp.id}" ${sp.id === supportMgrSelectedSupporterId ? 'selected' : ''}>${fName} (رشته تخصصی: ${sp.specialty})</option>`;
+                    }).join('')
+                    : `<option value="">هنوز پشتیبانی ثبت نشده است</option>`;
             }
 
             const selectedSup = registeredSupportersList.find(s => s.id === supportMgrSelectedSupporterId) || registeredSupportersList[0];
@@ -5454,27 +5034,31 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                         </div>
                     </div>
                 `;
+            } else if (overviewCard) {
+                overviewCard.innerHTML = `<div class="p-4 rounded-2xl bg-meta-sky/10 border border-meta-sky/25 text-center text-xs text-meta-deep">هنوز پشتیبانی ثبت نشده است.</div>`;
             }
 
             const supFullListEl = document.getElementById('sm-supporters-full-list');
             if (supFullListEl) {
-                supFullListEl.innerHTML = registeredSupportersList.map(sp => {
-                    const fName = `${sp.firstName} ${sp.lastName}`.trim();
-                    const stuCnt = advisorStudents.filter(st => st.supporterName === fName && st.groupStatus === 'active').length;
-                    let callsCnt = 0;
-                    advisorStudents.filter(st => st.supporterName === fName).forEach(st => { callsCnt += (st.weeklyCalls || []).length; });
-                    return `
-                        <div class="card-soft p-3.5 rounded-3xl flex items-center justify-between text-xs">
-                            <div>
-                                <div class="font-black text-sm text-meta-navy">${fName} <span class="text-[10px] bg-meta-sky/15 text-meta-royal px-2 py-0.5 rounded-full mr-1">${sp.specialty}</span></div>
-                                <div class="text-[11px] text-meta-deep mt-1">دانش‌آموز فعال: <strong class="text-meta-navy">${stuCnt.toLocaleString('fa-IR')} نفر</strong> | تماس ثبت‌شده: <strong class="text-meta-royal">${callsCnt.toLocaleString('fa-IR')} تماس</strong></div>
+                supFullListEl.innerHTML = registeredSupportersList.length > 0
+                    ? registeredSupportersList.map(sp => {
+                        const fName = `${sp.firstName} ${sp.lastName}`.trim();
+                        const stuCnt = advisorStudents.filter(st => st.supporterName === fName && st.groupStatus === 'active').length;
+                        let callsCnt = 0;
+                        advisorStudents.filter(st => st.supporterName === fName).forEach(st => { callsCnt += (st.weeklyCalls || []).length; });
+                        return `
+                            <div class="card-soft p-3.5 rounded-3xl flex items-center justify-between text-xs">
+                                <div>
+                                    <div class="font-black text-sm text-meta-navy">${fName} <span class="text-[10px] bg-meta-sky/15 text-meta-royal px-2 py-0.5 rounded-full mr-1">${sp.specialty}</span></div>
+                                    <div class="text-[11px] text-meta-deep mt-1">دانش‌آموز فعال: <strong class="text-meta-navy">${stuCnt.toLocaleString('fa-IR')} نفر</strong> | تماس ثبت‌شده: <strong class="text-meta-royal">${callsCnt.toLocaleString('fa-IR')} تماس</strong></div>
+                                </div>
+                                <button type="button" onclick="openEditSupporterModal('${sp.id}')" class="bg-meta-sky/15 hover:bg-meta-sky/30 text-meta-navy font-black text-[11px] px-3.5 py-2 rounded-xl transition shrink-0">
+                                    ویرایش
+                                </button>
                             </div>
-                            <button type="button" onclick="openEditSupporterModal('${sp.id}')" class="bg-meta-sky/15 hover:bg-meta-sky/30 text-meta-navy font-black text-[11px] px-3.5 py-2 rounded-xl transition shrink-0">
-                                ویرایش
-                            </button>
-                        </div>
-                    `;
-                }).join('');
+                        `;
+                    }).join('')
+                    : `<div class="card-soft p-4 rounded-3xl text-center text-xs text-meta-deep">هنوز پشتیبانی ثبت نشده است.</div>`;
             }
 
             // ۲. تب گزارش مدیر پشتیبانی: انتخاب پشتیبان -> الف) طبقه‌بندی دانش‌آموزان آن پشتیبان در ۳ وضعیت سبز/زرد/قرمز + ب) لیست تمامی تماس‌های آن پشتیبان از آخرین به اولین
@@ -5483,14 +5067,16 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                 if (!registeredSupportersList.some(s => s.id === supportMgrReportSupporterId) && registeredSupportersList.length > 0) {
                     supportMgrReportSupporterId = registeredSupportersList[0].id;
                 }
-                repSupSelectEl.innerHTML = registeredSupportersList.map(sp => {
-                    const fName = `${sp.firstName} ${sp.lastName}`.trim();
-                    return `<option value="${sp.id}" ${sp.id === supportMgrReportSupporterId ? 'selected' : ''}>${fName} (تخصص: ${sp.specialty})</option>`;
-                }).join('');
+                repSupSelectEl.innerHTML = registeredSupportersList.length > 0
+                    ? registeredSupportersList.map(sp => {
+                        const fName = `${sp.firstName} ${sp.lastName}`.trim();
+                        return `<option value="${sp.id}" ${sp.id === supportMgrReportSupporterId ? 'selected' : ''}>${fName} (تخصص: ${sp.specialty})</option>`;
+                    }).join('')
+                    : `<option value="">هنوز پشتیبانی ثبت نشده است</option>`;
             }
 
             const reportSupObj = registeredSupportersList.find(s => s.id === supportMgrReportSupporterId) || registeredSupportersList[0];
-            const reportSupFullName = reportSupObj ? `${reportSupObj.firstName} ${reportSupObj.lastName}`.trim() : 'خانم سارا رضایی';
+            const reportSupFullName = reportSupObj ? `${reportSupObj.firstName} ${reportSupObj.lastName}`.trim() : '';
 
             const supportEligibleStudents = advisorStudents.filter(s => s.groupStatus === 'active' && s.supporterName === reportSupFullName && Number(s.weeklyQuota) > 0);
             const greenStudents = supportEligibleStudents.filter(s => getStudentChecklistStatusColumn(s) === 'green');
@@ -5517,7 +5103,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             if (colListEl) {
                 const targetList = currentSupportMgrChecklistCol === 'green' ? greenStudents : currentSupportMgrChecklistCol === 'yellow' ? yellowStudents : redStudents;
                 if (targetList.length === 0) {
-                    colListEl.innerHTML = `<div class="p-4 rounded-2xl bg-meta-sky/5 text-center text-meta-deep">هیچ دانش‌آموزی از «${reportSupFullName}» در این وضعیت قرار ندارد.</div>`;
+                    colListEl.innerHTML = reportSupObj ? `<div class="p-4 rounded-2xl bg-meta-sky/5 text-center text-meta-deep">هیچ دانش‌آموزی از «${reportSupFullName}» در این وضعیت قرار ندارد.</div>` : `<div class="p-4 rounded-2xl bg-meta-sky/5 text-center text-meta-deep">هنوز پشتیبانی ثبت نشده است.</div>`;
                 } else {
                     colListEl.innerHTML = targetList.map(stu => {
                         const quota = Number(stu.weeklyQuota) || 2;
@@ -5598,7 +5184,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             const chosenAnnSupId = monthlySupSelect?.value || (registeredSupportersList[0]?.id || 'sup1');
             const chosenAnnSupObj = registeredSupportersList.find(s => s.id === chosenAnnSupId) || registeredSupportersList[0];
-            const chosenAnnSupName = chosenAnnSupObj ? `${chosenAnnSupObj.firstName} ${chosenAnnSupObj.lastName}`.trim() : 'خانم سارا رضایی';
+            const chosenAnnSupName = chosenAnnSupObj ? `${chosenAnnSupObj.firstName} ${chosenAnnSupObj.lastName}`.trim() : '';
 
             const monthNamesMap = { 7: 'مهر ۱۴۰۵', 8: 'آبان ۱۴۰۵', 9: 'آذر ۱۴۰۵', 10: 'دی ۱۴۰۵' };
             const selectedMonthTitle = monthNamesMap[currentSupportMgrAnnounceMonth] || 'آبان ۱۴۰۵';
@@ -7231,6 +6817,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 })();
 </script>
 <script src="../js/api.js?v=20261214v1"></script>
-<script src="../js/support-manager-bridge.js?v=20261214v1"></script>
+<script src="../js/support-manager-bridge.js?v=20261228clean1"></script>
 </body>
 </html>

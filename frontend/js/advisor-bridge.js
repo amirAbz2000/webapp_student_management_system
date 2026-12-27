@@ -413,6 +413,8 @@
 
     if (advisorStudents.length > 0) {
       advisorSelectedStudentId = advisorStudents[0].id;
+    } else {
+      advisorSelectedStudentId = "";
     }
 
     const optionsHtml =
@@ -439,6 +441,13 @@
       if (fbDate)
         fbDate.innerText = `ماه ارزیابی: ${toFaDigits(latest.month_key)}`;
       if (fbText) fbText.innerText = latest.evaluation_note;
+    } else {
+      const fbAuthor = document.getElementById("head-feedback-author");
+      const fbDate = document.getElementById("head-feedback-date");
+      const fbText = document.getElementById("head-feedback-text");
+      if (fbAuthor) fbAuthor.innerText = resolvedHeadName || "مشاور ارشد";
+      if (fbDate) fbDate.innerText = "";
+      if (fbText) fbText.innerText = "هنوز بازخوردی ثبت نشده است.";
     }
 
     if (notifsRes.status === "fulfilled") {
@@ -455,6 +464,7 @@
     if (typeof window.switchAdvisorTab === "function") {
       window.switchAdvisorTab("planning");
     }
+    safeRun("renderAdvisorViews");
   }
 
   // 1. Add Study Task
