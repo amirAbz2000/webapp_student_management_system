@@ -330,11 +330,15 @@
       const el = document.getElementById(id);
       if (el && val !== undefined && val !== null && val !== "") el.value = val;
     };
-    setVal("prof-student-firstname", firstName);
-    setVal("prof-student-lastname", lastName);
-    setVal("prof-student-phone", user.phone);
-    if (profile?.national_id) setVal("prof-student-nid", toFaDigits(profile.national_id));
-    if (profile?.parent_phone) setVal("prof-parent-phone", toFaDigits(profile.parent_phone));
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val !== undefined && val !== null ? String(val) : "";
+    };
+    setText("prof-student-firstname", firstName || "");
+    setText("prof-student-lastname", lastName || "");
+    setText("prof-student-phone", user?.phone || "");
+    setText("prof-student-nid", profile?.national_id ? toFaDigits(profile.national_id) : "");
+    setText("prof-parent-phone", profile?.parent_phone ? toFaDigits(profile.parent_phone) : "");
     if (profile?.grade) {
       const gVal = GRADE_TO_VAL[String(profile.grade).trim()] || profile.grade;
       setVal("prof-grade", gVal);
@@ -466,6 +470,7 @@
       advisorFeedbacks.splice(0, advisorFeedbacks.length, ...mappedFeedbacks);
       console.log("[student-bridge] loaded feedbacks:", mappedFeedbacks);
     } else {
+      renderLiveNotifications([]);
       studyTasks = [];
       taraazHistory = [];
       studentTickets = [];
