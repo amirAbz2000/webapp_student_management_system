@@ -346,14 +346,14 @@
       const el = document.getElementById(id);
       if (el && val) el.value = val;
     };
-    setVal("adv-prof-firstname", firstName);
-    setVal("adv-prof-lastname", lastName);
-    setVal("adv-prof-phone", user.phone);
-    setVal("adv-prof-specialty", specFa);
     const setValExact = (id, val) => {
       const el = document.getElementById(id);
-      if (el) el.value = val || "";
+      if (el) el.value = val !== undefined && val !== null ? String(val) : "";
     };
+    setValExact("adv-prof-firstname", firstName);
+    setValExact("adv-prof-lastname", lastName);
+    setValExact("adv-prof-phone", user.phone);
+    setVal("adv-prof-specialty", specFa);
     setValExact("adv-prof-major", user.university_major);
     setValExact("adv-prof-uni", user.university_name);
     setValExact("adv-prof-nid", user.national_id);

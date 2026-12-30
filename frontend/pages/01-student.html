@@ -354,10 +354,10 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="mb-4 bg-meta-sky/10 border border-meta-sky/30 p-3 rounded-2xl text-xs" id="admin-login-head-specialty-box">
 <label class="block font-black text-meta-navy mb-1.5">دپارتمان مشاور ارشد:</label>
 <select class="w-full border border-meta-royal/40 rounded-xl p-2.5 bg-white font-black text-meta-navy outline-none" id="admin-login-head-specialty-select" onchange="changeHeadAdvisorActiveSpecialty(this.value)">
-<option value="تجربی">مشاور ارشد تجربی (دکتر رادمنش)</option>
-<option value="انسانی">مشاور ارشد انسانی (استاد فرهمند)</option>
-<option value="ریاضی">مشاور ارشد ریاضی (مهندس شریفی)</option>
-<option value="دوره متوسطه اول">مشاور ارشد دوره متوسطه اول - هفتم، هشتم و نهم (دکتر کاظمی)</option>
+<option value="تجربی">مشاور ارشد تجربی</option>
+<option value="انسانی">مشاور ارشد انسانی</option>
+<option value="ریاضی">مشاور ارشد ریاضی</option>
+<option value="دوره متوسطه اول">مشاور ارشد دوره متوسطه اول - هفتم، هشتم و نهم</option>
 </select>
 </div>
 <div class="grid grid-cols-2 bg-meta-sky/10 p-1 rounded-2xl text-xs mb-5">
@@ -414,7 +414,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <div>
 <span class="text-[11px] text-meta-royal font-bold" id="header-greeting">برنامه مطالعاتی</span>
-<h1 class="font-black text-base text-meta-navy leading-tight" id="header-title">امیرعلی محمدی</h1>
+<h1 class="font-black text-base text-meta-navy leading-tight" id="header-title"></h1>
 </div>
 </div>
 <!-- دکمه‌های تیکت دانش‌آموز و اعلانات -->
@@ -564,7 +564,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="w-16 h-16 rounded-2xl bg-white text-meta-navy font-black text-2xl flex items-center justify-center mx-auto mb-2.5 border-2 border-meta-gold shadow-md" id="student-avatar-initials">
                             ا.م
                         </div>
-<h2 class="text-lg font-black student-fullname-display">امیرعلی محمدی</h2>
+<h2 class="text-lg font-black student-fullname-display"></h2>
 <span class="inline-block mt-1.5 bg-meta-gold text-meta-navy text-[11px] font-black px-3.5 py-1 rounded-full" id="student-plan-badge">
                             طرح متاپلاس (فعال)
                         </span>
@@ -866,7 +866,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <!-- کادر تنظیم جلسه مشاوره -->
 <div class="card-soft p-4 rounded-3xl space-y-3 text-xs relative">
 <div class="flex items-center justify-between">
-<h4 class="font-black text-meta-navy">تنظیم جلسه مشاوره (<span class="text-meta-royal" id="session-box-student-name">امیرعلی محمدی</span>)</h4>
+<h4 class="font-black text-meta-navy">تنظیم جلسه مشاوره (<span class="text-meta-royal" id="session-box-student-name">-</span>)</h4>
 <span class="text-[10px] bg-meta-gold/30 text-meta-navy px-2 py-0.5 rounded-full font-black">نمایش در پنل دانش‌آموز</span>
 </div>
 <div class="grid grid-cols-5 gap-2">
@@ -1029,14 +1029,14 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="advisor-tab-pane space-y-4" id="advisor-tab-profile">
 <div class="bg-gradient-to-br from-meta-navy to-meta-deep text-white p-5 rounded-3xl shadow-xl text-center">
 <div class="w-16 h-16 rounded-2xl bg-white text-meta-navy font-black text-xl flex items-center justify-center mx-auto mb-2.5 border-2 border-meta-gold shadow-md">
-                        د.ع
+                        —
                     </div>
 <h2 class="text-lg font-black advisor-name-display">بدون مشاور</h2>
 <span class="inline-block mt-1 bg-meta-gold text-meta-navy text-[11px] font-black px-3 py-0.5 rounded-full" id="advisor-field-badge">
                         مشاور تخصصی: تجربی
                     </span>
 <p class="text-[11px] text-meta-sky mt-2">
-                        مشاور ارشد: <strong id="advisor-head-mentor-label">دکتر رادمنش</strong>
+                        مشاور ارشد: <strong id="advisor-head-mentor-label">تعیین نشده</strong>
 </p>
 </div>
 <!-- کادر بازشونده مشخصات فردی و حرفه‌ای مشاور -->
@@ -1059,31 +1059,31 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام مشاور:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-firstname" oninput="syncAdvisorProfile()" type="text" value="دکتر سید امید"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-firstname" oninput="syncAdvisorProfile()" type="text" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام خانوادگی مشاور:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-lastname" oninput="syncAdvisorProfile()" type="text" value="علوی"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-lastname" oninput="syncAdvisorProfile()" type="text" value=""/>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">رشته دانشگاهی:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-major" type="text" value="پزشکی عمومی"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-major" type="text" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">دانشگاه:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-uni" type="text" value="دانشگاه علوم پزشکی تهران"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="adv-prof-uni" type="text" value=""/>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">شماره تماس مشاور:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="adv-prof-phone" oninput="syncAdvisorProfile()" type="tel" value="09121112233"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="adv-prof-phone" oninput="syncAdvisorProfile()" type="tel" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">کد ملی مشاور:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="adv-prof-nid" type="text" value="0012345678"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="adv-prof-nid" type="text" value=""/>
 </div>
 </div>
 <div>
@@ -1097,7 +1097,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">لینک ثابت اتاق جلسه مشاوره (الوکام):</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-royal" dir="ltr" id="adv-prof-alocom" oninput="syncAdvisorProfile()" type="url" value="https://www.alocom.co/class/metadars-alavi"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-royal" dir="ltr" id="adv-prof-alocom" oninput="syncAdvisorProfile()" type="url" value=""/>
 </div>
 <button class="w-full bg-meta-royal hover:bg-meta-deep text-white font-black py-3 rounded-2xl shadow-md transition mt-2" onclick="saveAdvisorProfileAlert()">
                             ذخیره تغییرات پروفایل مشاور
@@ -1142,7 +1142,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <span class="text-xs text-meta-sky font-black">مشاور ارشد</span>
 <span class="bg-meta-gold text-meta-navy text-[11px] font-black px-3 py-0.5 rounded-full" id="head-specialty-pill">تجربی</span>
 </div>
-<h3 class="text-lg font-black text-white" id="head-mentor-title">دکتر رادمنش</h3>
+<h3 class="text-lg font-black text-white" id="head-mentor-title">تعیین نشده</h3>
 </div>
 <div class="card-soft p-4 rounded-3xl space-y-3.5 text-xs">
 <div class="flex justify-between items-center border-b border-meta-sky/15 pb-2.5">
@@ -1172,7 +1172,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <div class="p-3.5 rounded-2xl bg-meta-sky/10 border border-meta-sky/25 space-y-1.5">
 <div class="flex justify-between items-center font-black text-meta-royal text-[11px]">
-<span id="head-feedback-author">دکتر رادمنش</span>
+<span id="head-feedback-author">مشاور ارشد</span>
 <span class="text-[10px] text-meta-deep font-bold" id="head-feedback-date">تاریخ پیام: ۱۴۰۵/۰۸/۳۰</span>
 </div>
 <p class="text-meta-navy leading-relaxed" id="head-feedback-text">
@@ -1397,31 +1397,31 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام پشتیبان:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-firstname" oninput="syncSupporterProfile()" type="text" value="خانم سارا"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-firstname" oninput="syncSupporterProfile()" type="text" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام خانوادگی پشتیبان:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-lastname" oninput="syncSupporterProfile()" type="text" value="رضایی"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-lastname" oninput="syncSupporterProfile()" type="text" value=""/>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">رشته دانشگاهی:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-major" type="text" value="پرستاری"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-major" type="text" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">دانشگاه:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-uni" type="text" value="دانشگاه علوم پزشکی شهید بهشتی"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-meta-navy" id="sup-prof-uni" type="text" value=""/>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">شماره تماس پشتیبان:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="sup-prof-phone" type="tel" value="09129998877"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="sup-prof-phone" type="tel" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">کد ملی پشتیبان:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="sup-prof-nid" type="text" value="0023456789"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-white font-bold text-center text-meta-navy" dir="ltr" id="sup-prof-nid" type="text" value=""/>
 </div>
 </div>
 <div>
@@ -1658,7 +1658,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="w-16 h-16 rounded-2xl bg-white text-meta-navy font-black text-xl flex items-center justify-center mx-auto mb-2.5 border-2 border-meta-gold shadow-md">
                             م.ا
                         </div>
-<h2 class="text-lg font-black" id="ha-prof-display-name">دکتر رادمنش</h2>
+<h2 class="text-lg font-black" id="ha-prof-display-name">مشاور ارشد</h2>
 <span class="inline-block mt-1 bg-meta-gold text-meta-navy text-[11px] font-black px-3.5 py-0.5 rounded-full">
                             مشاور ارشد دپارتمان <span class="head-active-specialty-label">تجربی</span>
 </span>
@@ -1687,11 +1687,11 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام و نام خانوادگی:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-meta-navy text-center cursor-not-allowed" disabled="" id="ha-prof-name-input" type="text" value="دکتر رادمنش"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-meta-navy text-center cursor-not-allowed" disabled="" id="ha-prof-name-input" type="text" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">شماره تماس:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-center text-meta-navy cursor-not-allowed" dir="ltr" disabled="" id="ha-prof-phone-input" type="tel" value="09120001111"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-center text-meta-navy cursor-not-allowed" dir="ltr" disabled="" id="ha-prof-phone-input" type="tel" value=""/>
 </div>
 </div>
 </div>
@@ -1906,11 +1906,11 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="grid grid-cols-2 gap-2">
 <div>
 <label class="block text-[10px] text-meta-deep mb-1 font-bold">نام فایل نمایشی برای پشتیبان:</label>
-<input class="w-full border border-meta-sky/40 rounded-xl p-2 bg-white text-[11px] font-bold text-center text-meta-navy" dir="ltr" id="mgr-ann-file-name" type="text" value="لیست_دانش‌آموزان_آبان.xlsx"/>
+<input class="w-full border border-meta-sky/40 rounded-xl p-2 bg-white text-[11px] font-bold text-center text-meta-navy" dir="ltr" id="mgr-ann-file-name" type="text" value=""/>
 </div>
 <div>
 <label class="block text-[10px] text-meta-deep mb-1 font-bold">تعداد شماره‌های داخل فایل:</label>
-<input class="w-full border border-meta-sky/40 rounded-xl p-2 bg-white text-xs font-black text-center text-meta-royal" id="mgr-ann-file-count" min="1" type="number" value="25"/>
+<input class="w-full border border-meta-sky/40 rounded-xl p-2 bg-white text-xs font-black text-center text-meta-royal" id="mgr-ann-file-count" min="1" type="number" value=""/>
 </div>
 </div>
 </div>
@@ -2015,11 +2015,11 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="grid grid-cols-2 gap-2.5">
 <div>
 <label class="block text-meta-deep mb-1 font-bold">نام و نام خانوادگی:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-meta-navy text-center cursor-not-allowed" disabled="" type="text" value="مهندس پاشایی"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-meta-navy text-center cursor-not-allowed" disabled="" type="text" value=""/>
 </div>
 <div>
 <label class="block text-meta-deep mb-1 font-bold">شماره تماس:</label>
-<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-center text-meta-navy cursor-not-allowed" dir="ltr" disabled="" type="tel" value="09120002222"/>
+<input class="w-full border border-meta-sky/30 rounded-xl p-2.5 bg-meta-sky/5 font-bold text-center text-meta-navy cursor-not-allowed" dir="ltr" disabled="" type="tel" value=""/>
 </div>
 </div>
 </div>
@@ -2509,16 +2509,16 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="space-y-2.5 text-xs">
 <div>
 <label class="block text-[11px] text-meta-deep mb-1 font-bold">شماره کارت بانکی (تست):</label>
-<input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-black text-meta-navy" dir="ltr" type="text" value="6037 - 9975 - 1234 - 5678"/>
+<input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-black text-meta-navy" dir="ltr" type="text" value=""/>
 </div>
 <div class="grid grid-cols-2 gap-2">
 <div>
 <label class="block text-[11px] text-meta-deep mb-1 font-bold">رمز دوم پویا:</label>
-<input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-black" dir="ltr" type="password" value="123456"/>
+<input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-black" dir="ltr" type="password" value=""/>
 </div>
 <div>
 <label class="block text-[11px] text-meta-deep mb-1 font-bold">CVV2:</label>
-<input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-black" dir="ltr" type="text" value="458"/>
+<input class="w-full border border-meta-sky/40 rounded-xl p-2.5 text-center font-black" dir="ltr" type="text" value=""/>
 </div>
 </div>
 </div>
@@ -2752,11 +2752,11 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         let activeTaskId = null;
 
         const headMentorsBySpecialty = {
-            'تجربی': 'دکتر رادمنش',
-            'انسانی': 'استاد فرهمند',
-            'ریاضی': 'مهندس شریفی',
+            'تجربی': 'تعیین نشده',
+            'انسانی': 'تعیین نشده',
+            'ریاضی': 'تعیین نشده',
             'متقاضی کنکور فرهنگیان': 'استاد رحیمی',
-            'دوره متوسطه اول': 'دکتر کاظمی'
+            'دوره متوسطه اول': 'تعیین نشده'
         };
 
         // لیست کامل مشاوران سیستم (قابل افزودن توسط مشاور ارشد هر رشته)
@@ -5755,7 +5755,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
         function changeHeadAdvisorActiveSpecialty(newSpecialty) {
             activeHeadAdvisorSpecialty = newSpecialty;
-            const headName = headMentorsBySpecialty[newSpecialty] || 'دکتر رادمنش';
+            const headName = headMentorsBySpecialty[newSpecialty] || 'تعیین نشده';
 
             document.querySelectorAll('.head-active-specialty-label').forEach(el => el.innerText = newSpecialty);
             const loginSel = document.getElementById('admin-login-head-specialty-select');
@@ -5804,7 +5804,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         }
 
         function saveHeadAdvisorProfile(showNotice = false) {
-            const nameVal = document.getElementById('ha-prof-name-input').value.trim() || 'دکتر رادمنش';
+            const nameVal = document.getElementById('ha-prof-name-input').value.trim() || 'تعیین نشده';
             headMentorsBySpecialty[activeHeadAdvisorSpecialty] = nameVal;
             document.getElementById('ha-prof-display-name').innerText = nameVal;
             syncAdvisorProfile();
@@ -5830,7 +5830,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             if (tabName === 'profile') activeBtn.classList.add('active-center');
             else activeBtn.classList.add('nav-item-active');
 
-            const headName = headMentorsBySpecialty[activeHeadAdvisorSpecialty] || 'دکتر رادمنش';
+            const headName = headMentorsBySpecialty[activeHeadAdvisorSpecialty] || 'تعیین نشده';
             const tabTitles = {
                 advisors: { greeting: `دپارتمان ${activeHeadAdvisorSpecialty}`, title: 'مدیریت و ساخت اکانت مشاوران' },
                 students: { greeting: `تخصیص مشاور و پشتیبان`, title: 'دانش‌آموزان فعال' },
@@ -6037,7 +6037,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const txt = document.getElementById('ha-monthly-feedback-input').value.trim();
             if (!txt) return;
             const nowInfo = getIranDateInfo(getActiveReportDayOffset());
-            const headName = headMentorsBySpecialty[activeHeadAdvisorSpecialty] || 'دکتر رادمنش';
+            const headName = headMentorsBySpecialty[activeHeadAdvisorSpecialty] || 'تعیین نشده';
 
             const selectedAdv = registeredAdvisorsList.find(a => a.id === headAdvisorSelectedReportAdvisorId) || registeredAdvisorsList[0];
             const advFullName = selectedAdv ? `${selectedAdv.firstName} ${selectedAdv.lastName}`.trim() : 'بدون مشاور';
@@ -6069,7 +6069,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const inp = document.getElementById(`ha-ticket-reply-input-${sourceType}-${ticketId}`);
             if (!inp || !inp.value.trim()) return;
             const nowInfo = getIranDateInfo(getActiveReportDayOffset());
-            const headName = headMentorsBySpecialty[activeHeadAdvisorSpecialty] || 'دکتر رادمنش';
+            const headName = headMentorsBySpecialty[activeHeadAdvisorSpecialty] || 'تعیین نشده';
             tk.isAnswered = true;
             tk.status = "بررسی شده ✓";
             tk.replyAuthor = `مشاور ارشد (${headName})`;
@@ -7212,6 +7212,6 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </script>
 <script src="../js/api.js?v=20261202v2"></script>
 <script src="../js/plan-timer.js?v=20261226"></script>
-<script src="../js/student-bridge.js?v=20261231clean1"></script>
+<script src="../js/student-bridge.js?v=20261231clean2"></script>
 </body>
 </html>

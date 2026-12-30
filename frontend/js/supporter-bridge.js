@@ -310,12 +310,16 @@
       const el = document.getElementById(id);
       if (el && val) el.value = val;
     };
-    setVal("sup-prof-firstname", firstName);
-    setVal("sup-prof-lastname", lastName);
-    setVal("sup-prof-phone", user.phone);
-    if (user.university_major) setVal("sup-prof-major", user.university_major);
-    if (user.university_name) setVal("sup-prof-uni", user.university_name);
-    if (user.national_id) setVal("sup-prof-nid", user.national_id);
+    const setValExact = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val !== undefined && val !== null ? String(val) : "";
+    };
+    setValExact("sup-prof-firstname", firstName);
+    setValExact("sup-prof-lastname", lastName);
+    setValExact("sup-prof-phone", user.phone);
+    setValExact("sup-prof-major", user.university_major);
+    setValExact("sup-prof-uni", user.university_name);
+    setValExact("sup-prof-nid", user.national_id);
     if (user.specialty) setVal("sup-prof-specialty", SPECIALTY_TO_FA[user.specialty] || "تجربی");
 
     document.querySelectorAll(".supporter-name-display").forEach((el) => {

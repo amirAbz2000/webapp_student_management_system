@@ -110,15 +110,14 @@
       refreshAllHeadAdvisorData();
     }
     if (tabName === "profile" && currentHeadUser) {
-      const realName = currentHeadUser.full_name || currentHeadUser.phone || "";
-      if (realName) {
-        const disp = document.getElementById("ha-prof-display-name");
-        const inp = document.getElementById("ha-prof-name-input");
-        const hdrTitle = document.getElementById("header-title");
-        if (disp) disp.innerText = realName;
-        if (inp) inp.value = realName;
-        if (hdrTitle) hdrTitle.innerText = realName;
-      }
+      const realName = (currentHeadUser.full_name || "").trim();
+      const displayName = realName || "مشاور ارشد";
+      const disp = document.getElementById("ha-prof-display-name");
+      const inp = document.getElementById("ha-prof-name-input");
+      const hdrTitle = document.getElementById("header-title");
+      if (disp) disp.innerText = displayName;
+      if (inp) inp.value = realName;
+      if (hdrTitle) hdrTitle.innerText = displayName;
     }
   };
 
@@ -330,7 +329,8 @@
     currentHeadUser = user;
 
     const specFa = SPECIALTY_TO_FA[user.specialty] || "تجربی";
-    const headName = user.full_name || user.phone;
+    const headFullName = (user.full_name || "").trim();
+    const headName = headFullName || "مشاور ارشد";
 
     currentActiveRole = "admin";
     isAdminAuthenticated = true;
@@ -353,18 +353,25 @@
       if (el && val) el.innerText = val;
     };
 
+    const setValExact = (id, val) => {
+      const el = document.getElementById(id);
+      if (el) el.value = val !== undefined && val !== null ? String(val) : "";
+    };
     setText("ha-prof-display-name", headName);
-    setVal("ha-prof-specialty-readonly", specFa);
-    setVal("ha-prof-name-input", headName);
-    setVal("ha-prof-phone-input", user.phone);
+    setValExact("ha-prof-specialty-readonly", specFa);
+    setValExact("ha-prof-name-input", headFullName);
+    setValExact("ha-prof-phone-input", user.phone);
     setVal("ha-new-adv-specialty", specFa);
     try {
       const savedMeta = JSON.parse(localStorage.getItem(`metadars_ha_meta_${user.id}`) || "{}");
       const resolvedTitle = user.university_major || savedMeta.title || "";
       const resolvedBio = user.bio || savedMeta.bio || "";
-      if (resolvedTitle) setVal("ha-prof-title-input", resolvedTitle);
-      if (resolvedBio) setVal("ha-prof-bio-input", resolvedBio);
-    } catch {}
+      setValExact("ha-prof-title-input", resolvedTitle);
+      setValExact("ha-prof-bio-input", resolvedBio);
+    } catch {
+      setValExact("ha-prof-title-input", user.university_major || "");
+      setValExact("ha-prof-bio-input", user.bio || "");
+    }
 
     await refreshAllHeadAdvisorData();
 
