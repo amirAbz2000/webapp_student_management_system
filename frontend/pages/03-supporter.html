@@ -606,7 +606,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 </div>
 <div class="bg-white/10 p-2 rounded-2xl">
 <span class="text-white/70 block text-[10px]">پشتیبان آموزشی</span>
-<strong class="text-meta-sky supporter-name-display" id="student-card-supporter-name">خانم سارا رضایی</strong>
+<strong class="text-meta-sky supporter-name-display" id="student-card-supporter-name">بدون پشتیبان</strong>
 </div>
 </div>
 <button class="w-full mt-3.5 bg-meta-gold hover:bg-meta-darkgold text-meta-navy font-black text-xs py-3 rounded-2xl shadow-md transition flex items-center justify-center gap-2" onclick="openStudentPlansPage()">
@@ -770,7 +770,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <path d="M15.75 10.5l4.72-4.72a.75.75 0 011.28.53v11.38a.75.75 0 01-1.28.53l-4.72-4.72M4.5 18.75h9a2.25 2.25 0 002.25-2.25v-9a2.25 2.25 0 00-2.25-2.25h-9A2.25 2.25 0 002.25 7.5v9a2.25 2.25 0 002.25 2.25z" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
 </div>
-<a class="w-full bg-meta-gold hover:bg-meta-darkgold text-meta-navy font-black text-xs py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 transition" href="https://www.alocom.co/class/metadars-alavi" id="student-alocom-link" rel="noopener noreferrer" target="_blank">
+<a class="w-full bg-meta-gold hover:bg-meta-darkgold text-meta-navy font-black text-xs py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 transition" href="#" id="student-alocom-link" rel="noopener noreferrer" target="_blank">
 <span>ورود به اتاق جلسه مشاوره (الوکام)</span>
 <span>←</span>
 </a>
@@ -884,9 +884,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <span class="text-[10px] bg-meta-sky/15 text-meta-deep px-2 py-0.5 rounded-full font-bold">تخصیص توسط مشاور ارشد</span>
 </div>
 <select class="w-full border-2 border-meta-royal/40 rounded-2xl p-3 bg-white font-black text-meta-navy text-xs outline-none" id="advisor-plan-student-select" onchange="changeAdvisorSelectedStudent(this.value)">
-<option value="s1">امیرعلی محمدی (دوازدهم تجربی - طرح متاپلاس)</option>
-<option value="s2">سارا احمدی (یازدهم تجربی - طرح متامنتور)</option>
-<option value="s3">محمدرضا کریمی (دوازدهم تجربی - طرح متاپلاس)</option>
+<option value="">هنوز دانش‌آموزی ثبت نشده است</option>
 </select>
 </div>
 <!-- کادر تنظیم جلسه مشاوره -->
@@ -1016,9 +1014,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="card-soft p-4 rounded-3xl space-y-2.5 text-xs">
 <label class="font-black text-meta-navy block">مشاهده گزارش‌کار دانش‌آموز:</label>
 <select class="w-full border-2 border-meta-royal/40 rounded-2xl p-3 bg-white font-black text-meta-navy text-xs outline-none" id="advisor-report-student-select" onchange="changeAdvisorSelectedStudent(this.value)">
-<option value="s1">امیرعلی محمدی (دوازدهم تجربی - طرح متاپلاس)</option>
-<option value="s2">سارا احمدی (یازدهم تجربی - طرح متامنتور)</option>
-<option value="s3">محمدرضا کریمی (دوازدهم تجربی - طرح متاپلاس)</option>
+<option value="">هنوز دانش‌آموزی ثبت نشده است</option>
 </select>
 </div>
 <!-- کادر آخرین گزارش پشتیبان با رنگ‌بندی سبز / زرد / قرمز بالای نوار پیشرفت -->
@@ -1184,9 +1180,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div>
 <label class="block text-meta-deep mb-1 font-bold">انتخاب دانش‌آموز:</label>
 <select class="w-full border-2 border-meta-royal/40 rounded-2xl p-3 bg-white font-black text-meta-navy text-xs outline-none" id="advisor-head-student-select" onchange="changeAdvisorSelectedStudent(this.value)">
-<option value="s1">امیرعلی محمدی (دوازدهم تجربی)</option>
-<option value="s2">سارا احمدی (یازدهم تجربی)</option>
-<option value="s3">محمدرضا کریمی (دوازدهم تجربی)</option>
+<option value="">هنوز دانش‌آموزی ثبت نشده است</option>
 </select>
 </div>
 <div class="space-y-2.5" id="advisor-selected-student-sessions-box"></div>
@@ -1202,8 +1196,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <span class="text-[10px] text-meta-deep font-bold" id="head-feedback-date">تاریخ پیام: ۱۴۰۵/۰۸/۳۰</span>
 </div>
 <p class="text-meta-navy leading-relaxed" id="head-feedback-text">
-                            جناب دکتر علوی، نظم برگزاری جلسات مشاوره و پیگیری گزارش‌کار دانش‌آموزان شما در این ماه بسیار مطلوب بوده است. لطفاً برای ماه آینده تمرکز ویژه‌ای روی افزایش ساعت مطالعه دروس پایه دوازدهم داشته باشید.
-                        </p>
+                            هنوز بازخوردی ثبت نشده است.</p>
 </div>
 </div>
 </div>
@@ -2016,7 +2009,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 <div class="w-16 h-16 rounded-2xl bg-white text-meta-navy font-black text-xl flex items-center justify-center mx-auto mb-2.5 border-2 border-meta-gold shadow-md">
                             م.پ
                         </div>
-<h2 class="text-lg font-black">مهندس پاشایی</h2>
+<h2 class="text-lg font-black">مدیر پشتیبانی</h2>
 <span class="inline-block mt-1 bg-meta-gold text-meta-navy text-[11px] font-black px-3.5 py-0.5 rounded-full">
                             مدیر پشتیبانی متادرس
                         </span>
@@ -3392,7 +3385,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const fn = document.getElementById('adv-prof-firstname').value.trim();
             const ln = document.getElementById('adv-prof-lastname').value.trim();
             const fullName = `${fn} ${ln}`.trim() || "مشاور";
-            const advPhone = document.getElementById('adv-prof-phone').value.trim() || "09121112233";
+            const advPhone = document.getElementById('adv-prof-phone').value.trim() || "";
             const specialty = document.getElementById('adv-prof-specialty').value;
             const alocomUrl = document.getElementById('adv-prof-alocom').value.trim();
             const headMentorOnlyName = headMentorsBySpecialty[specialty] || headMentorsBySpecialty['تجربی'];
@@ -3651,7 +3644,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const newTk = {
                 id: Date.now(),
                 senderRole: "دانش‌آموز",
-                senderName: activeStu ? activeStu.name : "امیرعلی محمدی",
+                senderName: activeStu ? activeStu.name : "",
                 recipient,
                 priority,
                 ticketDate: `${nowInfo.numericDate} - ۲۲:۰۰`,
@@ -3684,7 +3677,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             else activeBtn.classList.add('nav-item-active');
 
             const fn = document.getElementById('adv-prof-firstname')?.value || 'دکتر سید امید';
-            const ln = document.getElementById('adv-prof-lastname')?.value || 'علوی';
+            const ln = document.getElementById('adv-prof-lastname')?.value || "";
             const advName = `${fn} ${ln}`.trim();
             const tabTitles = {
                 planning: { greeting: 'طراحی برنامه و جلسه', title: 'برنامه‌ریزی دانش‌آموزان' },
@@ -4343,7 +4336,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             if (managerAnnouncementMode === 'individual') {
                 const studentName = document.getElementById('mgr-ann-student-name').value.trim() || "دانش‌آموز متادرس";
-                const phone = document.getElementById('mgr-ann-student-phone').value.trim() || "09120001122";
+                const phone = document.getElementById('mgr-ann-student-phone').value.trim() || "";
                 supporterAnnouncements.unshift({
                     id: Date.now(),
                     monthNum: currentSupportMgrAnnounceMonth,
@@ -4698,7 +4691,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const tabTitles = {
                 supporters: { greeting: 'مدیریت تیم پشتیبانی', title: 'پشتیبانان و وضعیت عملکرد' },
                 announce: { greeting: 'مدیریت اطلاع‌رسانی و حقوق', title: 'ثبت اطلاع‌رسانی و کارکرد ماهانه' },
-                profile: { greeting: 'پروفایل مدیر پشتیبانی', title: 'مهندس پاشایی' },
+                profile: { greeting: 'پروفایل مدیر پشتیبانی', title: 'مدیر پشتیبانی' },
                 reports: { greeting: 'گزارش عملکرد پشتیبانان', title: 'وضعیت دانش‌آموزان و ریز تماس‌ها' },
                 tickets: { greeting: 'صندوق پیام‌های پشتیبانی', title: 'پاسخ‌گویی به تیکت‌ها' }
             };
@@ -4728,7 +4721,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const lastName = document.getElementById('sm-new-sup-lname').value.trim();
             const major = document.getElementById('sm-new-sup-major').value.trim() || 'پرستاری';
             const university = document.getElementById('sm-new-sup-uni').value.trim() || 'دانشگاه علوم پزشکی';
-            const phone = document.getElementById('sm-new-sup-phone').value.trim() || '09120005544';
+            const phone = document.getElementById('sm-new-sup-phone').value.trim() || "";
             const nid = document.getElementById('sm-new-sup-nid').value.trim() || '0023344556';
             const specialty = document.getElementById('sm-new-sup-specialty').value;
             const msgBox = document.getElementById('sm-create-sup-msg');
@@ -4973,7 +4966,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
 
             tk.isAnswered = true;
             tk.status = "بررسی شده ✓";
-            tk.replyAuthor = "مدیر پشتیبانی (مهندس پاشایی)";
+            tk.replyAuthor = "مدیر پشتیبانی";
             tk.replyDate = `${nowInfo.numericDate} - ۲۲:۲۰`;
             tk.replyText = inp.value.trim();
 
@@ -5330,8 +5323,8 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const smTicketsEl = document.getElementById('sm-incoming-tickets-list');
             if (smTicketsEl) {
                 const combinedTickets = [
-                    ...supporterTickets.filter(t => t.recipient === 'مدیر پشتیبانی').map(t => ({ ...t, sourceType: 'supporter', roleBadge: 'پشتیبان', senderTitle: t.senderName || 'خانم سارا رضایی' })),
-                    ...studentTickets.filter(t => t.recipient === 'مدیر پشتیبانی').map(t => ({ ...t, sourceType: 'student', roleBadge: 'دانش‌آموز', senderTitle: t.senderName || 'امیرعلی محمدی' }))
+                    ...supporterTickets.filter(t => t.recipient === 'مدیر پشتیبانی').map(t => ({ ...t, sourceType: 'supporter', roleBadge: 'پشتیبان', senderTitle: t.senderName || "پشتیبان" })),
+                    ...studentTickets.filter(t => t.recipient === 'مدیر پشتیبانی').map(t => ({ ...t, sourceType: 'student', roleBadge: 'دانش‌آموز', senderTitle: t.senderName || 'دانش‌آموز' }))
                 ];
 
                 if (combinedTickets.length === 0) {
@@ -5471,7 +5464,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const lastName = document.getElementById('ha-new-adv-lname').value.trim();
             const major = document.getElementById('ha-new-adv-major').value.trim() || 'پزشکی';
             const university = document.getElementById('ha-new-adv-uni').value.trim() || 'دانشگاه علوم پزشکی تهران';
-            const phone = document.getElementById('ha-new-adv-phone').value.trim() || '09120009988';
+            const phone = document.getElementById('ha-new-adv-phone').value.trim() || "";
             const nid = document.getElementById('ha-new-adv-nid').value.trim() || '0011223344';
             const msgBox = document.getElementById('ha-create-adv-msg');
 
@@ -5529,7 +5522,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             const nid = document.getElementById('ha-stu-nid').value.trim() || '0021122334';
             const examType = document.getElementById('ha-stu-exam').value;
             const phone = document.getElementById('ha-stu-phone').value.trim();
-            const parentPhone = document.getElementById('ha-stu-parent-phone').value.trim() || '09120001122';
+            const parentPhone = document.getElementById('ha-stu-parent-phone').value.trim() || "";
             const planId = document.getElementById('ha-stu-plan').value;
             const durationMonths = parseInt(document.getElementById('ha-stu-duration').value) || 1;
             const errBox = document.getElementById('ha-add-stu-error');
@@ -5569,7 +5562,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                 purchaseStatus: 'دانش‌آموز جدید',
                 weeklyQuota: planObj.weeklyQuota,
                 advisorName: 'بدون مشاور',
-                advisorPhone: '09121112233',
+                advisorPhone: "",
                 supporterName: 'بدون پشتیبان',
                 supporterSpecialty: '—',
                 nextSessionMonth: 8,
@@ -5804,7 +5797,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                                 <div class="flex items-start justify-between gap-2">
                                     <div>
                                         <div class="font-black text-sm text-meta-navy">${stu.name} <span class="text-[10px] text-meta-deep font-normal">(${stu.grade})</span></div>
-                                        <div class="text-[10px] text-meta-royal font-bold mt-0.5">${stu.planName} | موبایل: <span dir="ltr">${stu.phone || '09123456789'}</span></div>
+                                        <div class="text-[10px] text-meta-royal font-bold mt-0.5">${stu.planName} | موبایل: <span dir="ltr">${stu.phone || ""}</span></div>
                                     </div>
                                     <span class="text-[10px] ${stu.groupStatus === 'new' ? 'bg-meta-gold text-meta-navy' : stu.groupStatus === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'} px-2.5 py-0.5 rounded-full font-black">
                                         ${stu.purchaseStatus}
@@ -5916,7 +5909,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
             if (incTicketsEl) {
                 const combinedHeadTickets = [
                     ...headAdvisorTickets.filter(tk => tk.recipient === 'مشاور ارشد').map(tk => ({ ...tk, sourceType: 'advisor', roleBadge: 'مشاور', senderTitle: tk.senderName || 'مشاور' })),
-                    ...studentTickets.filter(tk => tk.recipient === 'مشاور ارشد').map(tk => ({ ...tk, sourceType: 'student', roleBadge: 'دانش‌آموز', senderTitle: tk.senderName || 'امیرعلی محمدی' }))
+                    ...studentTickets.filter(tk => tk.recipient === 'مشاور ارشد').map(tk => ({ ...tk, sourceType: 'student', roleBadge: 'دانش‌آموز', senderTitle: tk.senderName || 'دانش‌آموز' }))
                 ];
 
                 if (combinedHeadTickets.length === 0) {
@@ -6436,7 +6429,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
         }
 
         function handleStudentAuthenticationByPhone(phoneStr) {
-            const cleanPhone = (phoneStr || '09123456789').trim();
+            const cleanPhone = (phoneStr || "").trim();
             const existingStu = advisorStudents.find(s => s.phone === cleanPhone);
             document.getElementById('prof-student-phone').value = cleanPhone;
 
@@ -6475,7 +6468,7 @@ body > div.bg-meta-navy.sticky.top-0.z-50 { display: none !important; }
                     purchaseStatus: 'در انتظار خرید طرح',
                     weeklyQuota: 0,
                     advisorName: 'بدون مشاور',
-                    advisorPhone: '09121112233',
+                    advisorPhone: "",
                     supporterName: 'بدون پشتیبان',
                     supporterSpecialty: '—',
                     nextSessionMonth: 8,
